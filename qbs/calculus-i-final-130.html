@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calculus I (MATH 101) — 130-Q Final Question Bank</title>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('must_hub_theme_v1');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -27,6 +37,136 @@
       .no-print { display: none !important; }
       body { background: white !important; color: black !important; }
     }
+    /* ===== Solid Dark Mode (Zero-Conflict Slate Palette) ===== */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0b1120 !important; color: #f1f5f9 !important; }
+    html.dark header { background-color: rgba(17, 24, 39, 0.92) !important; border-color: #263248 !important; }
+    html.dark footer { background-color: #0f172a !important; border-color: #263248 !important; color: #94a3b8 !important; }
+
+    /* Cards, Panels & Modals */
+    html.dark .bg-white,
+    html.dark .bg-white\/95,
+    html.dark .bg-white\/90 { background-color: #131c2e !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70,
+    html.dark .bg-slate-50\/60 { background-color: #0f172a !important; }
+    html.dark .bg-slate-100 { background-color: #1e293b !important; }
+    html.dark .bg-slate-200 { background-color: #263248 !important; }
+    html.dark .bg-slate-200\/70 { background-color: rgba(30, 41, 59, 0.9) !important; }
+
+    /* Borders & Dividers */
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-300 { border-color: #263248 !important; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #222e42 !important; }
+    html.dark .before\:bg-slate-200::before { background-color: #263248 !important; }
+
+    /* Typography */
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 { color: #f1f5f9 !important; }
+    html.dark .text-slate-700 { color: #e2e8f0 !important; }
+    html.dark .text-slate-600 { color: #cbd5e1 !important; }
+    html.dark .text-slate-500 { color: #94a3b8 !important; }
+    html.dark .text-slate-400 { color: #64748b !important; }
+    html.dark .katex { color: #f1f5f9 !important; }
+
+    /* Inputs & Textareas */
+    html.dark input,
+    html.dark select,
+    html.dark textarea {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder { color: #64748b !important; }
+
+    /* Hover Surfaces */
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-50\/60:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover { background-color: #1e293b !important; }
+    html.dark .card:hover { box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.55) !important; }
+
+    /* Semantic Soft Tints (Tuned for High Contrast on Dark) */
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/50,
+    html.dark .bg-indigo-50\/40 { background-color: rgba(99, 102, 241, 0.14) !important; }
+    html.dark .border-indigo-200 { border-color: rgba(99, 102, 241, 0.35) !important; }
+    html.dark .text-indigo-600,
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-950 { color: #a5b4fc !important; }
+
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.14) !important; }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.38) !important; }
+    html.dark .text-emerald-600,
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-950 { color: #6ee7b7 !important; }
+
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.14) !important; }
+    html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.22) !important; }
+    html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.38) !important; }
+    html.dark .text-rose-600,
+    html.dark .text-rose-700,
+    html.dark .text-rose-800,
+    html.dark .text-rose-950 { color: #fda4af !important; }
+
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.14) !important; }
+    html.dark .border-amber-200,
+    html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.38) !important; }
+    html.dark .text-amber-600,
+    html.dark .text-amber-700,
+    html.dark .text-amber-800,
+    html.dark .text-amber-900 { color: #fcd34d !important; }
+
+    html.dark .bg-violet-50 { background-color: rgba(139, 92, 246, 0.16) !important; }
+    html.dark .border-violet-200 { border-color: rgba(139, 92, 246, 0.38) !important; }
+    html.dark .text-violet-600,
+    html.dark .text-violet-700 { color: #c4b5fd !important; }
+
+    html.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.14) !important; }
+    html.dark .border-sky-200 { border-color: rgba(14, 165, 233, 0.36) !important; }
+    html.dark .text-sky-700,
+    html.dark .text-sky-900 { color: #7dd3fc !important; }
+
+    /* Keep bright solid buttons sharp & legible in dark mode */
+    html.dark .bg-amber-500.text-slate-950 { color: #0f172a !important; }
+    html.dark .bg-emerald-600.text-white,
+    html.dark .bg-indigo-600.text-white,
+    html.dark .bg-violet-600.text-white,
+    html.dark .bg-rose-600.text-white,
+    html.dark .bg-emerald-500.text-white,
+    html.dark .bg-rose-500.text-white { color: #ffffff !important; }
+    html.dark .bg-slate-900.text-white { background-color: #334155 !important; color: #f8fafc !important; }
+    html.dark .bg-slate-900.text-white:hover { background-color: #475569 !important; }
+    html.dark .bg-amber-300.text-slate-900 { background-color: #f59e0b !important; color: #0f172a !important; }
+
+    /* Active tab pill & option hover in dark mode */
+    html.dark [data-tab].bg-white { background-color: #263248 !important; color: #f8fafc !important; }
+    html.dark .opt-btn.border-emerald-500 { border-color: #10b981 !important; background-color: rgba(16, 185, 129, 0.18) !important; color: #ecfdf5 !important; }
+    html.dark .opt-btn.border-rose-500 { border-color: #f43f5e !important; background-color: rgba(244, 63, 94, 0.18) !important; color: #fff1f2 !important; }
+    html.dark .opt-btn:hover:not(:disabled) { border-color: #6366f1 !important; }
+    html.dark .ring-slate-50 { --tw-ring-color: #0b1120 !important; }
+    html.dark #zenExitBtn { background-color: #1e293b !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+    html.dark #videoModal > div { background-color: #131c2e !important; border: 1px solid #263248; }
+
+    /* Theme toggle pill */
+    .theme-toggle { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    html.dark .theme-toggle { background-color: #1e293b !important; border-color: #334155 !important; color: #fcd34d !important; }
+    html.dark .theme-toggle:hover { background-color: #263248 !important; }
+
+    /* Subtle dark scrollbars */
+    html.dark ::-webkit-scrollbar { width: 8px; height: 8px; }
+    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
@@ -51,6 +191,7 @@
 
       <div class="flex flex-wrap items-center gap-1.5">
         <button id="btnZen" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">Zen Mode</button>
+        <button id="btnThemeToggle" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark mode" class="theme-toggle inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 border border-slate-200 cursor-pointer"><span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Dark</span></button>
         <button id="btnFormulas" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-medium text-slate-600 border border-slate-200 transition">Formula Sheet</button>
         <button id="btnAIGrader" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 border border-indigo-200 transition">AI Grader: <span id="aiModeBadge">Smart Rubric</span></button>
         <button id="btnAnalytics" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-medium text-slate-600 border border-slate-200 transition">Analytics</button>
@@ -1128,6 +1269,28 @@ Respond strictly in JSON: {"score":0-10,"methodPts":0-3,"stepPts":0-3,"resultPts
       }
     });
 
+    // Theme Toggle (synced across hub & all quizzes)
+    const THEME_KEY = 'must_hub_theme_v1';
+    function syncThemeBtn() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('themeIcon');
+      const lbl = document.getElementById('themeLabel');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      if (lbl) lbl.textContent = isDark ? 'Light' : 'Dark';
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeBtn();
+    }
+    document.getElementById('btnThemeToggle')?.addEventListener('click', toggleTheme);
+    window.addEventListener('storage', e => {
+      if (e.key === THEME_KEY) {
+        document.documentElement.classList.toggle('dark', e.newValue === 'dark');
+        syncThemeBtn();
+      }
+    });
+    syncThemeBtn();
     window.addEventListener('load', () => { loadState(); render(); });
   </script>
 </body>
