@@ -253,9 +253,7 @@
           <button id="vmCloseBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white transition">✕ Close</button>
         </div>
       </div>
-      <div class="relative w-full bg-black" style="padding-top: 56.25%;">
-        <iframe id="vmIframe" class="absolute inset-0 w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
+      <div id="vmPlayerWrap" class="relative w-full bg-black" style="padding-top: 56.25%;"></div>
     </div>
   </div>
 
@@ -412,7 +410,17 @@
       document.getElementById('vmDuration').textContent = info.dur;
       updateModalWatchedBtn();
       const startParam = info.start ? `&start=${info.start}` : '';
-      document.getElementById('vmIframe').src = `https://www.youtube.com/embed/${info.id}?autoplay=1&rel=0${startParam}`;
+      const wrap = document.getElementById('vmPlayerWrap');
+      wrap.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.id = 'vmIframe';
+      iframe.className = 'absolute inset-0 w-full h-full';
+      iframe.title = info.title || 'YouTube video player';
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.src = `https://www.youtube.com/embed/${info.id}?autoplay=1&rel=0${startParam}`;
+      wrap.appendChild(iframe);
       document.getElementById('videoModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -428,7 +436,15 @@
     }
 
     function closeVideoModal() {
-      document.getElementById('vmIframe').src = '';
+      const wrap = document.getElementById('vmPlayerWrap');
+      if (wrap) {
+        const old = wrap.querySelector('iframe');
+        if (old) {
+          old.src = 'about:blank';
+          old.remove();
+        }
+        wrap.innerHTML = '';
+      }
       document.getElementById('videoModal').classList.add('hidden');
       document.body.style.overflow = '';
       activeVideoId = null;
@@ -492,6 +508,7 @@
     }
 
     function applyView(subj, tab) {
+      closeVideoModal();
       if (subj === 'home' || !validViews.has(subj)) {
         homeView.classList.remove('hidden');
         views.forEach(v => v.classList.add('hidden'));
@@ -528,12 +545,13 @@
     });
 
     window.addEventListener('popstate', () => {
-      if (!document.getElementById('videoModal').classList.contains('hidden')) {
-        closeVideoModal();
-      }
+      closeVideoModal();
       const { subj, tab } = parseHash(location.hash);
       applyView(subj, tab);
     });
+    window.addEventListener('hashchange', closeVideoModal);
+    window.addEventListener('pagehide', closeVideoModal);
+    window.addEventListener('beforeunload', closeVideoModal);
 
     loadWatched();
     const init = parseHash(location.hash);
