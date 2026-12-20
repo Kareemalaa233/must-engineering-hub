@@ -10,68 +10,97 @@
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .card { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.14); }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.14); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <!-- Platform Header -->
-  <header class="bg-slate-900 text-white border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap items-center justify-between gap-5">
-      <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-indigo-500 flex items-center justify-center font-extrabold text-2xl shadow-md">Σ</div>
+
+  <!-- Minimal Light Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="#home" id="brandHomeLink" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:bg-indigo-500 transition">Σ</div>
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold mb-1">Misr University for Science &amp; Technology • Engineering</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">MUST Engineering Hub</h1>
-          <p class="text-sm text-slate-300 mt-0.5">Interactive Question Banks, Practice Modes &amp; AI-Graded Resources — organized by subject</p>
+          <h1 class="text-lg font-extrabold text-slate-900 leading-tight tracking-tight">MUST Engineering Hub</h1>
+          <p class="text-[11px] text-slate-500">Misr University for Science &amp; Technology • Interactive Study Platform</p>
         </div>
-      </div>
-      <div class="flex items-center gap-3 text-xs">
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-3.5 py-2 text-center">
-          <div class="text-base font-extrabold text-white">2</div>
-          <div class="text-slate-400">Subjects</div>
-        </div>
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-3.5 py-2 text-center">
-          <div class="text-base font-extrabold text-white">3</div>
-          <div class="text-slate-400">Question Banks</div>
-        </div>
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-3.5 py-2 text-center">
-          <div class="text-base font-extrabold text-indigo-300">255</div>
-          <div class="text-slate-400">Problems</div>
-        </div>
+      </a>
+      <div class="flex items-center gap-2 text-xs text-slate-600">
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 font-semibold">3 Subjects</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 font-semibold">4 Question Banks</span>
+        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold">355 Problems</span>
       </div>
     </div>
   </header>
 
-  <!-- Subject Filter Bar -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-20" aria-label="Filter by subject">
-    <div class="max-w-6xl mx-auto px-5 py-3 flex flex-wrap items-center gap-2">
-      <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-2">Subjects</span>
-      <button type="button" data-filter="all" class="subject-tab px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition">
-        All Subjects (2)
-      </button>
-      <button type="button" data-filter="math101" class="subject-tab px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
-        MATH 101 — Calculus I
-      </button>
-      <button type="button" data-filter="phy101" class="subject-tab px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
-        PHY 101 — Physics I
-      </button>
-    </div>
-  </nav>
+  <main class="max-w-6xl w-full mx-auto px-5 py-10 flex-1">
 
-  <!-- Main Subject Sections -->
-  <main class="max-w-6xl w-full mx-auto px-5 py-10 flex-1 space-y-10">
+    <!-- HOME VIEW: Subject Blocks Only -->
+    <section id="homeView" class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Choose a Subject</h2>
+        <p class="text-sm text-slate-500 mt-1">Select a subject block to open its question banks and study resources.</p>
+      </div>
 
-    <!-- Subject 1: MATH 101 -->
-    <section data-subject="math101" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-slate-200">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">∫</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- MATH 101 Block -->
+        <button type="button" data-open="math101" class="card text-left bg-white rounded-2xl border border-slate-200 hover:border-emerald-400 p-7 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <div class="flex items-center justify-between mb-5 w-full">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">∫</div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">1 QB • 130 Qs</span>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">MATH 101</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Calculus I</h3>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed flex-1">Sets, Functions, Limits, Continuity, Differentiation, Applications &amp; Series.</p>
+          <div class="mt-6 pt-4 border-t border-slate-100 w-full flex items-center justify-between text-xs font-bold text-emerald-700">
+            <span>Open Subject</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <!-- PHY 101 Block -->
+        <button type="button" data-open="phy101" class="card text-left bg-white rounded-2xl border border-slate-200 hover:border-indigo-400 p-7 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <div class="flex items-center justify-between mb-5 w-full">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">Φ</div>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">2 QBs • 125 Qs</span>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">PHY 101</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Physics I</h3>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed flex-1">Dimensions, Elasticity, Hydrostatics, SHM, Waves, Sound &amp; Doppler Effect.</p>
+          <div class="mt-6 pt-4 border-t border-slate-100 w-full flex items-center justify-between text-xs font-bold text-indigo-700">
+            <span>Open Subject</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <!-- GE 104 Block -->
+        <button type="button" data-open="ge104" class="card text-left bg-white rounded-2xl border border-slate-200 hover:border-amber-400 p-7 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <div class="flex items-center justify-between mb-5 w-full">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-sm">ΣF</div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">1 QB • 100 Qs</span>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">GE 104</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Engineering Mechanics (Statics)</h3>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed flex-1">Vectors, Moments, Couples, Equilibrium, Supports, Trusses, Centroids, Inertia &amp; Friction.</p>
+          <div class="mt-6 pt-4 border-t border-slate-100 w-full flex items-center justify-between text-xs font-bold text-amber-700">
+            <span>Open Subject</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SUBJECT VIEW: MATH 101 -->
+    <section id="view-math101" data-view="math101" class="hidden space-y-6">
+      <button type="button" data-back="home" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
+        ← Back to All Subjects
+      </button>
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">∫</div>
           <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">MATH 101</h2>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Calculus I</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">Sets, Functions, Limits, Continuity, Differentiation, Applications &amp; Series</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">MATH 101</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">Calculus I</h2>
           </div>
         </div>
         <span class="text-xs font-semibold text-slate-500">1 Question Bank • 130 Problems</span>
@@ -86,27 +115,27 @@
           <h3 class="text-lg font-extrabold text-slate-900">Calculus I — Final QB</h3>
           <p class="text-xs font-semibold text-emerald-600 mt-0.5">All 5 Units • 130 Mixed Problems</p>
           <p class="text-sm text-slate-600 mt-3 leading-relaxed flex-1">
-            Interleaved final-exam bank (39 Direct / 65 Medium / 26 Hard) covering Sets, Inequalities, Functions, Limits, Asymptotes, Continuity, Differentiability, Chain/Implicit/Parametric/Inverse Rules, L'Hôpital, Taylor/Maclaurin, MVT, Extrema &amp; Concavity.
+            Interleaved final-exam bank (39 Direct / 65 Medium / 26 Hard) covering Sets, Inequalities, Functions, Limits, Asymptotes, Continuity, Differentiability, Rules, L'Hôpital, Taylor/Maclaurin, MVT, Extrema &amp; Concavity.
           </p>
           <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-500 font-medium">Hybrid Player • Zen Mode</span>
+            <span class="text-xs text-slate-500 font-medium">Hybrid • AI Rubric • Zen</span>
             <a href="qbs/calculus-i-final-130.html" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">Open QB →</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Subject 2: PHY 101 -->
-    <section data-subject="phy101" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-slate-200">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">Φ</div>
+    <!-- SUBJECT VIEW: PHY 101 -->
+    <section id="view-phy101" data-view="phy101" class="hidden space-y-6">
+      <button type="button" data-back="home" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
+        ← Back to All Subjects
+      </button>
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">Φ</div>
           <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">PHY 101</h2>
-              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Physics I</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">Dimensions, Elasticity, Hydrostatics, SHM, Waves, Sound &amp; Doppler Effect</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">PHY 101</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">Physics I</h2>
           </div>
         </div>
         <span class="text-xs font-semibold text-slate-500">2 Question Banks • 125 Problems</span>
@@ -124,7 +153,7 @@
             Quantitative problems &amp; ratios covering Dimensions, Elasticity, Hydrostatics, SHM, Waves &amp; Sound Waves (strictly excluding omitted syllabus topics). Split 30 Direct / 50 Medium / 20 Hard with balanced A–D keys.
           </p>
           <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-500 font-medium">3-hr Exam Sim • Zen Mode</span>
+            <span class="text-xs text-slate-500 font-medium">Practice • Zen Mode</span>
             <a href="qbs/physics-i-final-100.html" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Open QB →</a>
           </div>
         </article>
@@ -137,31 +166,51 @@
           <h3 class="text-lg font-extrabold text-slate-900">Doppler Effect Essay QB</h3>
           <p class="text-xs font-semibold text-violet-600 mt-0.5">Doppler Effect Only • 10-pt Rubric</p>
           <p class="text-sm text-slate-600 mt-3 leading-relaxed flex-1">
-            Free-response essay problems (7 Direct / 13 Medium / 5 Hard) covering moving sources/observers, air temperature, wavelength shifts, underwater sonar, echoes, beats, 2D angles &amp; wind—with unit-aware AI rubric &amp; trap diagnostics.
+            Free-response essay problems (7 Direct / 13 Medium / 5 Hard) covering moving sources/observers, air temperature, wavelength shifts, sonar, echoes, beats, 2D angles &amp; wind—with unit-aware AI rubric diagnostics.
           </p>
           <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-            <span class="text-xs text-slate-500 font-medium">Smart Rubric + Live Gemini</span>
+            <span class="text-xs text-slate-500 font-medium">Smart Rubric + Gemini</span>
             <a href="qbs/physics-i-doppler-25.html" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold transition">Open QB →</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Shared Platform Capabilities -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
-      <div>
-        <h3 class="font-bold text-slate-900 mb-1">Zen Mode Distraction-Free Practice</h3>
-        <p class="text-slate-600 text-xs leading-relaxed">Click <strong>Zen Mode</strong> in any player's header to hide sidebars, filters, and banners. Click <strong>Exit Zen Mode</strong> or press <code>Esc</code> anytime to restore all controls.</p>
+    <!-- SUBJECT VIEW: GE 104 -->
+    <section id="view-ge104" data-view="ge104" class="hidden space-y-6">
+      <button type="button" data-back="home" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
+        ← Back to All Subjects
+      </button>
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-sm">ΣF</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">GE 104</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">Engineering Mechanics (Statics)</h2>
+          </div>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">1 Question Bank • 100 Problems</span>
       </div>
-      <div>
-        <h3 class="font-bold text-slate-900 mb-1">Smart AI Rubric &amp; Live Gemini Grading</h3>
-        <p class="text-slate-600 text-xs leading-relaxed">Essay problems use a built-in unit/fraction-aware 10-point rubric with misconception diagnostics—plus optional Live Gemini 2.5 Flash API grading and 1-click Copy for Gemini Chat.</p>
-      </div>
-      <div>
-        <h3 class="font-bold text-slate-900 mb-1">Zero Backend • Shareable Progress</h3>
-        <p class="text-slate-600 text-xs leading-relaxed">Progress saves automatically in your browser's <code>localStorage</code>. Use <strong>Share / Export</strong> inside any QB to copy/import JSON progress snapshots across devices.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="card bg-white rounded-2xl border border-slate-200 hover:border-amber-300 p-6 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">Fall 2026</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">100 MCQs</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Statics — Foundational MCQ QB</h3>
+          <p class="text-xs font-semibold text-amber-600 mt-0.5">All Lec 7 &amp; Lec 12 Qs + Concepts</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed flex-1">
+            100 foundational MCQs (all 50 from Lec 12 + all 21 unique from Lec 7 + 29 added lecture concepts) with balanced A–D keys and full per-option rationale explaining why each answer is right or wrong.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500 font-medium">Source Filter • Zen Mode</span>
+            <a href="qbs/statics-mcq-100.html" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition">Open QB →</a>
+          </div>
+        </article>
       </div>
     </section>
+
   </main>
 
   <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
@@ -169,31 +218,42 @@
   </footer>
 
   <script>
-    const tabs = document.querySelectorAll('.subject-tab');
-    const sections = document.querySelectorAll('section[data-subject]');
-    const activeStyles = {
-      all: ['bg-slate-900', 'text-white'],
-      math101: ['bg-emerald-600', 'text-white'],
-      phy101: ['bg-indigo-600', 'text-white']
-    };
-    const allActive = ['bg-slate-900', 'bg-emerald-600', 'bg-indigo-600', 'text-white'];
+    const homeView = document.getElementById('homeView');
+    const views = document.querySelectorAll('section[data-view]');
+    const validViews = new Set(['math101', 'phy101', 'ge104']);
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const filter = tab.dataset.filter;
-        tabs.forEach(t => {
-          t.classList.remove(...allActive);
-          t.classList.add('bg-slate-100', 'text-slate-700');
-        });
-        tab.classList.remove('bg-slate-100', 'text-slate-700');
-        tab.classList.add(...(activeStyles[filter] || activeStyles.all));
+    function showView(name, pushHash = true) {
+      if (!validViews.has(name)) {
+        homeView.classList.remove('hidden');
+        views.forEach(v => v.classList.add('hidden'));
+        if (pushHash) history.replaceState(null, '', '#home');
+      } else {
+        homeView.classList.add('hidden');
+        views.forEach(v => v.classList.toggle('hidden', v.dataset.view !== name));
+        if (pushHash) location.hash = '#' + name;
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
-        sections.forEach(sec => {
-          const show = filter === 'all' || sec.dataset.subject === filter;
-          sec.classList.toggle('hidden', !show);
-        });
-      });
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => showView(btn.dataset.open));
     });
+    document.querySelectorAll('[data-back]').forEach(btn => {
+      btn.addEventListener('click', () => showView('home'));
+    });
+    document.getElementById('brandHomeLink').addEventListener('click', e => {
+      e.preventDefault();
+      showView('home');
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = (location.hash || '').replace('#', '');
+      showView(h, false);
+    });
+
+    // Initial load honors deep-link hash (e.g. #ge104)
+    const initial = (location.hash || '').replace('#', '');
+    showView(initial, false);
   </script>
 </body>
 </html>
