@@ -463,13 +463,20 @@
       if (tab === 'sources') renderTimeline(subj);
     }
 
+    function pushNav(subj, tab) {
+      const targetHash = subj === 'home' ? '#home' : (tab === 'qbs' ? `#${subj}/qbs` : `#${subj}`);
+      if (location.hash === targetHash) return;
+      const depth = (history.state && typeof history.state.depth === 'number') ? history.state.depth + 1 : 1;
+      history.pushState({ subj, tab, depth }, '', targetHash);
+    }
+
     document.querySelectorAll('[data-tabs]').forEach(bar => {
       const subj = bar.dataset.tabs;
       bar.querySelectorAll('[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
           const tab = btn.dataset.tab;
           switchTab(subj, tab);
-          history.replaceState(null, '', tab === 'qbs' ? `#${subj}/qbs` : `#${subj}`);
+          pushNav(subj, tab);
         });
       });
     });
@@ -477,35 +484,62 @@
     const homeView = document.getElementById('homeView');
     const views = document.querySelectorAll('section[data-view]');
 
-    function showView(rawHash, pushHash = true) {
-      const clean = (rawHash || '').replace('#', '');
+    function parseHash(rawHash) {
+      const clean = (rawHash || '').replace(/^#/, '');
       const [subj, tab] = clean.split('/');
-      if (!validViews.has(subj)) {
+      if (!validViews.has(subj)) return { subj: 'home', tab: null };
+      return { subj, tab: tab === 'qbs' ? 'qbs' : 'sources' };
+    }
+
+    function applyView(subj, tab) {
+      if (subj === 'home' || !validViews.has(subj)) {
         homeView.classList.remove('hidden');
         views.forEach(v => v.classList.add('hidden'));
-        if (pushHash) history.replaceState(null, '', '#home');
       } else {
         homeView.classList.add('hidden');
         views.forEach(v => v.classList.toggle('hidden', v.dataset.view !== subj));
         switchTab(subj, tab === 'qbs' ? 'qbs' : 'sources');
-        if (pushHash) location.hash = tab === 'qbs' ? `#${subj}/qbs` : `#${subj}`;
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
+    function navigate(rawHash) {
+      const { subj, tab } = parseHash(rawHash);
+      pushNav(subj, tab);
+      applyView(subj, tab);
+    }
+
     document.querySelectorAll('[data-open]').forEach(btn => {
-      btn.addEventListener('click', () => showView(btn.dataset.open));
+      btn.addEventListener('click', () => navigate(btn.dataset.open));
     });
     document.querySelectorAll('[data-back]').forEach(btn => {
-      btn.addEventListener('click', () => showView('home'));
+      btn.addEventListener('click', () => {
+        // Go straight to #home using history.back() if the previous entry was #home, else push #home cleanly
+        if (history.state && history.state.depth === 1) {
+          history.back();
+        } else {
+          navigate('home');
+        }
+      });
     });
     document.getElementById('brandHomeLink').addEventListener('click', e => {
-      e.preventDefault(); showView('home');
+      e.preventDefault();
+      navigate('home');
     });
-    window.addEventListener('hashchange', () => showView(location.hash, false));
+
+    window.addEventListener('popstate', () => {
+      if (!document.getElementById('videoModal').classList.contains('hidden')) {
+        closeVideoModal();
+      }
+      const { subj, tab } = parseHash(location.hash);
+      applyView(subj, tab);
+    });
 
     loadWatched();
-    showView(location.hash, false);
+    const init = parseHash(location.hash);
+    const initHash = init.subj === 'home' ? '#home' : (init.tab === 'qbs' ? `#${init.subj}/qbs` : `#${init.subj}`);
+    history.replaceState({ subj: init.subj, tab: init.tab, depth: 0 }, '', initHash);
+    applyView(init.subj, init.tab);
   </script>
 </body>
 </html>
