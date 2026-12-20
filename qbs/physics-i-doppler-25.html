@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Physics I (PHY 101) — 25-Question Doppler Effect Essay QB</title>
+  <title>Physics I — Doppler Effect 25-Q AI Essay QB</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -14,92 +14,80 @@
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .katex { font-size: 1.04em; }
     .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
-    .sym-btn { transition: all 0.12s ease; }
-    .sym-btn:hover { transform: translateY(-1px); }
+    .opt-btn, .sym-btn { transition: all 0.14s ease; }
+    .opt-btn:hover:not(:disabled), .sym-btn:hover { transform: translateY(-1px); }
+    body.zen-mode header,
+    body.zen-mode aside,
+    body.zen-mode #scopeBanner { display: none !important; }
+    body.zen-mode main { max-width: 860px; grid-template-columns: 1fr; padding-top: 2.5rem; }
+    body.zen-mode #questionColumn { grid-column: 1 / -1 !important; }
+    #zenExitBtn { display: none; }
+    body.zen-mode #zenExitBtn { display: inline-flex; }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; color: black !important; }
     }
-    body.zen-mode #topHeader,
-    body.zen-mode #leftSidebar,
-    body.zen-mode #scopeBanner { display: none !important; }
-    body.zen-mode #mainWorkspace { max-width: 56rem; grid-template-columns: 1fr; padding-top: 2.25rem; }
-    body.zen-mode #questionSection { grid-column: 1 / -1; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- Top Header (Constantized Quiz Player) -->
-  <header id="topHeader" class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-lg shadow-sm">Φ</div>
-        <div>
-          <h1 class="font-bold text-base sm:text-lg leading-tight">Physics I (PHY 101) — Doppler Effect Essay QB</h1>
-          <p class="text-xs text-slate-300">Strictly 25 AI-Corrected Essay Problems • Direct (7) • Medium (13) • Hard (5) • MUST Engineering</p>
+  <!-- Zen Exit Floating Button -->
+  <button id="zenExitBtn" type="button" class="fixed top-4 right-4 z-50 items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold shadow-md border border-slate-200 no-print">
+    <span>Exit Zen Mode</span>
+    <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px]">Esc</span>
+  </button>
+
+  <!-- Minimal Light Header (Unified Across All QBs) -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-violet-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">f'</div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base text-slate-900 leading-tight truncate">Doppler Effect Essay QB</h1>
+          <p class="text-[11px] text-slate-500 truncate">25 AI-Corrected Essay Problems • PHY 101</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <a href="../index.html" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700" title="Back to Question Banks Hub">← Hub</a>
-        <div class="inline-flex rounded-lg bg-slate-800 p-1 text-xs font-semibold">
-          <button id="btnModePractice" type="button" class="px-3 py-1.5 rounded-md bg-indigo-500 text-white">Practice Mode</button>
-          <button id="btnModeExam" type="button" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white">Exam Simulation</button>
-        </div>
-        <button id="btnFormulas" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700">Constants &amp; Formulas</button>
-        <button id="btnAIGrader" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-900/80 hover:bg-indigo-800 text-xs font-semibold text-indigo-100 border border-indigo-600/60">AI Grader: <span id="aiModeBadge">Smart Rubric</span></button>
-        <button id="btnAnalytics" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700">Analytics</button>
-        <button id="btnZenMode" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-teal-300 border border-teal-500/40" title="Hide sidebars and panels for distraction-free practice">Zen Mode</button>
-        <button id="btnShare" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">Share / Export</button>
-      </div>
-    </div>
-
-    <!-- Exam Timer Bar -->
-    <div id="examBar" class="hidden bg-indigo-950 border-t border-indigo-800 px-4 py-2">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-3">
-          <span class="px-2 py-0.5 rounded bg-indigo-800 text-indigo-100 font-semibold">ESSAY EXAM SIMULATION</span>
-          <span class="text-slate-200">Time Remaining: <strong id="timerDisplay" class="font-mono text-amber-300 text-sm">01:15:00</strong></span>
-          <button id="btnToggleTimer" type="button" class="underline text-indigo-300 hover:text-white">Pause</button>
-        </div>
-        <div class="flex items-center gap-3">
-          <span id="examProgressLabel" class="text-slate-200">0 / 25 Drafted</span>
-          <button id="btnSubmitExam" type="button" class="px-3 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">Submit &amp; AI-Grade All</button>
-        </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btnZen" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">Zen Mode</button>
+        <button id="btnFormulas" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-medium text-slate-600 border border-slate-200 transition">Formula Sheet</button>
+        <button id="btnAIGrader" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 border border-indigo-200 transition">AI Grader: <span id="aiModeBadge">Smart Rubric</span></button>
+        <button id="btnAnalytics" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-xs font-medium text-slate-600 border border-slate-200 transition">Analytics</button>
+        <button id="btnShare" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition">Share / Export</button>
       </div>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main id="mainWorkspace" class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+  <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-    <!-- Left Sidebar: Stats, Filters & Navigator -->
-    <aside id="leftSidebar" class="lg:col-span-4 xl:col-span-3 space-y-4 no-print">
+    <!-- Left Sidebar -->
+    <aside class="lg:col-span-4 xl:col-span-3 space-y-4 no-print">
       <!-- Live Stats Card -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-1.5">
+        <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Progress</span>
-          <span id="statCount" class="text-xs font-bold text-indigo-600">0 / 25 Graded</span>
+          <span id="statCount" class="text-xs font-bold text-indigo-600">0 / 25</span>
         </div>
         <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3">
           <div id="statBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div class="flex items-center justify-between text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 mb-3">
-          <span class="text-slate-600 font-medium">Total Essay Score</span>
-          <span id="statScore" class="font-extrabold text-slate-900">0 / 250 pts</span>
+        <div id="essayScoreRow" class="hidden flex items-center justify-between text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 mb-3">
+          <span class="text-slate-600 font-medium">Essay Score</span>
+          <span id="statScore" class="font-extrabold text-slate-900">0 pts</span>
         </div>
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="bg-emerald-50 rounded-xl p-2">
-            <div id="statMastered" class="text-lg font-extrabold text-emerald-700">0</div>
+            <div id="statCorrect" class="text-lg font-extrabold text-emerald-700">0</div>
             <div class="text-[11px] text-emerald-600 font-medium">Mastered</div>
           </div>
-          <div class="bg-amber-50 rounded-xl p-2">
-            <div id="statPartial" class="text-lg font-extrabold text-amber-700">0</div>
-            <div class="text-[11px] text-amber-600 font-medium">Partial</div>
-          </div>
           <div class="bg-rose-50 rounded-xl p-2">
-            <div id="statReview" class="text-lg font-extrabold text-rose-700">0</div>
+            <div id="statWrong" class="text-lg font-extrabold text-rose-700">0</div>
             <div class="text-[11px] text-rose-600 font-medium">Review</div>
+          </div>
+          <div class="bg-amber-50 rounded-xl p-2">
+            <div id="statFlagged" class="text-lg font-extrabold text-amber-700">0</div>
+            <div class="text-[11px] text-amber-600 font-medium">Flagged</div>
           </div>
         </div>
       </div>
@@ -112,413 +100,345 @@
         </div>
 
         <div>
-          <label for="searchInput" class="block text-xs font-medium text-slate-600 mb-1">Search (# or Concept)</label>
+          <label for="searchInput" class="block text-xs font-medium text-slate-600 mb-1">Search (# or Topic)</label>
           <input id="searchInput" type="text" placeholder="e.g. 15, echo, sonar, wind, beat..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
+
+        
 
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label for="diffFilter" class="block text-xs font-medium text-slate-600 mb-1">Difficulty</label>
             <select id="diffFilter" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">All Levels (25)</option>
-              <option value="Direct">Direct (7)</option>
-              <option value="Medium">Medium (13)</option>
-              <option value="Hard">Hard (5)</option>
+              <option value="all">All</option>
+              <option value="Direct">Direct</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
             </select>
           </div>
           <div>
             <label for="statusFilter" class="block text-xs font-medium text-slate-600 mb-1">Status</label>
             <select id="statusFilter" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="all">All Status</option>
-              <option value="ungraded">Ungraded</option>
-              <option value="mastered">Mastered (≥8/10)</option>
-              <option value="needs_review">Needs Work (&lt;8/10)</option>
-              <option value="flagged">Flagged Only</option>
+              <option value="all">All</option>
+              <option value="unanswered">Unanswered</option>
+              <option value="correct">Mastered</option>
+              <option value="wrong">Review</option>
+              <option value="flagged">Flagged</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- Question Grid Navigator -->
+      <!-- Navigator Grid -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div class="flex items-center justify-between mb-2">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator</h2>
-          <span id="filteredCountLabel" class="text-xs font-semibold text-slate-500">25 shown</span>
+          <span id="navFilteredCount" class="text-[11px] text-slate-400 font-medium">25 shown</span>
         </div>
         <div id="navGrid" class="nav-grid max-h-72 overflow-y-auto pr-1"></div>
-        <div class="mt-3 pt-2 border-t border-slate-100 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>≥8/10</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>4–7/10</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>&lt;4/10</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block"></span>Drafted</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-amber-400 inline-block"></span>Flagged</span>
+        <div class="mt-3 pt-2 border-t border-slate-100 flex flex-wrap gap-2 text-[10px] text-slate-500 font-medium">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>Mastered</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span>Review</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span>Flagged</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600"></span>Current</span>
         </div>
       </div>
     </aside>
 
-    <!-- Main Essay Question Panel -->
-    <section id="questionSection" class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
-      <div id="questionCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm flex-1 flex flex-col">
-        <!-- Empty filter state -->
-        <div id="emptyState" class="hidden py-16 text-center">
-          <p class="text-slate-500 font-medium mb-3">No essay problems match your current filter.</p>
-          <button id="btnClearEmpty" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500">Show All 25 Problems</button>
-        </div>
-
-        <!-- Active Question Container -->
-        <div id="activeQuestionWrap" class="flex-1 flex flex-col">
-          <!-- Meta badges -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="qNumberBadge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">Problem 1 / 25</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">Doppler Effect • Essay</span>
-              <span id="qDiffBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Direct</span>
-              <span id="qTopicBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">Topic</span>
-            </div>
-            <button id="btnFlag" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 flex items-center gap-1.5">
-              <span id="flagIcon">☆</span> <span id="flagText">Flag</span>
-            </button>
-          </div>
-
-          <!-- Question Text -->
-          <div id="qText" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed my-5"></div>
-
-          <!-- Essay Response Workspace -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="essayInput" class="text-xs font-bold uppercase tracking-wider text-slate-600">Your Step-by-Step Derivation &amp; Solution</label>
-              <div class="flex flex-wrap items-center gap-1" id="symbolBar">
-                <button type="button" data-sym="f' = " class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">f'</button>
-                <button type="button" data-sym="v_o" class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">v_o</button>
-                <button type="button" data-sym="v_s" class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">v_s</button>
-                <button type="button" data-sym="λ" class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">λ</button>
-                <button type="button" data-sym="Δf = " class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">Δf</button>
-                <button type="button" data-sym="±" class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">±</button>
-                <button type="button" data-sym="√(" class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">√</button>
-                <button type="button" data-sym="cos(" class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">cos</button>
-                <button type="button" data-sym="°" class="sym-btn px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-700 hover:border-indigo-400">°</button>
-              </div>
-            </div>
-
-            <textarea id="essayInput" rows="6" placeholder="Write your physics formula, sign convention reasoning, unit conversions (e.g., km/h → m/s), substitutions, and final answer with units...&#10;&#10;Example:&#10;Since the observer moves toward the stationary source (+v_o, v_s = 0):&#10;f' = f * (v + v_o) / v = 500 * (343 + 36) / 343 = 552.5 Hz" class="w-full p-3.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-normal leading-relaxed"></textarea>
-
-            <!-- Optional Quick Final-Answer Fields (auto-generated per subpart) -->
-            <div id="finalInputsWrap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-
-            <!-- Action Row -->
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <button id="btnGradeEssay" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow-sm flex items-center gap-2">
-                <span id="gradeBtnText">AI-Correct My Essay</span>
-              </button>
-              <button id="btnCopyForChat" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-300">Copy Essay for Gemini Chat</button>
-              <button id="btnClearEssay" type="button" class="ml-auto px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600">Clear Answer</button>
-            </div>
-          </div>
-
-          <!-- AI Evaluation Feedback Panel -->
-          <div id="feedbackBox" class="hidden mb-5 rounded-2xl border p-4 sm:p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span id="fbScoreBadge" class="px-3 py-1 rounded-full text-xs font-extrabold">10 / 10</span>
-                <span id="fbTitle" class="font-bold text-sm text-slate-900">AI Evaluation</span>
-              </div>
-              <span id="fbEngineTag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-600 border border-slate-200">Smart Physics Rubric</span>
-            </div>
-
-            <!-- Rubric Breakdown Pills -->
-            <div id="fbRubricRow" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"></div>
-
-            <!-- Detailed Diagnostic Feedback -->
-            <div id="fbComments" class="text-sm leading-relaxed space-y-1.5"></div>
-          </div>
-
-          <!-- Hint & Solution Controls -->
-          <div class="flex flex-wrap items-center gap-2 mt-auto pt-3 border-t border-slate-100">
-            <button id="btnHint" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200">Show Hint</button>
-            <button id="btnSolution" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold border border-indigo-200">Show Model Solution</button>
-            <div class="ml-auto flex items-center gap-2">
-              <button id="btnPrev" type="button" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-sm font-semibold text-slate-700">← Prev</button>
-              <button id="btnNext" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white">Next →</button>
-            </div>
-          </div>
-
-          <!-- Hint Box -->
-          <div id="hintBox" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950">
-            <div class="font-bold text-xs uppercase tracking-wider text-amber-700 mb-1">Hint</div>
-            <div id="hintText"></div>
-          </div>
-
-          <!-- Model Solution Box -->
-          <div id="solutionBox" class="hidden mt-4 p-4 rounded-xl bg-slate-900 text-slate-100 text-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <span class="font-bold text-xs uppercase tracking-wider text-emerald-400">Model Step-by-Step Solution</span>
-              <span id="expectedAnsBadge" class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300"></span>
-            </div>
-            <div id="solutionText" class="leading-relaxed"></div>
-          </div>
-        </div>
+    <!-- Main Question Column -->
+    <section id="questionColumn" class="lg:col-span-8 xl:col-span-9 space-y-4">
+      <!-- Scope Banner -->
+      <div id="scopeBanner" class="bg-violet-50 border border-violet-200 text-violet-900 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+        <div><strong>Doppler Effect Only:</strong> 25 free-response essays (7 Direct • 13 Medium • 5 Hard) with unit-aware 10-pt Smart Rubric &amp; optional Gemini 2.5 Flash grading.</div>
+        <button id="btnResetProgress" type="button" class="underline font-semibold opacity-80 hover:opacity-100">Clear Progress</button>
       </div>
 
-      <!-- Scope Banner -->
-      <div id="scopeBanner" class="bg-slate-100 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2 no-print">
-        <span><strong>Strict Topic Scope:</strong> Doppler Effect essay problems only (25 problems: 7 Direct, 13 Medium, 5 Hard). Sound Barrier, Mach Waves, and Ultrasound Applications are 100% excluded.</span>
-        <button id="btnResetProgress" type="button" class="text-rose-600 hover:underline font-semibold">Reset All Progress</button>
+      <!-- Active Question Card -->
+      <article id="questionCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qNumBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-900 text-xs font-extrabold border border-slate-200">Q1</span>
+            <span id="qGroupBadge" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold"></span>
+            <span id="qTypeBadge" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold"></span>
+            <span id="qExtraBadge" class="hidden px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold"></span>
+            <span id="qDiffBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold"></span>
+          </div>
+          <button id="btnFlag" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-amber-50 text-xs font-semibold text-slate-600 no-print">☆ Flag</button>
+        </div>
+
+        <div id="qTopic" class="text-xs font-bold uppercase tracking-wider text-indigo-600"></div>
+        <div id="qStem" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></div>
+
+        <!-- MCQ Area -->
+        <div id="mcqArea" class="hidden space-y-3"></div>
+
+        <!-- Essay Area -->
+        <div id="essayArea" class="hidden space-y-4">
+          <div class="flex flex-wrap gap-1.5 no-print" id="symToolbar"></div>
+          <div>
+            <label for="essayInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Your Step-by-Step Solution</label>
+            <textarea id="essayInput" rows="5" placeholder="Write the formula/theorem, substitutions, units, and steps..." class="w-full p-3.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+          </div>
+          <div id="expectedInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="btnGradeEssay" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">Check &amp; AI-Grade Essay</button>
+            <button id="btnCopyGemini" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Copy Essay for Gemini Chat</button>
+            <span id="copyGeminiMsg" class="text-xs font-semibold text-emerald-700 hidden">Copied!</span>
+          </div>
+          <div id="essayResultBox" class="hidden rounded-2xl border p-4 sm:p-5 space-y-3"></div>
+        </div>
+
+        <!-- Hint & Navigation Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnHint" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Show Hint</button>
+            <button id="btnToggleSolution" type="button" class="hidden px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700">Toggle Solution</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnPrev" type="button" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-semibold text-slate-700 disabled:opacity-40">← Prev</button>
+            <button id="btnNext" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold disabled:opacity-40">Next →</button>
+          </div>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="hintBox" class="hidden rounded-xl bg-sky-50 border border-sky-200 p-4 text-sm text-sky-900">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-1">Hint</div>
+          <div id="hintText"></div>
+        </div>
+
+        <!-- Solution Box -->
+        <div id="solutionBox" class="hidden rounded-2xl border p-4 sm:p-5 space-y-3">
+          <div id="solutionVerdict" class="text-sm font-extrabold"></div>
+          <div id="solutionBody" class="space-y-2 text-sm"></div>
+        </div>
+      </article>
+
+      <!-- Empty Filter State -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+        <div class="text-lg font-bold text-slate-700">No questions match your current filters.</div>
+        <button id="btnEmptyReset" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Reset Filters</button>
       </div>
     </section>
   </main>
 
-  <!-- Modal: Doppler Constants & Formulas -->
-  <div id="modalFormulas" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-        <h3 class="font-bold text-lg text-slate-900">Doppler Effect — Constants &amp; Formula Sheet</h3>
-        <button id="closeFormulas" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+  <!-- Formula Sheet Modal -->
+  <div id="formulasModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">Doppler Effect — Key Formulas & Sign Rules</h2>
+        <button data-close="formulasModal" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">✕ Close</button>
       </div>
-      <div class="space-y-4 text-sm text-slate-700" id="formulaContent">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="font-bold text-slate-900 mb-1">Wave Speeds &amp; Conversions</div>
-          <p>$v_{\text{air}}(20^\circ\text{C}) = 343\text{ m/s}$, $v_{\text{air}}(T_C) = 331\sqrt{1 + \frac{T_C}{273}}\text{ m/s}$, $v_{\text{seawater}} = 1533\text{ m/s}$, $1\text{ m/s} = 3.6\text{ km/h}$</p>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm">
+        
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-violet-700">General Doppler Equation</h3>
+          <div>$$f' = f\left(\frac{v \pm v_o}{v \mp v_s}\right)$$</div>
+          <div>Observer toward source: $+v_o$ (numerator)</div>
+          <div>Source toward observer: $-v_s$ (denominator)</div>
+          <div>Speed of sound: $v = 331\sqrt{1 + T_C/273}$ m/s</div>
         </div>
-        <div>
-          <div class="font-bold text-indigo-700">General Doppler Equation &amp; Sign Convention</div>
-          <p>$f' = f\left(\frac{v \pm v_o}{v \mp v_s}\right)$ — Numerator: $+v_o$ (observer toward source), $-v_o$ (observer away). Denominator: $-v_s$ (source toward observer), $+v_s$ (source away).</p>
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-violet-700">Special Cases</h3>
+          <div>Wavelength shift: $\lambda' = (v \mp v_s)/f$</div>
+          <div>Beats: $f_{\text{beat}} = |f_1 - f_2|$</div>
+          <div>Echo / Moving Reflector: apply Doppler twice</div>
+          <div>2D Angle: use $v\cos\theta$ along line of sight</div>
         </div>
-        <div>
-          <div class="font-bold text-indigo-700">Wavelength Shift (Moving Source)</div>
-          <p>$\lambda_{\text{front}} = \frac{v - v_s}{f}$, $\quad \lambda_{\text{behind}} = \frac{v + v_s}{f}$</p>
-        </div>
-        <div>
-          <div class="font-bold text-indigo-700">Two-Observation Speed Deduction</div>
-          <p>$v_s = v\left(\frac{f_{\text{app}} - f_{\text{rec}}}{f_{\text{app}} + f_{\text{rec}}}\right)$, $\quad f = \frac{2 f_{\text{app}} f_{\text{rec}}}{f_{\text{app}} + f_{\text{rec}}}$</p>
-        </div>
-        <div>
-          <div class="font-bold text-indigo-700">Echo Reflection, Beats, 2D Angle &amp; Wind</div>
-          <p><strong>Double-Shift Echo:</strong> Treat reflector as observer ($f_1$), then as moving source ($f_2$). <strong>Stationary wall echo:</strong> $f_{\text{echo}} = f\frac{v + v_s}{v - v_s}$.</p>
-          <p class="mt-1"><strong>Beats:</strong> $f_{\text{beat}} = |f_1 - f_2|$. <strong>2D Radial Component:</strong> $v_{s,\text{rad}} = v_s\cos\theta$. <strong>Wind:</strong> $v_{\text{eff}} = v \pm v_{\text{wind}}$ (along wave propagation direction).</p>
-        </div>
+      </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal: AI Grader Settings -->
-  <div id="modalAI" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-        <h3 class="font-bold text-lg text-slate-900">AI Essay Grader Settings</h3>
-        <button id="closeAI" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+  <!-- AI Grader Modal (Essay QBs only) -->
+  <div id="aiModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">AI Grader Settings</h2>
+        <button data-close="aiModal" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">✕ Close</button>
       </div>
-      <div class="space-y-3 text-sm text-slate-600">
-        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-          <div class="font-bold text-xs uppercase tracking-wider text-emerald-700 mb-1">Active by Default: Smart Physics Rubric Engine</div>
-          <p class="text-xs leading-relaxed">Understands unit conversions (kHz↔Hz, km/h↔m/s, cm↔m), ratios, ±2% rounding tolerance, partial credit (Method 3 + Derivation 3 + Result 4 = 10 pts), and diagnoses exact Doppler mistakes (sign flips, swapped v_o/v_s, single-shift echoes).</p>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-          <div class="font-bold text-xs uppercase tracking-wider text-slate-700">Optional: Live Gemini LLM Grading</div>
-          <p class="text-xs text-slate-600">Want free-form natural-language LLM grading directly inside the app? Paste a Gemini API key below (kept only in this browser session). Leave blank to use the built-in Smart Physics Rubric Engine.</p>
-          <input id="geminiKeyInput" type="password" placeholder="Optional Gemini API Key (AIza...)" class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <div class="flex items-center gap-2">
-            <button id="btnSaveAIKey" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Enable Live Gemini</button>
-            <button id="btnClearAIKey" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">Use Smart Rubric</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Analytics Dashboard -->
-  <div id="modalAnalytics" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-        <h3 class="font-bold text-lg text-slate-900">Essay Mastery &amp; Rubric Analytics</h3>
-        <button id="closeAnalytics" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      </div>
-      <div id="analyticsBody" class="space-y-4"></div>
-    </div>
-  </div>
-
-  <!-- Modal: Share / Export -->
-  <div id="modalShare" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-        <h3 class="font-bold text-lg text-slate-900">Share &amp; Export Essay Bank</h3>
-        <button id="closeShare" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      </div>
-      <p class="text-sm text-slate-600">Copy your essays &amp; grades as a portable JSON snapshot, or export the full 25-question Doppler Effect bank.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <button id="btnCopyProgress" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Copy Progress Code</button>
-        <button id="btnDownloadJSON" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold">Download 25-Q JSON</button>
-      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        By default, essays use the instant built-in <strong>Smart Rubric Engine</strong> (zero setup, offline-friendly). Optionally paste a Gemini API key (kept in memory for this session only) to enable live <strong>Gemini 2.5 Flash</strong> grading.
+      </p>
       <div>
-        <label for="importBox" class="block text-xs font-semibold text-slate-600 mb-1">Import Progress Code (paste JSON)</label>
-        <textarea id="importBox" rows="3" placeholder='{"essays":{},"grades":{},"flagged":[]}' class="w-full p-2.5 text-xs font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-        <button id="btnImportProgress" type="button" class="mt-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Load Progress</button>
+        <label for="geminiKeyInput" class="block text-xs font-bold text-slate-700 mb-1">Gemini API Key (Optional)</label>
+        <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>
+      <div class="flex items-center justify-between gap-2">
+        <button id="btnClearGeminiKey" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Use Smart Rubric</button>
+        <button id="btnSaveGeminiKey" type="button" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Save Key (Session)</button>
+      </div>
+      <div id="aiModalMsg" class="text-xs font-semibold text-emerald-700 hidden"></div>
     </div>
   </div>
 
-  <!-- Floating Exit Zen Mode Button -->
-  <button id="btnExitZen" type="button" class="hidden fixed top-4 right-4 z-40 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white text-xs font-semibold shadow-lg border border-slate-700 backdrop-blur no-print flex items-center gap-1.5"><span>✕</span> <span>Exit Zen Mode</span> <span class="text-slate-400 font-mono text-[10px]">(Esc)</span></button>
+  <!-- Analytics Modal -->
+  <div id="analyticsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">Performance Analytics</h2>
+        <button data-close="analyticsModal" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">✕ Close</button>
+      </div>
+      <div id="analyticsBody" class="p-6 overflow-y-auto space-y-3 text-sm"></div>
+    </div>
+  </div>
 
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+  <!-- Share / Export Modal -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">Share / Export Progress</h2>
+        <button data-close="shareModal" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">✕ Close</button>
+      </div>
+      <p class="text-xs text-slate-600">Copy your progress snapshot to move between devices, or paste one below to restore.</p>
+      <textarea id="shareText" rows="5" class="w-full p-3 text-xs font-mono rounded-xl border border-slate-300 bg-slate-50"></textarea>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnCopyState" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Copy Snapshot</button>
+        <button id="btnImportState" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Import Snapshot</button>
+        <button id="btnDownloadJson" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Download JSON</button>
+      </div>
+      <div id="shareMsg" class="text-xs font-semibold text-emerald-700 hidden"></div>
+    </div>
+  </div>
+
+  <!-- Embedded Verified Dataset -->
+  <script id="qb-data" type="application/json">[{"id": 1, "topic": "Moving Observer (Approaching)", "difficulty": "Direct", "question": "A car drives at $36.0\\text{ m/s}$ directly toward a stationary police cruiser whose siren emits a $500\\text{ Hz}$ tone. Taking the speed of sound in air as $v = 343\\text{ m/s}$, derive and calculate the frequency $f'$ heard by the driver.", "expected": [{"label": "Observed frequency f'", "value": 552.5, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 447.5, "msg": "Sign flip: you used (v - v_o) instead of (v + v_o). Moving toward the source increases the observed frequency."}, {"value": 558.6, "msg": "Variable swap: you treated the car as a moving source v/(v - v_s) instead of a moving observer (v + v_o)/v."}], "formulaHints": ["v\\s*\\+\\s*v_?o|343\\s*\\+\\s*36|379", "500"], "hint": "The observer moves toward a stationary source ($v_s = 0$), so use $f' = f\\left(\\frac{v + v_o}{v}\\right)$.", "solution": "Since the source is at rest ($v_s = 0$) and the observer approaches ($+v_o$): $f' = f\\left(\\frac{v + v_o}{v}\\right) = 500\\left(\\frac{343 + 36.0}{343}\\right) = 552.5\\text{ Hz}$."}, {"id": 2, "topic": "Moving Source & Air Temperature", "difficulty": "Direct", "question": "A train moving at $40.0\\text{ m/s}$ sounds its $500\\text{ Hz}$ whistle as it approaches a stationary listener on a day when the air temperature is $24.0^\\circ\\text{C}$. First find the speed of sound $v$ at $24.0^\\circ\\text{C}$, then calculate the observed frequency $f'$.", "expected": [{"label": "Speed of sound v", "value": 345.2, "unit": "m/s", "tolPct": 1.5}, {"label": "Observed frequency f'", "value": 565.5, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 448.1, "msg": "Sign flip: you used (v + v_s) in the denominator instead of (v - v_s) for an approaching source."}, {"value": 566.0, "msg": "Close! You used v = 343 m/s instead of computing v at 24.0°C (v = 345.2 m/s)."}], "formulaHints": ["331|273|345", "v\\s*-\\s*v_?s|345.*-.*40"], "hint": "Compute $v = 331\\sqrt{1 + T_C/273}$ first, then apply $f' = f\\left(\\frac{v}{v - v_s}\\right)$.", "solution": "1) Speed of sound: $v = 331\\sqrt{1 + 24.0/273} = 345.2\\text{ m/s}$. 2) Approaching source: $f' = 500\\left(\\frac{345.2}{345.2 - 40.0}\\right) = 565.5\\text{ Hz}$."}, {"id": 3, "topic": "Moving Source (Receding)", "difficulty": "Direct", "question": "A fire truck moving away from a stationary pedestrian at $28.0\\text{ m/s}$ sounds a $600\\text{ Hz}$ siren. Assuming $v = 343\\text{ m/s}$, determine the frequency heard by the pedestrian.", "expected": [{"label": "Observed frequency f'", "value": 554.7, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 653.3, "msg": "Sign flip: a receding source lengthens the wavelength, requiring (v + v_s) in the denominator so f' < f."}], "formulaHints": ["v\\s*\\+\\s*v_?s|343\\s*\\+\\s*28|371", "600"], "hint": "For a receding source ($v_o = 0$), use $f' = f\\left(\\frac{v}{v + v_s}\\right)$.", "solution": "$f' = f\\left(\\frac{v}{v + v_s}\\right) = 600\\left(\\frac{343}{343 + 28.0}\\right) = 554.7\\text{ Hz}$."}, {"id": 4, "topic": "Moving Observer (Receding)", "difficulty": "Direct", "question": "A cyclist rides directly away from a stationary factory horn ($f = 800\\text{ Hz}$) at $25.0\\text{ m/s}$. Taking $v = 343\\text{ m/s}$, find the frequency detected by the cyclist.", "expected": [{"label": "Observed frequency f'", "value": 741.7, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 858.3, "msg": "Sign flip: moving away from the source reduces the relative wave speed to (v - v_o), lowering f'."}], "formulaHints": ["v\\s*-\\s*v_?o|343\\s*-\\s*25|318", "800"], "hint": "For an observer receding from a stationary source, $f' = f\\left(\\frac{v - v_o}{v}\\right)$.", "solution": "$f' = 800\\left(\\frac{343 - 25.0}{343}\\right) = 741.7\\text{ Hz}$."}, {"id": 5, "topic": "Approach & Recede Pair", "difficulty": "Direct", "question": "An airplane flying at half the speed of sound ($v_s = v/2 = 172\\text{ m/s}$, where $v = 344\\text{ m/s}$) emits a $5.00\\text{ kHz}$ sound. Calculate the frequency heard by a stationary ground listener (a) as the plane approaches and (b) after it passes and recedes.", "expected": [{"label": "(a) Approaching f'_app", "value": 10.0, "unit": "kHz", "tolPct": 2.0}, {"label": "(b) Receding f'_rec", "value": 3.33, "unit": "kHz", "tolPct": 2.0}], "traps": [{"value": 7.5, "msg": "Check the moving-source formula: f' = f / (1 ± v_s/v), not f(1 ± v_s/v)."}, {"value": 2.5, "msg": "You used the moving-observer formula f(1 - 0.5) instead of the moving-source formula f/(1 + 0.5)."}], "formulaHints": ["1\\s*-\\s*0\\.5|v\\s*-\\s*v_?s|172", "1\\s*\\+\\s*0\\.5|v\\s*\\+\\s*v_?s|516"], "hint": "Use $f'_{\\text{app}} = \\frac{f}{1 - v_s/v}$ and $f'_{\\text{rec}} = \\frac{f}{1 + v_s/v}$ with $v_s/v = 0.5$.", "solution": "(a) Approaching: $f'_{\\text{app}} = \\frac{5.00\\text{ kHz}}{1 - 0.5} = 10.0\\text{ kHz}$ ($10000\\text{ Hz}$). (b) Receding: $f'_{\\text{rec}} = \\frac{5.00\\text{ kHz}}{1 + 0.5} = 3.33\\text{ kHz}$ ($3333\\text{ Hz}$)."}, {"id": 6, "topic": "Doppler Wavelength Shift", "difficulty": "Direct", "question": "A train moves at $40.0\\text{ m/s}$ while sounding a $320\\text{ Hz}$ horn ($v = 343\\text{ m/s}$). Calculate the wavelength of the sound waves (a) directly in front of the train and (b) directly behind the train.", "expected": [{"label": "(a) Wavelength in front λ_front", "value": 0.947, "unit": "m", "tolPct": 2.0}, {"label": "(b) Wavelength behind λ_behind", "value": 1.197, "unit": "m", "tolPct": 2.0}], "traps": [{"value": 1.072, "msg": "That is the unshifted wavelength v/f. Account for the source displacement v_s T during each period."}], "formulaHints": ["v\\s*-\\s*v_?s|303", "v\\s*\\+\\s*v_?s|383"], "hint": "In front of a moving source $\\lambda_{\\text{front}} = \\frac{v - v_s}{f}$; behind it $\\lambda_{\\text{behind}} = \\frac{v + v_s}{f}$.", "solution": "(a) In front: $\\lambda_{\\text{front}} = \\frac{343 - 40.0}{320} = 0.947\\text{ m}$. (b) Behind: $\\lambda_{\\text{behind}} = \\frac{343 + 40.0}{320} = 1.197\\text{ m}$."}, {"id": 7, "topic": "Solving for Source Speed", "difficulty": "Direct", "question": "A stationary listener hears a frequency of $440\\text{ Hz}$ from an approaching emergency vehicle whose siren has a rest frequency of $400\\text{ Hz}$. Taking $v = 343\\text{ m/s}$, calculate the speed of the vehicle.", "expected": [{"label": "Source speed v_s", "value": 31.2, "unit": "m/s", "tolPct": 2.0}], "traps": [{"value": 34.3, "msg": "Algebra/formula error: you solved v_s = v(f'/f - 1) (moving observer) instead of v_s = v(1 - f/f') (moving source)."}], "formulaHints": ["v\\s*-\\s*v_?s|1\\s*-\\s*f/f'|400/440"], "hint": "Rearrange $f' = f\\frac{v}{v - v_s}$ to isolate $v_s = v\\left(1 - \\frac{f}{f'}\\right)$.", "solution": "From $440 = 400\\left(\\frac{343}{343 - v_s}\\right)$, we get $343 - v_s = 343\\left(\\frac{400}{440}\\right) = 311.8\\text{ m/s}$, so $v_s = 31.2\\text{ m/s}$."}, {"id": 8, "topic": "Both Moving (Opposite Directions)", "difficulty": "Medium", "question": "An ambulance travels at $33.5\\text{ m/s}$ with a $400\\text{ Hz}$ siren while a car approaches it in the opposite lane at $24.6\\text{ m/s}$. Taking $v = 345\\text{ m/s}$, find the frequency heard by the car's passenger (a) as they approach each other and (b) after they pass and move away from each other.", "expected": [{"label": "(a) Approaching f'", "value": 474.6, "unit": "Hz", "tolPct": 2.0}, {"label": "(b) Receding f''", "value": 338.6, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 472.5, "msg": "Variable swap: you placed the ambulance speed in the numerator (v_o) and the car speed in the denominator (v_s)."}], "formulaHints": ["345\\s*\\+\\s*24\\.6|369\\.6", "345\\s*-\\s*33\\.5|311\\.5"], "hint": "Apply the general Doppler formula $f' = f\\frac{v \\pm v_o}{v \\mp v_s}$ with $v_s = 33.5\\text{ m/s}$ and $v_o = 24.6\\text{ m/s}$.", "solution": "(a) Approaching: $f' = 400\\left(\\frac{345 + 24.6}{345 - 33.5}\\right) = 474.6\\text{ Hz}$. (b) Receding: $f'' = 400\\left(\\frac{345 - 24.6}{345 + 33.5}\\right) = 338.6\\text{ Hz}$."}, {"id": 9, "topic": "Unit Conversion & Both Moving", "difficulty": "Medium", "question": "Two trains on parallel tracks move directly toward each other: Train 1 moves at $130\\text{ km/h}$ and Train 2 moves at $90.0\\text{ km/h}$. Train 2 sounds its $500\\text{ Hz}$ horn. Taking $v = 343\\text{ m/s}$, calculate the frequency heard by the engineer on Train 1.", "expected": [{"label": "Observed frequency f'", "value": 596.1, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 934.8, "msg": "Unit error: you plugged km/h directly into the Doppler formula without converting to m/s (divide by 3.6)."}], "formulaHints": ["3\\.6|36\\.1|25(\\.0)?", "343\\s*\\+\\s*36\\.1|343\\s*-\\s*25"], "hint": "Convert both speeds to $\\text{m/s}$ by dividing by $3.6$, then use $f' = f\\frac{v + v_o}{v - v_s}$.", "solution": "$v_o = 130/3.6 = 36.11\\text{ m/s}$ and $v_s = 90.0/3.6 = 25.0\\text{ m/s}$. Thus $f' = 500\\left(\\frac{343 + 36.11}{343 - 25.0}\\right) = 596.1\\text{ Hz}$."}, {"id": 10, "topic": "Same-Direction Overtaking", "difficulty": "Medium", "question": "A train moves at $20.0\\text{ m/s}$ parallel to a highway while a car travels in the *same direction* at $40.0\\text{ m/s}$. The train's whistle is $320\\text{ Hz}$ and the car's horn is $510\\text{ Hz}$ ($v = 343\\text{ m/s}$). Find (a) the whistle frequency heard by the car driver while the car is behind the train, and (b) the horn frequency heard by a train passenger after the car passes in front.", "expected": [{"label": "(a) Whistle heard by car", "value": 337.6, "unit": "Hz", "tolPct": 2.0}, {"label": "(b) Horn heard by train", "value": 483.4, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 379.4, "msg": "Check the source sign in (a): when the car is behind the train, the train (source) is moving AWAY from the car (+v_s in denominator)."}], "formulaHints": ["343\\s*\\+\\s*40|383", "343\\s*\\+\\s*20|363"], "hint": "In both parts, the trailing vehicle moves *toward* the leading vehicle ($+v_o$), while the leading vehicle moves *away* from the trailing vehicle ($+v_s$).", "solution": "(a) Car (observer) moves toward train ($+40$), train (source) moves away ($+20$): $f' = 320\\left(\\frac{343 + 40}{343 + 20}\\right) = 337.6\\text{ Hz}$. (b) Train (observer) moves toward car ($+20$), car (source) moves away ($+40$): $f' = 510\\left(\\frac{343 + 20}{343 + 40}\\right) = 483.4\\text{ Hz}$."}, {"id": 11, "topic": "Speed from Two Observations", "difficulty": "Medium", "question": "Standing at a crosswalk ($v = 343\\text{ m/s}$), you hear $560\\text{ Hz}$ from an approaching ambulance siren and $480\\text{ Hz}$ after it passes you. Derive an expression for and calculate (a) the ambulance's speed $v_s$ and (b) the true rest frequency $f$ of the siren.", "expected": [{"label": "(a) Ambulance speed v_s", "value": 26.4, "unit": "m/s", "tolPct": 2.0}, {"label": "(b) True siren frequency f", "value": 516.9, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 520.0, "msg": "Watch out! The true frequency f is the harmonic mean 2 f_1 f_2 / (f_1 + f_2) = 516.9 Hz, not the arithmetic average 520 Hz."}], "formulaHints": ["560.*480|1040|80", "v_?s\\s*="], "hint": "Take the ratio $f_{\\text{app}} / f_{\\text{rec}} = \\frac{v + v_s}{v - v_s}$ to eliminate $f$ and solve for $v_s = v\\frac{f_{\\text{app}} - f_{\\text{rec}}}{f_{\\text{app}} + f_{\\text{rec}}}$.", "solution": "(a) From $\\frac{f_{\\text{app}}}{f_{\\text{rec}}} = \\frac{v + v_s}{v - v_s}$, solving gives $v_s = v\\frac{560 - 480}{560 + 480} = 343\\left(\\frac{80}{1040}\\right) = 26.4\\text{ m/s}$. (b) $f = f_{\\text{app}}\\left(1 - \\frac{v_s}{v}\\right) = 516.9\\text{ Hz}$."}, {"id": 12, "topic": "Total Frequency Drop", "difficulty": "Medium", "question": "A truck moving at $36.0\\text{ m/s}$ passes a police car moving at $45.0\\text{ m/s}$ in the opposite direction. If the police siren emits $500\\text{ Hz}$ and $v = 343\\text{ m/s}$, find the total change in frequency $\\Delta f = f_{\\text{app}} - f_{\\text{rec}}$ heard by the truck driver as they pass.", "expected": [{"label": "Frequency drop Δf", "value": 240.3, "unit": "Hz", "tolPct": 2.5}], "traps": [{"value": 635.9, "msg": "You found the approaching frequency f_app = 635.9 Hz, but forgot to subtract the receding frequency f_rec = 395.6 Hz."}], "formulaHints": ["635|636", "395|396"], "hint": "Compute both $f_{\\text{app}} = f\\frac{v+v_o}{v-v_s}$ and $f_{\\text{rec}} = f\\frac{v-v_o}{v+v_s}$, then take their difference.", "solution": "$f_{\\text{app}} = 500\\left(\\frac{343+36}{343-45}\\right) = 635.9\\text{ Hz}$ and $f_{\\text{rec}} = 500\\left(\\frac{343-36}{343+45}\\right) = 395.6\\text{ Hz}$. Thus $\\Delta f = 635.9 - 395.6 = 240.3\\text{ Hz}$."}, {"id": 13, "topic": "Underwater Sonar Doppler", "difficulty": "Medium", "question": "Submarine A (source) travels at $8.00\\text{ m/s}$ emitting a $1400\\text{ Hz}$ sonar signal in seawater ($v = 1533\\text{ m/s}$). Submarine B (observer) travels at $9.00\\text{ m/s}$. Calculate the frequency detected by Submarine B (a) as they approach each other head-on and (b) after they pass and recede.", "expected": [{"label": "(a) Approaching f'", "value": 1415.6, "unit": "Hz", "tolPct": 1.0}, {"label": "(b) Receding f''", "value": 1384.6, "unit": "Hz", "tolPct": 1.0}], "traps": [{"value": 1471.0, "msg": "Medium error: sound is traveling in seawater (v = 1533 m/s), not air (343 m/s)."}], "formulaHints": ["1533", "9\\.0|8\\.0"], "hint": "Use $v = 1533\\text{ m/s}$ in $f' = f\\frac{v \\pm v_o}{v \\mp v_s}$ with $v_s = 8.00\\text{ m/s}$ and $v_o = 9.00\\text{ m/s}$.", "solution": "(a) Approaching: $f' = 1400\\left(\\frac{1533 + 9.00}{1533 - 8.00}\\right) = 1415.6\\text{ Hz}$. (b) Receding: $f'' = 1400\\left(\\frac{1533 - 9.00}{1533 + 8.00}\\right) = 1384.6\\text{ Hz}$."}, {"id": 14, "topic": "Stationary Observer Frequency Drop", "difficulty": "Medium", "question": "A commuter train passes a stationary platform at $40.0\\text{ m/s}$ while sounding its $320\\text{ Hz}$ horn ($v = 343\\text{ m/s}$). Calculate the overall change in frequency $\\Delta f$ heard by a person on the platform as the train transitions from approaching to receding.", "expected": [{"label": "Overall change Δf", "value": 75.7, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 362.2, "msg": "That is only the approaching frequency f_app = 362.2 Hz. Subtract f_rec = 286.6 Hz to find the total change."}], "formulaHints": ["362|286|287", "343"], "hint": "Compute $\\Delta f = f\\left(\\frac{v}{v - v_s} - \\frac{v}{v + v_s}\\right)$.", "solution": "$f_{\\text{app}} = 320\\left(\\frac{343}{303}\\right) = 362.2\\text{ Hz}$, $f_{\\text{rec}} = 320\\left(\\frac{343}{383}\\right) = 286.6\\text{ Hz}$. Overall drop: $\\Delta f = 75.7\\text{ Hz}$."}, {"id": 15, "topic": "Reflected Echo Doppler (Bat)", "difficulty": "Medium", "question": "A bat flies directly toward a stationary cave wall at $5.00\\text{ m/s}$ while emitting a $40.0\\text{ kHz}$ chirp ($v = 343\\text{ m/s}$). Derive the two-step Doppler formula for the reflected wave and calculate the echo frequency received back by the bat.", "expected": [{"label": "Echo frequency f_echo", "value": 41.18, "unit": "kHz", "tolPct": 1.5}], "traps": [{"value": 40.59, "msg": "Single-shift error: you only computed the frequency arriving at the wall (40.59 kHz). The bat also moves toward the reflected echo!"}], "formulaHints": ["v\\s*\\+\\s*v_?[bo]|348", "v\\s*-\\s*v_?[bs]|338"], "hint": "Step 1: wall acts as a stationary observer ($f_w = f\\frac{v}{v - v_b}$). Step 2: wall re-emits as a stationary source to the approaching bat ($f_{\\text{echo}} = f_w \\frac{v + v_b}{v}$).", "solution": "Combining both shifts: $f_{\\text{echo}} = f\\left(\\frac{v + v_b}{v - v_b}\\right) = 40.0\\left(\\frac{343 + 5.00}{343 - 5.00}\\right) = 41.18\\text{ kHz}$ ($41.18\\text{ kHz} = 41183\\text{ Hz}$)."}, {"id": 16, "topic": "Precision Speed Measurement", "difficulty": "Medium", "question": "A physics student standing beside a track hears a train whistle at $442\\text{ Hz}$ as the train approaches and $441\\text{ Hz}$ as it recedes ($v = 343\\text{ m/s}$). Calculate the speed of the train.", "expected": [{"label": "Train speed v_s", "value": 0.388, "unit": "m/s", "tolPct": 3.0}], "traps": [{"value": 0.776, "msg": "Factor-of-2 error: the total shift from approaching to receding is approximately 2 f (v_s / v), not f (v_s / v)."}], "formulaHints": ["442\\s*-\\s*441|883", "343"], "hint": "Use the exact relation $v_s = v\\frac{f_{\\text{app}} - f_{\\text{rec}}}{f_{\\text{app}} + f_{\\text{rec}}}$.", "solution": "$v_s = 343\\left(\\frac{442 - 441}{442 + 441}\\right) = \\frac{343}{883} = 0.388\\text{ m/s}$."}, {"id": 17, "topic": "Exact Doppler Ratio", "difficulty": "Medium", "question": "A sound source moves past a stationary listener at a constant speed $v_s = 0.20 v$ (one-fifth the speed of sound). Derive and compute the exact ratio of the approaching frequency to the receding frequency, $f_{\\text{app}} / f_{\\text{rec}}$.", "expected": [{"label": "Frequency ratio f_app / f_rec", "value": 1.5, "unit": "", "tolPct": 1.5}], "traps": [{"value": 0.67, "msg": "Inverted ratio: you computed f_rec / f_app = 2/3 instead of f_app / f_rec = 3/2."}], "formulaHints": ["1\\s*\\+\\s*0\\.2|v\\s*\\+\\s*v_?s|1\\.2", "1\\s*-\\s*0\\.2|v\\s*-\\s*v_?s|0\\.8"], "hint": "Divide $f_{\\text{app}} = \\frac{f}{1 - v_s/v}$ by $f_{\\text{rec}} = \\frac{f}{1 + v_s/v}$.", "solution": "$\\frac{f_{\\text{app}}}{f_{\\text{rec}}} = \\frac{v + v_s}{v - v_s} = \\frac{1 + 0.20}{1 - 0.20} = \\frac{1.20}{0.80} = 1.50$ (or $3:2$)."}, {"id": 18, "topic": "Moving Observer Frequency Drop", "difficulty": "Medium", "question": "A car moving at $36.0\\text{ m/s}$ drives past a stationary police car whose siren emits $500\\text{ Hz}$ ($v = 343\\text{ m/s}$). Derive a simplified formula for the change in frequency $\\Delta f = f_{\\text{app}} - f_{\\text{rec}}$ heard by the car driver and calculate its value.", "expected": [{"label": "Frequency change Δf", "value": 105.0, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 52.5, "msg": "Half-shift error: you computed only the shift from rest to approaching (52.5 Hz), not the full drop from approaching to receding (2 f v_o / v)."}], "formulaHints": ["2.*v_?o|552|447|448", "343"], "hint": "Subtract $f_{\\text{rec}} = f\\frac{v - v_o}{v}$ from $f_{\\text{app}} = f\\frac{v + v_o}{v}$ to get $\\Delta f = \\frac{2 f v_o}{v}$.", "solution": "$\\Delta f = f\\left(\\frac{v + v_o}{v} - \\frac{v - v_o}{v}\\right) = \\frac{2 f v_o}{v} = \\frac{2(500)(36.0)}{343} = 105.0\\text{ Hz}$."}, {"id": 19, "topic": "Source vs. Observer Asymmetry", "difficulty": "Medium", "question": "In Case 1, a sound source approaches a stationary observer at $v/4$. In Case 2, an observer approaches a stationary source of the same frequency at $v/4$. Derive and compute the exact ratio $f'_1 / f'_2$.", "expected": [{"label": "Ratio f'_1 / f'_2", "value": 1.067, "unit": "", "tolPct": 1.5}], "traps": [{"value": 1.0, "msg": "Sound Doppler is NOT symmetric! A moving source changes wavelength (f/(1-0.25) = 1.333 f), while a moving observer changes wave speed (1.25 f)."}], "formulaHints": ["4/3|1\\.33|0\\.75", "5/4|1\\.25"], "hint": "Compute $f'_1 = \\frac{f}{1 - 1/4}$ and $f'_2 = f(1 + 1/4)$, then divide.", "solution": "$f'_1 = \\frac{f}{3/4} = \\frac{4}{3}f$ and $f'_2 = \\frac{5}{4}f$. Thus $\\frac{f'_1}{f'_2} = \\frac{4/3}{5/4} = \\frac{16}{15} \\approx 1.067$."}, {"id": 20, "topic": "Chase Scenario (Solving for Observer Speed)", "difficulty": "Medium", "question": "A police car traveling at $40.0\\text{ m/s}$ chases a suspect's car moving in the same direction ahead of it. The police siren emits $600\\text{ Hz}$, and the suspect hears $620\\text{ Hz}$ ($v = 343\\text{ m/s}$). Determine the speed of the suspect's car.", "expected": [{"label": "Suspect's speed v_o", "value": 29.9, "unit": "m/s", "tolPct": 2.0}], "traps": [{"value": 29.9, "msg": "Check the sign of v_o: the suspect is ahead and moving AWAY from the police car, so the numerator is (v - v_o)."}], "formulaHints": ["343\\s*-\\s*v_?o", "343\\s*-\\s*40|303"], "hint": "Police (source) approaches ($-v_s$ in denominator); suspect (observer) recedes ($-v_o$ in numerator): $f' = f\\frac{v - v_o}{v - v_s}$.", "solution": "$620 = 600\\left(\\frac{343 - v_o}{343 - 40.0}\\right) \\implies 343 - v_o = \\frac{620}{600}(303) = 313.1 \\implies v_o = 29.9\\text{ m/s}$."}, {"id": 21, "topic": "Relative Motion & Position Deduction", "difficulty": "Hard", "question": "A car horn has a rest frequency of $440\\text{ Hz}$. While the car moves down a straight road, a bicyclist riding in the *same direction* at one-third the car's speed ($v_b = v_c/3$) hears $415\\text{ Hz}$ ($v = 343\\text{ m/s}$). First deduce whether the cyclist is ahead of or behind the car, then calculate the car's speed $v_c$.", "expected": [{"label": "Car speed v_c", "value": 32.0, "unit": "m/s", "tolPct": 2.5}], "traps": [{"value": 28.4, "msg": "Sign error: since f' < f and the car is faster, the car must be pulling away ahead of the cyclist (+v_c in denominator, +v_c/3 in numerator)."}], "formulaHints": ["behind|ahead", "v_?c/3|1/3"], "hint": "Because $f' < f$, the distance between them is increasing; since the car is faster, the cyclist must be *behind* the car, giving $f' = f\\frac{v + v_c/3}{v + v_c}$.", "solution": "Since $f' = 415\\text{ Hz} < 440\\text{ Hz}$ and $v_c > v_b$, the car is pulling away ahead of the cyclist (cyclist is **behind**). Thus $415 = 440\\left(\\frac{343 + v_c/3}{343 + v_c}\\right) \\implies (415 - \\frac{440}{3})v_c = 25(343) \\implies v_c = 32.0\\text{ m/s}$."}, {"id": 22, "topic": "Double-Moving Echo Reflection", "difficulty": "Hard", "question": "Car A travels at $20.0\\text{ m/s}$ directly toward a flat-fronted Truck B moving at $15.0\\text{ m/s}$ in the opposite direction ($v = 343\\text{ m/s}$). Car A emits a $1000\\text{ Hz}$ horn pulse that reflects off Truck B back to Car A. Calculate (a) the frequency $f_1$ striking Truck B and (b) the echo frequency $f_2$ heard back by Car A.", "expected": [{"label": "(a) Frequency at Truck B f_1", "value": 1108.4, "unit": "Hz", "tolPct": 1.5}, {"label": "(b) Echo frequency at Car A f_2", "value": 1226.6, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 1227.3, "msg": "Close, but don't combine speeds as v_rel = 35 m/s! Apply two separate Doppler steps: f_2 = f (v+v_T)(v+v_C) / [(v-v_C)(v-v_T)]."}], "formulaHints": ["343\\s*\\+\\s*15|358", "343\\s*-\\s*20|323"], "hint": "Treat Truck B first as a moving observer ($f_1 = f\\frac{v+v_T}{v-v_C}$), then as a moving source re-emitting $f_1$ back to Car A ($f_2 = f_1\\frac{v+v_C}{v-v_T}$).", "solution": "(a) At Truck B: $f_1 = 1000\\left(\\frac{343 + 15}{343 - 20}\\right) = 1108.4\\text{ Hz}$. (b) Reflected to Car A: $f_2 = 1108.4\\left(\\frac{343 + 20}{343 - 15}\\right) = 1226.6\\text{ Hz}$."}, {"id": 23, "topic": "Doppler Beats with Wall Echo", "difficulty": "Hard", "question": "A $500\\text{ Hz}$ tuning fork moves at $4.00\\text{ m/s}$ directly away from a stationary observer and directly toward a flat stationary wall ($v = 343\\text{ m/s}$). Find (a) the direct frequency heard by the observer, (b) the reflected echo frequency heard by the observer, and (c) the beat frequency $f_{\\text{beat}} = |f_{\\text{echo}} - f_{\\text{direct}}|$.", "expected": [{"label": "(a) Direct frequency", "value": 494.24, "unit": "Hz", "tolPct": 1.0}, {"label": "(b) Echo frequency", "value": 505.9, "unit": "Hz", "tolPct": 1.0}, {"label": "(c) Beat frequency", "value": 11.66, "unit": "Hz", "tolPct": 3.0}], "traps": [{"value": 5.83, "msg": "You found only one shift from 500 Hz (~5.8 Hz), whereas the beat frequency is the difference between the upward-shifted echo and downward-shifted direct wave."}], "formulaHints": ["343\\s*\\+\\s*4|347", "343\\s*-\\s*4|339"], "hint": "The direct wave comes from a receding source ($v + v_s$), while the echo reflects off the wall at the approaching-source frequency ($v - v_s$).", "solution": "(a) Direct: $f_{\\text{dir}} = 500\\left(\\frac{343}{343+4.00}\\right) = 494.24\\text{ Hz}$. (b) Echo: $f_{\\text{echo}} = 500\\left(\\frac{343}{343-4.00}\\right) = 505.90\\text{ Hz}$. (c) Beats: $f_{\\text{beat}} = 505.90 - 494.24 = 11.66\\text{ Hz}$."}, {"id": 24, "topic": "2D Radial Velocity Doppler", "difficulty": "Hard", "question": "A race car drives along a straight track at $50.0\\text{ m/s}$ emitting a $700\\text{ Hz}$ engine note ($v = 343\\text{ m/s}$). A spectator stands off to the side of the track. At the instant the line of sight from the car to the spectator makes an angle of $60.0^\\circ$ with the car's velocity vector (while approaching), calculate the frequency heard by the spectator.", "expected": [{"label": "Observed frequency f'", "value": 755.0, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 819.5, "msg": "Radial projection missed: only the component of velocity along the line of sight (v_s cos 60° = 25.0 m/s) causes a Doppler shift."}], "formulaHints": ["cos\\s*\\(?60|25(\\.0)?", "343\\s*-\\s*25|318"], "hint": "Only the radial velocity component toward the observer matters: $v_{s,\\text{radial}} = v_s\\cos\\theta$.", "solution": "$v_{s,\\text{rad}} = 50.0\\cos(60.0^\\circ) = 25.0\\text{ m/s}$. Thus $f' = 700\\left(\\frac{343}{343 - 25.0}\\right) = 755.0\\text{ Hz}$."}, {"id": 25, "topic": "Doppler Effect with Wind", "difficulty": "Hard", "question": "A train approaches a stationary listener at $30.0\\text{ m/s}$ while sounding a $600\\text{ Hz}$ whistle. A steady $15.0\\text{ m/s}$ wind blows directly from the train toward the listener ($v_{\\text{still air}} = 343\\text{ m/s}$). Determine the effective speed of sound relative to the ground and calculate the frequency heard by the listener.", "expected": [{"label": "Effective wave speed v_eff", "value": 358.0, "unit": "m/s", "tolPct": 1.0}, {"label": "Observed frequency f'", "value": 654.9, "unit": "Hz", "tolPct": 1.5}], "traps": [{"value": 657.5, "msg": "Wind ignored: a tailwind from source to observer increases the ground speed of sound to v_eff = v + v_wind = 358 m/s."}], "formulaHints": ["343\\s*\\+\\s*15|358", "358\\s*-\\s*30|328"], "hint": "Replace $v$ with $v_{\\text{eff}} = v + v_{\\text{wind}}$ in $f' = f\\frac{v_{\\text{eff}}}{v_{\\text{eff}} - v_s}$.", "solution": "With the wind blowing toward the listener, $v_{\\text{eff}} = 343 + 15.0 = 358.0\\text{ m/s}$. Then $f' = 600\\left(\\frac{358.0}{358.0 - 30.0}\\right) = 654.9\\text{ Hz}$."}]</script>
 
   <script>
-    const QUESTIONS = [{"id": 1, "topic": "Moving Observer (Approaching)", "difficulty": "Direct", "question": "A car drives at $36.0\\text{ m/s}$ directly toward a stationary police cruiser whose siren emits a $500\\text{ Hz}$ tone. Taking the speed of sound in air as $v = 343\\text{ m/s}$, derive and calculate the frequency $f'$ heard by the driver.", "expected": [{"label": "Observed frequency f'", "value": 552.5, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 447.5, "msg": "Sign flip: you used (v - v_o) instead of (v + v_o). Moving toward the source increases the observed frequency."}, {"value": 558.6, "msg": "Variable swap: you treated the car as a moving source v/(v - v_s) instead of a moving observer (v + v_o)/v."}], "formulaHints": ["v\\s*\\+\\s*v_?o|343\\s*\\+\\s*36|379", "500"], "hint": "The observer moves toward a stationary source ($v_s = 0$), so use $f' = f\\left(\\frac{v + v_o}{v}\\right)$.", "solution": "Since the source is at rest ($v_s = 0$) and the observer approaches ($+v_o$): $f' = f\\left(\\frac{v + v_o}{v}\\right) = 500\\left(\\frac{343 + 36.0}{343}\\right) = 552.5\\text{ Hz}$."}, {"id": 2, "topic": "Moving Source & Air Temperature", "difficulty": "Direct", "question": "A train moving at $40.0\\text{ m/s}$ sounds its $500\\text{ Hz}$ whistle as it approaches a stationary listener on a day when the air temperature is $24.0^\\circ\\text{C}$. First find the speed of sound $v$ at $24.0^\\circ\\text{C}$, then calculate the observed frequency $f'$.", "expected": [{"label": "Speed of sound v", "value": 345.2, "unit": "m/s", "tolPct": 1.5}, {"label": "Observed frequency f'", "value": 565.5, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 448.1, "msg": "Sign flip: you used (v + v_s) in the denominator instead of (v - v_s) for an approaching source."}, {"value": 566.0, "msg": "Close! You used v = 343 m/s instead of computing v at 24.0°C (v = 345.2 m/s)."}], "formulaHints": ["331|273|345", "v\\s*-\\s*v_?s|345.*-.*40"], "hint": "Compute $v = 331\\sqrt{1 + T_C/273}$ first, then apply $f' = f\\left(\\frac{v}{v - v_s}\\right)$.", "solution": "1) Speed of sound: $v = 331\\sqrt{1 + 24.0/273} = 345.2\\text{ m/s}$. 2) Approaching source: $f' = 500\\left(\\frac{345.2}{345.2 - 40.0}\\right) = 565.5\\text{ Hz}$."}, {"id": 3, "topic": "Moving Source (Receding)", "difficulty": "Direct", "question": "A fire truck moving away from a stationary pedestrian at $28.0\\text{ m/s}$ sounds a $600\\text{ Hz}$ siren. Assuming $v = 343\\text{ m/s}$, determine the frequency heard by the pedestrian.", "expected": [{"label": "Observed frequency f'", "value": 554.7, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 653.3, "msg": "Sign flip: a receding source lengthens the wavelength, requiring (v + v_s) in the denominator so f' < f."}], "formulaHints": ["v\\s*\\+\\s*v_?s|343\\s*\\+\\s*28|371", "600"], "hint": "For a receding source ($v_o = 0$), use $f' = f\\left(\\frac{v}{v + v_s}\\right)$.", "solution": "$f' = f\\left(\\frac{v}{v + v_s}\\right) = 600\\left(\\frac{343}{343 + 28.0}\\right) = 554.7\\text{ Hz}$."}, {"id": 4, "topic": "Moving Observer (Receding)", "difficulty": "Direct", "question": "A cyclist rides directly away from a stationary factory horn ($f = 800\\text{ Hz}$) at $25.0\\text{ m/s}$. Taking $v = 343\\text{ m/s}$, find the frequency detected by the cyclist.", "expected": [{"label": "Observed frequency f'", "value": 741.7, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 858.3, "msg": "Sign flip: moving away from the source reduces the relative wave speed to (v - v_o), lowering f'."}], "formulaHints": ["v\\s*-\\s*v_?o|343\\s*-\\s*25|318", "800"], "hint": "For an observer receding from a stationary source, $f' = f\\left(\\frac{v - v_o}{v}\\right)$.", "solution": "$f' = 800\\left(\\frac{343 - 25.0}{343}\\right) = 741.7\\text{ Hz}$."}, {"id": 5, "topic": "Approach & Recede Pair", "difficulty": "Direct", "question": "An airplane flying at half the speed of sound ($v_s = v/2 = 172\\text{ m/s}$, where $v = 344\\text{ m/s}$) emits a $5.00\\text{ kHz}$ sound. Calculate the frequency heard by a stationary ground listener (a) as the plane approaches and (b) after it passes and recedes.", "expected": [{"label": "(a) Approaching f'_app", "value": 10.0, "unit": "kHz", "tolPct": 2.0}, {"label": "(b) Receding f'_rec", "value": 3.33, "unit": "kHz", "tolPct": 2.0}], "traps": [{"value": 7.5, "msg": "Check the moving-source formula: f' = f / (1 ± v_s/v), not f(1 ± v_s/v)."}, {"value": 2.5, "msg": "You used the moving-observer formula f(1 - 0.5) instead of the moving-source formula f/(1 + 0.5)."}], "formulaHints": ["1\\s*-\\s*0\\.5|v\\s*-\\s*v_?s|172", "1\\s*\\+\\s*0\\.5|v\\s*\\+\\s*v_?s|516"], "hint": "Use $f'_{\\text{app}} = \\frac{f}{1 - v_s/v}$ and $f'_{\\text{rec}} = \\frac{f}{1 + v_s/v}$ with $v_s/v = 0.5$.", "solution": "(a) Approaching: $f'_{\\text{app}} = \\frac{5.00\\text{ kHz}}{1 - 0.5} = 10.0\\text{ kHz}$ ($10000\\text{ Hz}$). (b) Receding: $f'_{\\text{rec}} = \\frac{5.00\\text{ kHz}}{1 + 0.5} = 3.33\\text{ kHz}$ ($3333\\text{ Hz}$)."}, {"id": 6, "topic": "Doppler Wavelength Shift", "difficulty": "Direct", "question": "A train moves at $40.0\\text{ m/s}$ while sounding a $320\\text{ Hz}$ horn ($v = 343\\text{ m/s}$). Calculate the wavelength of the sound waves (a) directly in front of the train and (b) directly behind the train.", "expected": [{"label": "(a) Wavelength in front λ_front", "value": 0.947, "unit": "m", "tolPct": 2.0}, {"label": "(b) Wavelength behind λ_behind", "value": 1.197, "unit": "m", "tolPct": 2.0}], "traps": [{"value": 1.072, "msg": "That is the unshifted wavelength v/f. Account for the source displacement v_s T during each period."}], "formulaHints": ["v\\s*-\\s*v_?s|303", "v\\s*\\+\\s*v_?s|383"], "hint": "In front of a moving source $\\lambda_{\\text{front}} = \\frac{v - v_s}{f}$; behind it $\\lambda_{\\text{behind}} = \\frac{v + v_s}{f}$.", "solution": "(a) In front: $\\lambda_{\\text{front}} = \\frac{343 - 40.0}{320} = 0.947\\text{ m}$. (b) Behind: $\\lambda_{\\text{behind}} = \\frac{343 + 40.0}{320} = 1.197\\text{ m}$."}, {"id": 7, "topic": "Solving for Source Speed", "difficulty": "Direct", "question": "A stationary listener hears a frequency of $440\\text{ Hz}$ from an approaching emergency vehicle whose siren has a rest frequency of $400\\text{ Hz}$. Taking $v = 343\\text{ m/s}$, calculate the speed of the vehicle.", "expected": [{"label": "Source speed v_s", "value": 31.2, "unit": "m/s", "tolPct": 2.0}], "traps": [{"value": 34.3, "msg": "Algebra/formula error: you solved v_s = v(f'/f - 1) (moving observer) instead of v_s = v(1 - f/f') (moving source)."}], "formulaHints": ["v\\s*-\\s*v_?s|1\\s*-\\s*f/f'|400/440"], "hint": "Rearrange $f' = f\\frac{v}{v - v_s}$ to isolate $v_s = v\\left(1 - \\frac{f}{f'}\\right)$.", "solution": "From $440 = 400\\left(\\frac{343}{343 - v_s}\\right)$, we get $343 - v_s = 343\\left(\\frac{400}{440}\\right) = 311.8\\text{ m/s}$, so $v_s = 31.2\\text{ m/s}$."}, {"id": 8, "topic": "Both Moving (Opposite Directions)", "difficulty": "Medium", "question": "An ambulance travels at $33.5\\text{ m/s}$ with a $400\\text{ Hz}$ siren while a car approaches it in the opposite lane at $24.6\\text{ m/s}$. Taking $v = 345\\text{ m/s}$, find the frequency heard by the car's passenger (a) as they approach each other and (b) after they pass and move away from each other.", "expected": [{"label": "(a) Approaching f'", "value": 474.6, "unit": "Hz", "tolPct": 2.0}, {"label": "(b) Receding f''", "value": 338.6, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 472.5, "msg": "Variable swap: you placed the ambulance speed in the numerator (v_o) and the car speed in the denominator (v_s)."}], "formulaHints": ["345\\s*\\+\\s*24\\.6|369\\.6", "345\\s*-\\s*33\\.5|311\\.5"], "hint": "Apply the general Doppler formula $f' = f\\frac{v \\pm v_o}{v \\mp v_s}$ with $v_s = 33.5\\text{ m/s}$ and $v_o = 24.6\\text{ m/s}$.", "solution": "(a) Approaching: $f' = 400\\left(\\frac{345 + 24.6}{345 - 33.5}\\right) = 474.6\\text{ Hz}$. (b) Receding: $f'' = 400\\left(\\frac{345 - 24.6}{345 + 33.5}\\right) = 338.6\\text{ Hz}$."}, {"id": 9, "topic": "Unit Conversion & Both Moving", "difficulty": "Medium", "question": "Two trains on parallel tracks move directly toward each other: Train 1 moves at $130\\text{ km/h}$ and Train 2 moves at $90.0\\text{ km/h}$. Train 2 sounds its $500\\text{ Hz}$ horn. Taking $v = 343\\text{ m/s}$, calculate the frequency heard by the engineer on Train 1.", "expected": [{"label": "Observed frequency f'", "value": 596.1, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 934.8, "msg": "Unit error: you plugged km/h directly into the Doppler formula without converting to m/s (divide by 3.6)."}], "formulaHints": ["3\\.6|36\\.1|25(\\.0)?", "343\\s*\\+\\s*36\\.1|343\\s*-\\s*25"], "hint": "Convert both speeds to $\\text{m/s}$ by dividing by $3.6$, then use $f' = f\\frac{v + v_o}{v - v_s}$.", "solution": "$v_o = 130/3.6 = 36.11\\text{ m/s}$ and $v_s = 90.0/3.6 = 25.0\\text{ m/s}$. Thus $f' = 500\\left(\\frac{343 + 36.11}{343 - 25.0}\\right) = 596.1\\text{ Hz}$."}, {"id": 10, "topic": "Same-Direction Overtaking", "difficulty": "Medium", "question": "A train moves at $20.0\\text{ m/s}$ parallel to a highway while a car travels in the *same direction* at $40.0\\text{ m/s}$. The train's whistle is $320\\text{ Hz}$ and the car's horn is $510\\text{ Hz}$ ($v = 343\\text{ m/s}$). Find (a) the whistle frequency heard by the car driver while the car is behind the train, and (b) the horn frequency heard by a train passenger after the car passes in front.", "expected": [{"label": "(a) Whistle heard by car", "value": 337.6, "unit": "Hz", "tolPct": 2.0}, {"label": "(b) Horn heard by train", "value": 483.4, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 379.4, "msg": "Check the source sign in (a): when the car is behind the train, the train (source) is moving AWAY from the car (+v_s in denominator)."}], "formulaHints": ["343\\s*\\+\\s*40|383", "343\\s*\\+\\s*20|363"], "hint": "In both parts, the trailing vehicle moves *toward* the leading vehicle ($+v_o$), while the leading vehicle moves *away* from the trailing vehicle ($+v_s$).", "solution": "(a) Car (observer) moves toward train ($+40$), train (source) moves away ($+20$): $f' = 320\\left(\\frac{343 + 40}{343 + 20}\\right) = 337.6\\text{ Hz}$. (b) Train (observer) moves toward car ($+20$), car (source) moves away ($+40$): $f' = 510\\left(\\frac{343 + 20}{343 + 40}\\right) = 483.4\\text{ Hz}$."}, {"id": 11, "topic": "Speed from Two Observations", "difficulty": "Medium", "question": "Standing at a crosswalk ($v = 343\\text{ m/s}$), you hear $560\\text{ Hz}$ from an approaching ambulance siren and $480\\text{ Hz}$ after it passes you. Derive an expression for and calculate (a) the ambulance's speed $v_s$ and (b) the true rest frequency $f$ of the siren.", "expected": [{"label": "(a) Ambulance speed v_s", "value": 26.4, "unit": "m/s", "tolPct": 2.0}, {"label": "(b) True siren frequency f", "value": 516.9, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 520.0, "msg": "Watch out! The true frequency f is the harmonic mean 2 f_1 f_2 / (f_1 + f_2) = 516.9 Hz, not the arithmetic average 520 Hz."}], "formulaHints": ["560.*480|1040|80", "v_?s\\s*="], "hint": "Take the ratio $f_{\\text{app}} / f_{\\text{rec}} = \\frac{v + v_s}{v - v_s}$ to eliminate $f$ and solve for $v_s = v\\frac{f_{\\text{app}} - f_{\\text{rec}}}{f_{\\text{app}} + f_{\\text{rec}}}$.", "solution": "(a) From $\\frac{f_{\\text{app}}}{f_{\\text{rec}}} = \\frac{v + v_s}{v - v_s}$, solving gives $v_s = v\\frac{560 - 480}{560 + 480} = 343\\left(\\frac{80}{1040}\\right) = 26.4\\text{ m/s}$. (b) $f = f_{\\text{app}}\\left(1 - \\frac{v_s}{v}\\right) = 516.9\\text{ Hz}$."}, {"id": 12, "topic": "Total Frequency Drop", "difficulty": "Medium", "question": "A truck moving at $36.0\\text{ m/s}$ passes a police car moving at $45.0\\text{ m/s}$ in the opposite direction. If the police siren emits $500\\text{ Hz}$ and $v = 343\\text{ m/s}$, find the total change in frequency $\\Delta f = f_{\\text{app}} - f_{\\text{rec}}$ heard by the truck driver as they pass.", "expected": [{"label": "Frequency drop Δf", "value": 240.3, "unit": "Hz", "tolPct": 2.5}], "traps": [{"value": 635.9, "msg": "You found the approaching frequency f_app = 635.9 Hz, but forgot to subtract the receding frequency f_rec = 395.6 Hz."}], "formulaHints": ["635|636", "395|396"], "hint": "Compute both $f_{\\text{app}} = f\\frac{v+v_o}{v-v_s}$ and $f_{\\text{rec}} = f\\frac{v-v_o}{v+v_s}$, then take their difference.", "solution": "$f_{\\text{app}} = 500\\left(\\frac{343+36}{343-45}\\right) = 635.9\\text{ Hz}$ and $f_{\\text{rec}} = 500\\left(\\frac{343-36}{343+45}\\right) = 395.6\\text{ Hz}$. Thus $\\Delta f = 635.9 - 395.6 = 240.3\\text{ Hz}$."}, {"id": 13, "topic": "Underwater Sonar Doppler", "difficulty": "Medium", "question": "Submarine A (source) travels at $8.00\\text{ m/s}$ emitting a $1400\\text{ Hz}$ sonar signal in seawater ($v = 1533\\text{ m/s}$). Submarine B (observer) travels at $9.00\\text{ m/s}$. Calculate the frequency detected by Submarine B (a) as they approach each other head-on and (b) after they pass and recede.", "expected": [{"label": "(a) Approaching f'", "value": 1415.6, "unit": "Hz", "tolPct": 1.0}, {"label": "(b) Receding f''", "value": 1384.6, "unit": "Hz", "tolPct": 1.0}], "traps": [{"value": 1471.0, "msg": "Medium error: sound is traveling in seawater (v = 1533 m/s), not air (343 m/s)."}], "formulaHints": ["1533", "9\\.0|8\\.0"], "hint": "Use $v = 1533\\text{ m/s}$ in $f' = f\\frac{v \\pm v_o}{v \\mp v_s}$ with $v_s = 8.00\\text{ m/s}$ and $v_o = 9.00\\text{ m/s}$.", "solution": "(a) Approaching: $f' = 1400\\left(\\frac{1533 + 9.00}{1533 - 8.00}\\right) = 1415.6\\text{ Hz}$. (b) Receding: $f'' = 1400\\left(\\frac{1533 - 9.00}{1533 + 8.00}\\right) = 1384.6\\text{ Hz}$."}, {"id": 14, "topic": "Stationary Observer Frequency Drop", "difficulty": "Medium", "question": "A commuter train passes a stationary platform at $40.0\\text{ m/s}$ while sounding its $320\\text{ Hz}$ horn ($v = 343\\text{ m/s}$). Calculate the overall change in frequency $\\Delta f$ heard by a person on the platform as the train transitions from approaching to receding.", "expected": [{"label": "Overall change Δf", "value": 75.7, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 362.2, "msg": "That is only the approaching frequency f_app = 362.2 Hz. Subtract f_rec = 286.6 Hz to find the total change."}], "formulaHints": ["362|286|287", "343"], "hint": "Compute $\\Delta f = f\\left(\\frac{v}{v - v_s} - \\frac{v}{v + v_s}\\right)$.", "solution": "$f_{\\text{app}} = 320\\left(\\frac{343}{303}\\right) = 362.2\\text{ Hz}$, $f_{\\text{rec}} = 320\\left(\\frac{343}{383}\\right) = 286.6\\text{ Hz}$. Overall drop: $\\Delta f = 75.7\\text{ Hz}$."}, {"id": 15, "topic": "Reflected Echo Doppler (Bat)", "difficulty": "Medium", "question": "A bat flies directly toward a stationary cave wall at $5.00\\text{ m/s}$ while emitting a $40.0\\text{ kHz}$ chirp ($v = 343\\text{ m/s}$). Derive the two-step Doppler formula for the reflected wave and calculate the echo frequency received back by the bat.", "expected": [{"label": "Echo frequency f_echo", "value": 41.18, "unit": "kHz", "tolPct": 1.5}], "traps": [{"value": 40.59, "msg": "Single-shift error: you only computed the frequency arriving at the wall (40.59 kHz). The bat also moves toward the reflected echo!"}], "formulaHints": ["v\\s*\\+\\s*v_?[bo]|348", "v\\s*-\\s*v_?[bs]|338"], "hint": "Step 1: wall acts as a stationary observer ($f_w = f\\frac{v}{v - v_b}$). Step 2: wall re-emits as a stationary source to the approaching bat ($f_{\\text{echo}} = f_w \\frac{v + v_b}{v}$).", "solution": "Combining both shifts: $f_{\\text{echo}} = f\\left(\\frac{v + v_b}{v - v_b}\\right) = 40.0\\left(\\frac{343 + 5.00}{343 - 5.00}\\right) = 41.18\\text{ kHz}$ ($41.18\\text{ kHz} = 41183\\text{ Hz}$)."}, {"id": 16, "topic": "Precision Speed Measurement", "difficulty": "Medium", "question": "A physics student standing beside a track hears a train whistle at $442\\text{ Hz}$ as the train approaches and $441\\text{ Hz}$ as it recedes ($v = 343\\text{ m/s}$). Calculate the speed of the train.", "expected": [{"label": "Train speed v_s", "value": 0.388, "unit": "m/s", "tolPct": 3.0}], "traps": [{"value": 0.776, "msg": "Factor-of-2 error: the total shift from approaching to receding is approximately 2 f (v_s / v), not f (v_s / v)."}], "formulaHints": ["442\\s*-\\s*441|883", "343"], "hint": "Use the exact relation $v_s = v\\frac{f_{\\text{app}} - f_{\\text{rec}}}{f_{\\text{app}} + f_{\\text{rec}}}$.", "solution": "$v_s = 343\\left(\\frac{442 - 441}{442 + 441}\\right) = \\frac{343}{883} = 0.388\\text{ m/s}$."}, {"id": 17, "topic": "Exact Doppler Ratio", "difficulty": "Medium", "question": "A sound source moves past a stationary listener at a constant speed $v_s = 0.20 v$ (one-fifth the speed of sound). Derive and compute the exact ratio of the approaching frequency to the receding frequency, $f_{\\text{app}} / f_{\\text{rec}}$.", "expected": [{"label": "Frequency ratio f_app / f_rec", "value": 1.5, "unit": "", "tolPct": 1.5}], "traps": [{"value": 0.67, "msg": "Inverted ratio: you computed f_rec / f_app = 2/3 instead of f_app / f_rec = 3/2."}], "formulaHints": ["1\\s*\\+\\s*0\\.2|v\\s*\\+\\s*v_?s|1\\.2", "1\\s*-\\s*0\\.2|v\\s*-\\s*v_?s|0\\.8"], "hint": "Divide $f_{\\text{app}} = \\frac{f}{1 - v_s/v}$ by $f_{\\text{rec}} = \\frac{f}{1 + v_s/v}$.", "solution": "$\\frac{f_{\\text{app}}}{f_{\\text{rec}}} = \\frac{v + v_s}{v - v_s} = \\frac{1 + 0.20}{1 - 0.20} = \\frac{1.20}{0.80} = 1.50$ (or $3:2$)."}, {"id": 18, "topic": "Moving Observer Frequency Drop", "difficulty": "Medium", "question": "A car moving at $36.0\\text{ m/s}$ drives past a stationary police car whose siren emits $500\\text{ Hz}$ ($v = 343\\text{ m/s}$). Derive a simplified formula for the change in frequency $\\Delta f = f_{\\text{app}} - f_{\\text{rec}}$ heard by the car driver and calculate its value.", "expected": [{"label": "Frequency change Δf", "value": 105.0, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 52.5, "msg": "Half-shift error: you computed only the shift from rest to approaching (52.5 Hz), not the full drop from approaching to receding (2 f v_o / v)."}], "formulaHints": ["2.*v_?o|552|447|448", "343"], "hint": "Subtract $f_{\\text{rec}} = f\\frac{v - v_o}{v}$ from $f_{\\text{app}} = f\\frac{v + v_o}{v}$ to get $\\Delta f = \\frac{2 f v_o}{v}$.", "solution": "$\\Delta f = f\\left(\\frac{v + v_o}{v} - \\frac{v - v_o}{v}\\right) = \\frac{2 f v_o}{v} = \\frac{2(500)(36.0)}{343} = 105.0\\text{ Hz}$."}, {"id": 19, "topic": "Source vs. Observer Asymmetry", "difficulty": "Medium", "question": "In Case 1, a sound source approaches a stationary observer at $v/4$. In Case 2, an observer approaches a stationary source of the same frequency at $v/4$. Derive and compute the exact ratio $f'_1 / f'_2$.", "expected": [{"label": "Ratio f'_1 / f'_2", "value": 1.067, "unit": "", "tolPct": 1.5}], "traps": [{"value": 1.0, "msg": "Sound Doppler is NOT symmetric! A moving source changes wavelength (f/(1-0.25) = 1.333 f), while a moving observer changes wave speed (1.25 f)."}], "formulaHints": ["4/3|1\\.33|0\\.75", "5/4|1\\.25"], "hint": "Compute $f'_1 = \\frac{f}{1 - 1/4}$ and $f'_2 = f(1 + 1/4)$, then divide.", "solution": "$f'_1 = \\frac{f}{3/4} = \\frac{4}{3}f$ and $f'_2 = \\frac{5}{4}f$. Thus $\\frac{f'_1}{f'_2} = \\frac{4/3}{5/4} = \\frac{16}{15} \\approx 1.067$."}, {"id": 20, "topic": "Chase Scenario (Solving for Observer Speed)", "difficulty": "Medium", "question": "A police car traveling at $40.0\\text{ m/s}$ chases a suspect's car moving in the same direction ahead of it. The police siren emits $600\\text{ Hz}$, and the suspect hears $620\\text{ Hz}$ ($v = 343\\text{ m/s}$). Determine the speed of the suspect's car.", "expected": [{"label": "Suspect's speed v_o", "value": 29.9, "unit": "m/s", "tolPct": 2.0}], "traps": [{"value": 29.9, "msg": "Check the sign of v_o: the suspect is ahead and moving AWAY from the police car, so the numerator is (v - v_o)."}], "formulaHints": ["343\\s*-\\s*v_?o", "343\\s*-\\s*40|303"], "hint": "Police (source) approaches ($-v_s$ in denominator); suspect (observer) recedes ($-v_o$ in numerator): $f' = f\\frac{v - v_o}{v - v_s}$.", "solution": "$620 = 600\\left(\\frac{343 - v_o}{343 - 40.0}\\right) \\implies 343 - v_o = \\frac{620}{600}(303) = 313.1 \\implies v_o = 29.9\\text{ m/s}$."}, {"id": 21, "topic": "Relative Motion & Position Deduction", "difficulty": "Hard", "question": "A car horn has a rest frequency of $440\\text{ Hz}$. While the car moves down a straight road, a bicyclist riding in the *same direction* at one-third the car's speed ($v_b = v_c/3$) hears $415\\text{ Hz}$ ($v = 343\\text{ m/s}$). First deduce whether the cyclist is ahead of or behind the car, then calculate the car's speed $v_c$.", "expected": [{"label": "Car speed v_c", "value": 32.0, "unit": "m/s", "tolPct": 2.5}], "traps": [{"value": 28.4, "msg": "Sign error: since f' < f and the car is faster, the car must be pulling away ahead of the cyclist (+v_c in denominator, +v_c/3 in numerator)."}], "formulaHints": ["behind|ahead", "v_?c/3|1/3"], "hint": "Because $f' < f$, the distance between them is increasing; since the car is faster, the cyclist must be *behind* the car, giving $f' = f\\frac{v + v_c/3}{v + v_c}$.", "solution": "Since $f' = 415\\text{ Hz} < 440\\text{ Hz}$ and $v_c > v_b$, the car is pulling away ahead of the cyclist (cyclist is **behind**). Thus $415 = 440\\left(\\frac{343 + v_c/3}{343 + v_c}\\right) \\implies (415 - \\frac{440}{3})v_c = 25(343) \\implies v_c = 32.0\\text{ m/s}$."}, {"id": 22, "topic": "Double-Moving Echo Reflection", "difficulty": "Hard", "question": "Car A travels at $20.0\\text{ m/s}$ directly toward a flat-fronted Truck B moving at $15.0\\text{ m/s}$ in the opposite direction ($v = 343\\text{ m/s}$). Car A emits a $1000\\text{ Hz}$ horn pulse that reflects off Truck B back to Car A. Calculate (a) the frequency $f_1$ striking Truck B and (b) the echo frequency $f_2$ heard back by Car A.", "expected": [{"label": "(a) Frequency at Truck B f_1", "value": 1108.4, "unit": "Hz", "tolPct": 1.5}, {"label": "(b) Echo frequency at Car A f_2", "value": 1226.6, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 1227.3, "msg": "Close, but don't combine speeds as v_rel = 35 m/s! Apply two separate Doppler steps: f_2 = f (v+v_T)(v+v_C) / [(v-v_C)(v-v_T)]."}], "formulaHints": ["343\\s*\\+\\s*15|358", "343\\s*-\\s*20|323"], "hint": "Treat Truck B first as a moving observer ($f_1 = f\\frac{v+v_T}{v-v_C}$), then as a moving source re-emitting $f_1$ back to Car A ($f_2 = f_1\\frac{v+v_C}{v-v_T}$).", "solution": "(a) At Truck B: $f_1 = 1000\\left(\\frac{343 + 15}{343 - 20}\\right) = 1108.4\\text{ Hz}$. (b) Reflected to Car A: $f_2 = 1108.4\\left(\\frac{343 + 20}{343 - 15}\\right) = 1226.6\\text{ Hz}$."}, {"id": 23, "topic": "Doppler Beats with Wall Echo", "difficulty": "Hard", "question": "A $500\\text{ Hz}$ tuning fork moves at $4.00\\text{ m/s}$ directly away from a stationary observer and directly toward a flat stationary wall ($v = 343\\text{ m/s}$). Find (a) the direct frequency heard by the observer, (b) the reflected echo frequency heard by the observer, and (c) the beat frequency $f_{\\text{beat}} = |f_{\\text{echo}} - f_{\\text{direct}}|$.", "expected": [{"label": "(a) Direct frequency", "value": 494.24, "unit": "Hz", "tolPct": 1.0}, {"label": "(b) Echo frequency", "value": 505.9, "unit": "Hz", "tolPct": 1.0}, {"label": "(c) Beat frequency", "value": 11.66, "unit": "Hz", "tolPct": 3.0}], "traps": [{"value": 5.83, "msg": "You found only one shift from 500 Hz (~5.8 Hz), whereas the beat frequency is the difference between the upward-shifted echo and downward-shifted direct wave."}], "formulaHints": ["343\\s*\\+\\s*4|347", "343\\s*-\\s*4|339"], "hint": "The direct wave comes from a receding source ($v + v_s$), while the echo reflects off the wall at the approaching-source frequency ($v - v_s$).", "solution": "(a) Direct: $f_{\\text{dir}} = 500\\left(\\frac{343}{343+4.00}\\right) = 494.24\\text{ Hz}$. (b) Echo: $f_{\\text{echo}} = 500\\left(\\frac{343}{343-4.00}\\right) = 505.90\\text{ Hz}$. (c) Beats: $f_{\\text{beat}} = 505.90 - 494.24 = 11.66\\text{ Hz}$."}, {"id": 24, "topic": "2D Radial Velocity Doppler", "difficulty": "Hard", "question": "A race car drives along a straight track at $50.0\\text{ m/s}$ emitting a $700\\text{ Hz}$ engine note ($v = 343\\text{ m/s}$). A spectator stands off to the side of the track. At the instant the line of sight from the car to the spectator makes an angle of $60.0^\\circ$ with the car's velocity vector (while approaching), calculate the frequency heard by the spectator.", "expected": [{"label": "Observed frequency f'", "value": 755.0, "unit": "Hz", "tolPct": 2.0}], "traps": [{"value": 819.5, "msg": "Radial projection missed: only the component of velocity along the line of sight (v_s cos 60° = 25.0 m/s) causes a Doppler shift."}], "formulaHints": ["cos\\s*\\(?60|25(\\.0)?", "343\\s*-\\s*25|318"], "hint": "Only the radial velocity component toward the observer matters: $v_{s,\\text{radial}} = v_s\\cos\\theta$.", "solution": "$v_{s,\\text{rad}} = 50.0\\cos(60.0^\\circ) = 25.0\\text{ m/s}$. Thus $f' = 700\\left(\\frac{343}{343 - 25.0}\\right) = 755.0\\text{ Hz}$."}, {"id": 25, "topic": "Doppler Effect with Wind", "difficulty": "Hard", "question": "A train approaches a stationary listener at $30.0\\text{ m/s}$ while sounding a $600\\text{ Hz}$ whistle. A steady $15.0\\text{ m/s}$ wind blows directly from the train toward the listener ($v_{\\text{still air}} = 343\\text{ m/s}$). Determine the effective speed of sound relative to the ground and calculate the frequency heard by the listener.", "expected": [{"label": "Effective wave speed v_eff", "value": 358.0, "unit": "m/s", "tolPct": 1.0}, {"label": "Observed frequency f'", "value": 654.9, "unit": "Hz", "tolPct": 1.5}], "traps": [{"value": 657.5, "msg": "Wind ignored: a tailwind from source to observer increases the ground speed of sound to v_eff = v + v_wind = 358 m/s."}], "formulaHints": ["343\\s*\\+\\s*15|358", "358\\s*-\\s*30|328"], "hint": "Replace $v$ with $v_{\\text{eff}} = v + v_{\\text{wind}}$ in $f' = f\\frac{v_{\\text{eff}}}{v_{\\text{eff}} - v_s}$.", "solution": "With the wind blowing toward the listener, $v_{\\text{eff}} = 343 + 15.0 = 358.0\\text{ m/s}$. Then $f' = 600\\left(\\frac{358.0}{358.0 - 30.0}\\right) = 654.9\\text{ Hz}$."}];
-    const TOTAL_Q = QUESTIONS.length;
-    const MAX_PTS = TOTAL_Q * 10;
-    const STORAGE_KEY = 'phy101_doppler_25_essay_qb_v1';
+    const CONFIG = {"mode": "essay", "storageKey": "phy101_doppler_25_essay_qb_v1", "groupField": null, "groupNameField": null, "rubricName": "Smart Physics Rubric", "conceptRegex": "(f'|doppler|v_o|v_s|343|331|1533|toward|away|approach|reced|echo|beat|cos|wind|lambda)", "symbols": ["f'", "v_o", "v_s", "λ'", "±", "√", "cos", "Hz", "kHz", "m/s"], "jsonFilename": "physics_i_doppler_25.json"};
+    const QUESTIONS = JSON.parse(document.getElementById('qb-data').textContent);
+    const STORAGE_KEY = CONFIG.storageKey;
+    const LETTERS = ['A', 'B', 'C', 'D'];
 
-    const state = {
-      mode: 'practice',
-      examSubmitted: false,
-      timerSeconds: 75 * 60,
-      timerRunning: false,
-      timerInterval: null,
-      essays: {},      // { [id]: string }
-      finalVals: {},   // { [id]: { [idx]: string } }
-      grades: {},      // { [id]: { score, methodPts, stepPts, resultPts, status, engine, comments: [], partResults: [] } }
-      flagged: new Set(),
-      filters: { diff: 'all', status: 'all', search: '' },
-      currentIndexInFiltered: 0,
-      showHint: false,
-      showSolution: false,
+    let state = {
+      answers: {},       // MCQ: { [id]: idx }
+      essays: {},        // Essay: { [id]: text }
+      finals: {},        // Essay: { [id]: { [subIdx]: str } }
+      grades: {},        // Essay: { [id]: { score, status, methodPts, stepPts, resultPts, engine, comments, partResults } }
+      flagged: {},
+      currentId: QUESTIONS[0] ? QUESTIONS[0].id : 1,
+      showSolutionIds: {},
       geminiApiKey: ''
     };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.essays && typeof parsed.essays === 'object') state.essays = parsed.essays;
-        if (parsed.finalVals && typeof parsed.finalVals === 'object') state.finalVals = parsed.finalVals;
-        if (parsed.grades && typeof parsed.grades === 'object') state.grades = parsed.grades;
-        if (Array.isArray(parsed.flagged)) state.flagged = new Set(parsed.flagged);
+        if (raw) {
+          const d = JSON.parse(raw);
+          state.answers = d.answers || {};
+          state.essays = d.essays || {};
+          state.finals = d.finals || {};
+          state.grades = d.grades || {};
+          state.flagged = d.flagged || {};
+          if (d.currentId) state.currentId = d.currentId;
+        }
       } catch (e) {}
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
           essays: state.essays,
-          finalVals: state.finalVals,
+          finals: state.finals,
           grades: state.grades,
-          flagged: Array.from(state.flagged)
+          flagged: state.flagged,
+          currentId: state.currentId
         }));
       } catch (e) {}
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    function isEssay(q) {
+      return q.type === 'essay' || CONFIG.mode === 'essay';
     }
 
-    function copyTextSafe(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Copy failed — select manually.'); }
-      document.body.removeChild(ta);
-    }
-
-    // Offline LaTeX-to-HTML fallback (prevents raw $...$ when CDN KaTeX is offline)
-    function latexToHtml(expr) {
-      let s = expr
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/\\left\(/g, '(').replace(/\\right\)/g, ')')
-        .replace(/\\left\[/g, '[').replace(/\\right\]/g, ']')
-        .replace(/\\text\{([^}]*)\}/g, '$1')
-        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="inline-flex flex-col items-center align-middle mx-0.5 leading-tight text-[0.88em]"><span class="border-b border-current px-1">$1</span><span class="px-1">$2</span></span>')
-        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="inline-flex flex-col items-center align-middle mx-0.5 leading-tight text-[0.88em]"><span class="border-b border-current px-1">$1</span><span class="px-1">$2</span></span>')
-        .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
-        .replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\pm/g, '±')
-        .replace(/\\mp/g, '∓').replace(/\\approx/g, '≈').replace(/\\implies/g, '⇒')
-        .replace(/\\propto/g, '∝').replace(/\\ll/g, '≪').replace(/\\circ/g, '°')
-        .replace(/\\pi/g, 'π').replace(/\\omega/g, 'ω').replace(/\\phi/g, 'φ')
-        .replace(/\\Delta/g, 'Δ').replace(/\\rho/g, 'ρ').replace(/\\lambda/g, 'λ')
-        .replace(/\\mu/g, 'μ').replace(/\\theta/g, 'θ').replace(/\\alpha/g, 'α')
-        .replace(/\\beta/g, 'β').replace(/\\kappa/g, 'κ').replace(/\\nu/g, 'ν')
-        .replace(/\\sigma/g, 'σ').replace(/\\tau/g, 'τ').replace(/\\epsilon/g, 'ε')
-        .replace(/\\sin/g, 'sin').replace(/\\cos/g, 'cos').replace(/\\log/g, 'log')
-        .replace(/\\quad/g, '  ').replace(/\\;/g, ' ').replace(/\\,/g, ' ').replace(/\\%/g, '%')
+    // Resilient math rendering (KaTeX + offline fallback)
+    function latexToHtml(tex) {
+      return tex
+        .replace(/\\vec\{([^}]+)\}/g, '$1&#x20d7;')
+        .replace(/\\mathbf\{([^}]+)\}/g, '<strong>$1</strong>')
+        .replace(/\\boldsymbol\{([^}]+)\}/g, '<strong>$1</strong>')
+        .replace(/\\text\{([^}]+)\}/g, '$1')
+        .replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+        .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
+        .replace(/\\sum/g, 'Σ')
+        .replace(/\\int/g, '∫')
+        .replace(/\\lim/g, 'lim')
+        .replace(/\\infty/g, '∞')
+        .replace(/\\to/g, '→')
+        .replace(/\\cdot/g, '·')
+        .replace(/\\times/g, '×')
+        .replace(/\\approx/g, '≈')
+        .replace(/\\neq/g, '≠')
+        .replace(/\\le/g, '≤')
+        .replace(/\\ge/g, '≥')
+        .replace(/\\pm/g, '±')
+        .replace(/\\implies/g, '⇒')
+        .replace(/\\theta/g, 'θ').replace(/\\phi/g, 'φ')
+        .replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\gamma/g, 'γ')
+        .replace(/\\lambda/g, 'λ').replace(/\\mu/g, 'μ').replace(/\\pi/g, 'π')
+        .replace(/\^\\circ/g, '°')
+        .replace(/\\bar\{([^}]+)\}/g, '<span style="text-decoration:overline">$1</span>')
         .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
-        .replace(/\^([0-9a-zA-Z+-])/g, '<sup>$1</sup>')
+        .replace(/\^([0-9a-zA-Z\-]+)/g, '<sup>$1</sup>')
         .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
-        .replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>');
-      return '<span class="font-serif italic tracking-tight">' + s + '</span>';
+        .replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>')
+        .replace(/\\left|\\right|\\;|\\,|\\!/g, '');
     }
 
-    function formatMathHtml(rawText) {
-      const escaped = String(rawText)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      return escaped.replace(/\$([^$]+)\$/g, (_, inner) => latexToHtml(inner));
+    function formatMathHtml(str) {
+      const esc = String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return esc.replace(/\$([^$]+)\$/g, (_, tex) => latexToHtml(tex));
     }
 
     function renderMath(el) {
-      if (typeof renderMathInElement === 'function') {
-        renderMathInElement(el, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
-      } else {
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-        const nodes = [];
-        let n;
-        while ((n = walker.nextNode())) {
-          if (n.nodeValue && n.nodeValue.includes('$')) nodes.push(n);
-        }
-        nodes.forEach(node => {
-          const span = document.createElement('span');
-          span.innerHTML = formatMathHtml(node.nodeValue);
-          node.parentNode.replaceChild(span, node);
-        });
+      if (!el) return;
+      if (window.renderMathInElement) {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+          return;
+        } catch (e) {}
+      }
+      if (el.innerHTML.includes('$')) {
+        el.innerHTML = el.innerHTML.replace(/\$([^$]+)\$/g, (_, tex) => latexToHtml(tex));
       }
     }
 
-    // ==================== SMART PHYSICS RUBRIC & DIAGNOSTIC EVALUATOR ====================
-    function extractCandidates(text) {
-      const results = [];
-      if (!text) return results;
-      const clean = text.replace(/,/g, '');
+    // ---- Essay Parsing & Smart Rubric Engine ----
+    function parseNumToken(tok) {
+      let s = String(tok).trim().replace(/,/g, '').replace(/−/g, '-').replace(/π/g, 'pi');
+      if (/^[-+]?pi$/i.test(s)) return s.startsWith('-') ? -Math.PI : Math.PI;
+      let m = s.match(/^([-+]?\d*\.?\d*)\*?pi\s*\/\s*(\d+\.?\d*)$/i);
+      if (m) {
+        const num = m[1] === '' || m[1] === '+' ? 1 : (m[1] === '-' ? -1 : parseFloat(m[1]));
+        return num * Math.PI / parseFloat(m[2]);
+      }
+      m = s.match(/^([-+]?\d+\.?\d*)\s*\/\s*(\d+\.?\d*)$/);
+      if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+      m = s.match(/^([-+]?\d*\.?\d+(?:e[-+]?\d+)?)$/i);
+      if (m) return parseFloat(m[1]);
+      return NaN;
+    }
 
-      // 1. Ratios like "3:2" or "16/15"
-      const ratioRe = /(\d+(?:\.\d+)?)\s*[:\/]\s*(\d+(?:\.\d+)?)/g;
+    function extractCandidates(text) {
+      const out = [];
+      const re = /([-+]?(?:\d*\.?\d*\*?pi\s*\/\s*\d+\.?\d*|\d+\.?\d*\s*\/\s*\d+\.?\d*|pi|\d{1,3}(?:,\d{3})*(?:\.\d+)?(?:e[-+]?\d+)?|\.\d+))\s*(khz|mhz|hz|km\/hr|km\/h|kph|m\/s|cm|mm|m)?/gi;
       let m;
-      while ((m = ratioRe.exec(clean)) !== null) {
-        const a = parseFloat(m[1]), b = parseFloat(m[2]);
-        if (b !== 0 && Number.isFinite(a / b)) {
-          results.push({ raw: a / b, unit: '', source: m[0] });
+      while ((m = re.exec(text)) !== null) {
+        const val = parseNumToken(m[1]);
+        if (!isNaN(val) && isFinite(val)) {
+          out.push({ raw: val, unit: (m[2] || '').toLowerCase(), source: m[0].trim() });
         }
       }
-
-      // 2. Numbers with optional scientific notation and optional units
-      const numRe = /(-?\d+(?:\.\d+)?)(?:\s*(?:[x×*]\s*10\^?\(?([+-]?\d+)\)?|e([+-]?\d+)))?\s*(khz|mhz|hz|km\/h|km\/hr|kph|m\/s|cm|mm|m)?/gi;
-      while ((m = numRe.exec(clean)) !== null) {
-        let val = parseFloat(m[1]);
-        if (!Number.isFinite(val)) continue;
-        const expStr = m[2] || m[3];
-        if (expStr) val *= Math.pow(10, parseInt(expStr, 10));
-        const unit = (m[4] || '').toLowerCase();
-        results.push({ raw: val, unit, source: m[0].trim() });
-      }
-      return results;
+      return out;
     }
 
     function convertToTargetUnit(val, fromUnit, targetUnit) {
@@ -538,782 +458,644 @@
       const trimmed = (essayText || '').trim();
       const finalCombined = Object.values(finalMap || {}).filter(Boolean).join(' ; ');
       const fullText = (trimmed + '\n' + finalCombined).trim();
+      const engineName = CONFIG.rubricName || 'Smart Rubric';
 
       if (!fullText) {
         return {
           score: 0, methodPts: 0, stepPts: 0, resultPts: 0,
-          status: 'review', engine: 'Smart Physics Rubric',
-          comments: ['No solution entered yet. Write your Doppler formula, show your sign convention and substitutions, and state your final numerical result with units.'],
-          partResults: q.expected.map(e => ({ label: e.label, ok: false, note: 'Missing' }))
+          status: 'review', engine: engineName,
+          comments: ['No solution entered yet. Write your formula/theorem, steps, and final result.'],
+          partResults: (q.expected || []).map(e => ({ label: e.label, ok: false, note: 'Missing' }))
         };
       }
 
       const candidates = extractCandidates(fullText);
-      const comments = [];
-
-      // 1. Check Expected Numerical Subparts (4 points max)
-      let matchedExact = 0;
-      let matchedClose = 0;
+      const expected = q.expected || [];
+      let matchedExact = 0, matchedClose = 0;
       const partResults = [];
 
-      q.expected.forEach((exp, idx) => {
+      expected.forEach((exp, idx) => {
         const tol = (exp.tolPct || 2.0) / 100;
         const closeTol = Math.max(tol * 2.5, 0.05);
-        const dedicatedStr = (finalMap && finalMap[idx]) ? String(finalMap[idx]) : '';
-        const localCands = dedicatedStr ? extractCandidates(dedicatedStr).concat(candidates) : candidates;
-
-        let bestMatch = null;
+        const dedicated = (finalMap && finalMap[idx]) ? String(finalMap[idx]) : '';
+        const localCands = dedicated ? extractCandidates(dedicated).concat(candidates) : candidates;
+        let best = null;
         for (const c of localCands) {
           const conv = convertToTargetUnit(c.raw, c.unit, exp.unit);
           const denom = Math.max(Math.abs(exp.value), 1e-6);
           const relErr = Math.abs(conv.val - exp.value) / denom;
           const absErr = Math.abs(conv.val - exp.value);
-          if (relErr <= tol || absErr <= 0.015) {
-            bestMatch = { type: 'exact', c, conv, relErr };
-            break;
+          if ((exp.value === 0 && absErr <= 0.005) || (exp.value !== 0 && (relErr <= tol || absErr <= 0.015))) {
+            best = { type: 'exact', c, conv, relErr }; break;
           }
-          if (relErr <= closeTol && (!bestMatch || relErr < bestMatch.relErr)) {
-            bestMatch = { type: 'close', c, conv, relErr };
+          if (exp.value !== 0 && relErr <= closeTol && (!best || relErr < best.relErr)) {
+            best = { type: 'close', c, conv, relErr };
           }
         }
-
-        if (bestMatch && bestMatch.type === 'exact') {
+        const uStr = exp.unit ? ' ' + exp.unit : '';
+        if (best && best.type === 'exact') {
           matchedExact++;
-          const note = bestMatch.conv.converted
-            ? `Correct (${bestMatch.c.source} = ${exp.value} ${exp.unit})`
-            : `Correct (${exp.value} ${exp.unit})`;
-          partResults.push({ label: exp.label, ok: true, note });
-        } else if (bestMatch && bestMatch.type === 'close') {
+          partResults.push({ label: exp.label, ok: true, note: `Correct (${best.c.source} ≈ ${exp.value}${uStr})` });
+        } else if (best && best.type === 'close') {
           matchedClose++;
-          partResults.push({ label: exp.label, ok: 'partial', note: `Close (${bestMatch.c.source}; expected ${exp.value} ${exp.unit} — keep more sig figs in intermediate steps)` });
+          partResults.push({ label: exp.label, ok: 'partial', note: `Close (${best.c.source}; expected ${exp.value}${uStr})` });
         } else {
-          partResults.push({ label: exp.label, ok: false, note: `Not matched (expected ${exp.value} ${exp.unit})` });
+          partResults.push({ label: exp.label, ok: false, note: `Not matched (expected ${exp.value}${uStr})` });
         }
       });
 
-      const numParts = q.expected.length;
-      const resultFrac = (matchedExact + 0.65 * matchedClose) / numParts;
-      const resultPts = Math.round(resultFrac * 4 * 10) / 10;
+      const numParts = Math.max(expected.length, 1);
+      const resultPts = Math.round(((matchedExact + 0.65 * matchedClose) / numParts) * 4 * 10) / 10;
 
-      // 2. Check Physics Misconception Traps
       const triggeredTraps = [];
       (q.traps || []).forEach(trap => {
         const denom = Math.max(Math.abs(trap.value), 1e-6);
-        const hit = candidates.some(c => Math.abs(c.raw - trap.value) / denom <= 0.025);
-        if (hit) triggeredTraps.push(trap.msg);
+        const hit = candidates.some(c => trap.value === 0 ? Math.abs(c.raw) <= 0.005 : Math.abs(c.raw - trap.value) / denom <= 0.025);
+        if (hit && matchedExact < numParts) triggeredTraps.push(trap.msg);
       });
 
-      // 3. Check Method & Formula Setup (3 points max)
       const hints = q.formulaHints || [];
       let hintHits = 0;
-      hints.forEach(pat => {
-        try {
-          if (new RegExp(pat, 'i').test(fullText)) hintHits++;
-        } catch (e) {}
-      });
-      const dopplerConceptRe = /(f'|f_?o|f_?1|f_?2|doppler|v_?o|v_?s|343|331|1533|toward|away|approach|reced|echo|reflect|beat|cos|wind|wavelength|λ|lambda)/i;
-      const hasConcept = dopplerConceptRe.test(fullText);
+      hints.forEach(pat => { try { if (new RegExp(pat, 'i').test(fullText)) hintHits++; } catch (e) {} });
+      const conceptRe = new RegExp(CONFIG.conceptRegex || '(=|f|v|lim|deriv)', 'i');
+      const hasConcept = conceptRe.test(fullText);
 
       let methodPts = 0;
-      if (hints.length > 0 && hintHits === hints.length) {
-        methodPts = 3;
-      } else if (hintHits > 0 && hasConcept) {
-        methodPts = 2.5;
-      } else if (hintHits > 0 || hasConcept) {
-        methodPts = 1.5;
-      } else if (matchedExact === numParts) {
-        // Student got exact numerical answer without writing formula
-        methodPts = 1.5;
-      }
+      if (hints.length > 0 && hintHits === hints.length) methodPts = 3;
+      else if (hintHits > 0 && hasConcept) methodPts = 2.5;
+      else if (hintHits > 0 || hasConcept) methodPts = 1.5;
+      else if (matchedExact === numParts) methodPts = 1.5;
 
-      // 4. Check Derivation Steps & Sign Convention (3 points max)
-      const hasEq = /[=≈]/.test(trimmed);
+      const hasEq = /[=≈<>≤≥]/.test(trimmed);
       const hasOps = /[\+\-\*\/×÷]/.test(trimmed);
       const lineCount = trimmed.split(/\n+/).filter(l => l.trim().length > 2).length;
       const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
 
       let stepPts = 0;
-      if (wordCount >= 12 && hasEq && hasOps && (lineCount >= 2 || trimmed.length >= 65)) {
-        stepPts = 3;
-      } else if (hasEq && hasOps && trimmed.length >= 25) {
-        stepPts = 2;
-      } else if (trimmed.length >= 10) {
-        stepPts = 1;
-      }
-      // If a trap was triggered (wrong sign or swapped variable), cap step credit appropriately
-      if (triggeredTraps.length > 0 && matchedExact < numParts) {
-        stepPts = Math.min(stepPts, 1.5);
-      }
+      if (wordCount >= 10 && hasEq && hasOps && (lineCount >= 2 || trimmed.length >= 55)) stepPts = 3;
+      else if (hasEq && hasOps && trimmed.length >= 20) stepPts = 2;
+      else if (trimmed.length >= 8) stepPts = 1;
+      if (triggeredTraps.length > 0 && matchedExact < numParts) stepPts = Math.min(stepPts, 1.5);
 
-      const rawTotal = methodPts + stepPts + resultPts;
-      const score = Math.min(10, Math.round(rawTotal));
+      const score = Math.min(10, Math.round(methodPts + stepPts + resultPts));
       const status = score >= 8 ? 'mastered' : (score >= 4 ? 'partial' : 'review');
-
-      // Construct human-like coaching feedback
-      if (matchedExact === numParts && score >= 9) {
-        comments.push('Excellent work! Your Doppler setup, sign convention, and final numerical result are spot-on.');
-      } else if (matchedExact === numParts && score < 9) {
-        comments.push('Your final numerical answer is correct, but you lost partial credit because your written derivation was too brief. On a MUST PHY 101 essay exam, always write the governing Doppler equation and explicit sign substitutions.');
-      } else if (triggeredTraps.length > 0) {
-        triggeredTraps.forEach(msg => comments.push('Diagnostic Alert — ' + msg));
-      } else if (matchedClose > 0) {
-        comments.push('Your method is on the right track, but intermediate rounding shifted your final number slightly. Carry 4 significant figures until the final step.');
-      } else if (methodPts >= 2) {
-        comments.push('Good physics setup — you identified the right Doppler relation, but your arithmetic or final value does not match the expected result. Double-check your numerator/denominator signs and unit conversions.');
-      } else {
-        comments.push('Review the Doppler sign convention carefully: use +v_o (top) / −v_s (bottom) for approaching motion, and −v_o (top) / +v_s (bottom) for receding motion. Open the Hint or Model Solution to compare your steps.');
-      }
-
-      // Check units mention if expected has unit
-      const needsUnit = q.expected.some(e => e.unit);
-      if (needsUnit && matchedExact === numParts) {
-        const hasAnyUnit = /(hz|khz|m\/s|km\/h|m\b|cm\b)/i.test(fullText);
-        if (!hasAnyUnit) {
-          comments.push('Reminder: Include explicit SI units (e.g., Hz, kHz, m/s, m) next to your final answer so you never drop exam unit points.');
-        }
-      }
+      const comments = [];
+      if (matchedExact === numParts && score >= 9) comments.push('Excellent work! Method, steps, and final result are all verified.');
+      else if (matchedExact === numParts) comments.push('Final value matches! Showing full formula/step setup secures full essay credit.');
+      else if (triggeredTraps.length > 0) triggeredTraps.forEach(msg => comments.push('Misconception Alert — ' + msg));
+      else if (matchedClose > 0) comments.push('Very close — check intermediate rounding and significant digits.');
+      else comments.push('Compare your setup and signs against the Hint and Model Solution.');
 
       return {
-        score,
-        methodPts: Math.round(methodPts * 10) / 10,
-        stepPts: Math.round(stepPts * 10) / 10,
-        resultPts: Math.round(resultPts * 10) / 10,
-        status,
-        engine: 'Smart Physics Rubric',
-        comments,
-        partResults
+        score, methodPts: Math.round(methodPts * 10) / 10, stepPts: Math.round(stepPts * 10) / 10,
+        resultPts: Math.round(resultPts * 10) / 10, status, engine: engineName, comments, partResults
       };
     }
 
     async function evaluateWithGeminiLive(q, essayText, finalMap) {
       const apiKey = state.geminiApiKey.trim();
       if (!apiKey) return evaluateWithSmartRubric(q, essayText, finalMap);
-
-      const finalSummary = q.expected.map((e, i) => `${e.label}: ${(finalMap && finalMap[i]) || '(in essay)'}`).join('; ');
-      const prompt = `You are a PHY 101 university physics professor grading an essay problem on the Doppler Effect.
+      const finalSummary = (q.expected || []).map((e, i) => `${e.label}: ${(finalMap && finalMap[i]) || '(in essay)'}`).join('; ');
+      const prompt = `You are a university professor grading an engineering essay problem.
 Problem: ${q.question}
-Expected Answer(s): ${q.expected.map(e => `${e.label} = ${e.value} ${e.unit}`).join(', ')}
+Expected Answer(s): ${(q.expected || []).map(e => `${e.label} = ${e.value} ${e.unit || ''}`).join(', ')}
 Model Solution: ${q.solution}
-
-Student Essay:
-${essayText || '(empty)'}
-Student Quick Final Answers: ${finalSummary}
-
-Grade fairly out of 10 points (methodPts out of 3, stepPts out of 3, resultPts out of 4). Accept equivalent units (e.g. kHz vs Hz, cm vs m) and ±2% rounding. Identify exact sign-convention or algebra mistakes if any.
-Return ONLY valid JSON with keys: {"score": number, "methodPts": number, "stepPts": number, "resultPts": number, "comments": [string, ...], "partResults": [{"label": string, "ok": true|false|"partial", "note": string}]}.`;
-
+Student Essay: ${essayText || '(empty)'}
+Student Final Box(es): ${finalSummary}
+Respond strictly in JSON: {"score":0-10,"methodPts":0-3,"stepPts":0-3,"resultPts":0-4,"comments":["brief feedback"]}`;
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
-          })
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
         });
-        if (!res.ok) throw new Error('API status ' + res.status);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const parsed = JSON.parse(txt);
-        const score = Math.max(0, Math.min(10, Math.round(Number(parsed.score) || 0)));
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const g = JSON.parse(text);
+        const score = Math.max(0, Math.min(10, Math.round(Number(g.score || 0))));
         return {
-          score,
-          methodPts: Number(parsed.methodPts) || 0,
-          stepPts: Number(parsed.stepPts) || 0,
-          resultPts: Number(parsed.resultPts) || 0,
+          score, methodPts: g.methodPts ?? 0, stepPts: g.stepPts ?? 0, resultPts: g.resultPts ?? 0,
           status: score >= 8 ? 'mastered' : (score >= 4 ? 'partial' : 'review'),
-          engine: 'Live Gemini 2.5 Flash',
-          comments: Array.isArray(parsed.comments) && parsed.comments.length ? parsed.comments : ['Graded by Gemini.'],
-          partResults: Array.isArray(parsed.partResults) ? parsed.partResults : []
+          engine: 'Gemini 2.5 Flash (Live)',
+          comments: Array.isArray(g.comments) ? g.comments : [String(g.comments || 'Graded.')],
+          partResults: (q.expected || []).map(e => ({ label: e.label, ok: score >= 8, note: `Expected ${e.value} ${e.unit || ''}`.trim() }))
         };
       } catch (err) {
-        const fb = evaluateWithSmartRubric(q, essayText, finalMap);
-        fb.comments.unshift('Live Gemini API unreachable or key invalid — graded automatically with the built-in Smart Physics Rubric.');
-        return fb;
+        const fallback = evaluateWithSmartRubric(q, essayText, finalMap);
+        fallback.comments.unshift(`Live Gemini call failed (${err.message}); fell back to Smart Rubric.`);
+        return fallback;
       }
     }
 
-    // ==================== FILTERING & NAVIGATION ====================
-    function getFilteredQuestions() {
-      const s = state.filters.search.trim().toLowerCase();
-      return QUESTIONS.filter(q => {
-        if (state.filters.diff !== 'all' && q.difficulty !== state.filters.diff) return false;
+    function getItemOutcome(q) {
+      if (isEssay(q)) {
         const g = state.grades[q.id];
-        if (state.filters.status === 'ungraded' && g !== undefined) return false;
-        if (state.filters.status === 'mastered' && (!g || g.score < 8)) return false;
-        if (state.filters.status === 'needs_review' && (!g || g.score >= 8)) return false;
-        if (state.filters.status === 'flagged' && !state.flagged.has(q.id)) return false;
-        if (s) {
-          const hay = `${q.id} ${q.topic} ${q.difficulty} ${q.question}`.toLowerCase();
-          if (!hay.includes(s)) return false;
+        if (!g) return 'unanswered';
+        return g.status === 'mastered' ? 'correct' : 'wrong';
+      }
+      const a = state.answers[q.id];
+      if (a === undefined) return 'unanswered';
+      return a === q.correctIndex ? 'correct' : 'wrong';
+    }
+
+    function getFilteredQuestions() {
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const diff = document.getElementById('diffFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      const groupEl = document.getElementById('groupFilter');
+      const sourceEl = document.getElementById('sourceFilter');
+      const formatEl = document.getElementById('formatFilter');
+
+      return QUESTIONS.filter(q => {
+        if (groupEl && groupEl.value !== 'all' && String(q[CONFIG.groupField]) !== groupEl.value) return false;
+        if (sourceEl && sourceEl.value !== 'all' && q.sourceGroup !== sourceEl.value) return false;
+        if (formatEl && formatEl.value !== 'all' && q.type !== formatEl.value) return false;
+        if (diff !== 'all' && q.difficulty !== diff) return false;
+        const out = getItemOutcome(q);
+        if (status === 'unanswered' && out !== 'unanswered') return false;
+        if (status === 'correct' && out !== 'correct') return false;
+        if (status === 'wrong' && out !== 'wrong') return false;
+        if (status === 'flagged' && !state.flagged[q.id]) return false;
+        if (search) {
+          const hay = `${q.id} ${q.topic || ''} ${q.source || ''} ${q.question} ${q.chapterName || ''} ${q.unitName || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
         }
         return true;
       });
     }
 
-    function formatTime(sec) {
-      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
-      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${h}:${m}:${s}`;
-    }
-
-    function startTimer() {
-      if (state.timerInterval) clearInterval(state.timerInterval);
-      state.timerRunning = true;
-      document.getElementById('btnToggleTimer').textContent = 'Pause';
-      state.timerInterval = setInterval(() => {
-        if (state.timerSeconds > 0) {
-          state.timerSeconds--;
-          document.getElementById('timerDisplay').textContent = formatTime(state.timerSeconds);
-        } else {
-          clearInterval(state.timerInterval);
-          state.timerRunning = false;
-          submitExam();
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (state.timerInterval) clearInterval(state.timerInterval);
-      state.timerRunning = false;
-      document.getElementById('btnToggleTimer').textContent = 'Resume';
-    }
-
-    async function submitExam() {
-      stopTimer();
-      state.examSubmitted = true;
-      showToast('Grading all 25 essay responses...');
-      for (const q of QUESTIONS) {
-        const essay = state.essays[q.id] || '';
-        const finals = state.finalVals[q.id] || {};
-        if (essay.trim() || Object.values(finals).some(Boolean)) {
-          state.grades[q.id] = evaluateWithSmartRubric(q, essay, finals);
-        } else {
-          state.grades[q.id] = evaluateWithSmartRubric(q, '', {});
-        }
-      }
-      saveState();
-      renderAll();
-      openAnalytics();
-    }
-
     function updateStats() {
-      const reveal = state.mode === 'practice' || state.examSubmitted;
-      let gradedCount = 0, totalPts = 0, mastered = 0, partial = 0, review = 0, drafted = 0;
-
-      for (const q of QUESTIONS) {
-        const hasDraft = (state.essays[q.id] || '').trim().length > 0 || Object.values(state.finalVals[q.id] || {}).some(Boolean);
-        if (hasDraft) drafted++;
-        const g = state.grades[q.id];
-        if (g) {
-          gradedCount++;
-          totalPts += g.score;
-          if (g.score >= 8) mastered++;
-          else if (g.score >= 4) partial++;
-          else review++;
+      let answered = 0, good = 0, bad = 0, flagged = 0, essayPts = 0, essayMax = 0;
+      QUESTIONS.forEach(q => {
+        if (state.flagged[q.id]) flagged++;
+        const out = getItemOutcome(q);
+        if (out !== 'unanswered') {
+          answered++;
+          if (out === 'correct') good++;
+          else bad++;
         }
+        if (isEssay(q)) {
+          essayMax += 10;
+          if (state.grades[q.id]) essayPts += state.grades[q.id].score || 0;
+        }
+      });
+      const total = QUESTIONS.length;
+      document.getElementById('statCount').textContent = `${answered} / ${total}`;
+      document.getElementById('statBar').style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+      document.getElementById('statCorrect').textContent = good;
+      document.getElementById('statWrong').textContent = bad;
+      document.getElementById('statFlagged').textContent = flagged;
+      const scoreRow = document.getElementById('essayScoreRow');
+      if (essayMax > 0) {
+        scoreRow.classList.remove('hidden');
+        document.getElementById('statScore').textContent = `${essayPts} / ${essayMax} pts`;
       }
-
-      document.getElementById('statCount').textContent = reveal ? `${gradedCount} / ${TOTAL_Q} Graded` : `${drafted} / ${TOTAL_Q} Drafted`;
-      document.getElementById('statBar').style.width = `${((reveal ? gradedCount : drafted) / TOTAL_Q) * 100}%`;
-      document.getElementById('statScore').textContent = reveal ? `${totalPts} / ${MAX_PTS} pts` : 'Hidden in Exam';
-      document.getElementById('statMastered').textContent = reveal ? mastered : '—';
-      document.getElementById('statPartial').textContent = reveal ? partial : '—';
-      document.getElementById('statReview').textContent = reveal ? review : '—';
-      document.getElementById('examProgressLabel').textContent = `${drafted} / ${TOTAL_Q} Drafted`;
-      document.getElementById('aiModeBadge').textContent = state.geminiApiKey ? 'Live Gemini' : 'Smart Rubric';
     }
 
     function renderNavigator(filtered) {
       const grid = document.getElementById('navGrid');
-      document.getElementById('filteredCountLabel').textContent = `${filtered.length} shown`;
+      document.getElementById('navFilteredCount').textContent = `${filtered.length} shown`;
       grid.innerHTML = '';
-      const reveal = state.mode === 'practice' || state.examSubmitted;
-
-      filtered.forEach((q, idx) => {
+      filtered.forEach(q => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = q.id;
-        const isCurrent = idx === state.currentIndexInFiltered;
-        const g = state.grades[q.id];
-        const hasDraft = (state.essays[q.id] || '').trim().length > 0 || Object.values(state.finalVals[q.id] || {}).some(Boolean);
-
-        let cls = 'h-8 rounded-lg text-xs font-bold border transition ';
-        if (reveal && g) {
-          if (g.score >= 8) cls += 'bg-emerald-500 text-white border-emerald-600';
-          else if (g.score >= 4) cls += 'bg-amber-500 text-white border-amber-600';
-          else cls += 'bg-rose-500 text-white border-rose-600';
-        } else if (hasDraft) {
-          cls += 'bg-indigo-600 text-white border-indigo-600';
-        } else {
-          cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
-        }
-        if (state.flagged.has(q.id)) cls += ' ring-2 ring-amber-400';
-        if (isCurrent) cls += ' outline outline-2 outline-slate-900 outline-offset-1';
+        const out = getItemOutcome(q);
+        const isCurrent = q.id === state.currentId;
+        let cls = 'h-9 rounded-lg text-xs font-bold border transition ';
+        if (isCurrent) cls += 'bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300';
+        else if (out === 'correct') cls += 'bg-emerald-500 text-white border-emerald-600';
+        else if (out === 'wrong') cls += 'bg-rose-500 text-white border-rose-600';
+        else if (state.flagged[q.id]) cls += 'bg-amber-300 text-slate-900 border-amber-400';
+        else cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
         btn.className = cls;
-        btn.addEventListener('click', () => {
-          state.currentIndexInFiltered = idx;
-          state.showHint = false;
-          state.showSolution = false;
-          renderAll();
-        });
+        btn.title = `${q.topic || ''}`;
+        btn.onclick = () => { state.currentId = q.id; saveState(); render(); };
         grid.appendChild(btn);
       });
     }
 
-    function renderFeedback(q) {
-      const box = document.getElementById('feedbackBox');
-      const reveal = state.mode === 'practice' || state.examSubmitted;
-      const g = state.grades[q.id];
-      if (!reveal || !g) {
-        box.classList.add('hidden');
-        return;
-      }
-      box.classList.remove('hidden');
+    function renderEssayBox(q) {
+      const area = document.getElementById('essayArea');
+      area.classList.remove('hidden');
 
-      const theme = g.score >= 8
-        ? { box: 'bg-emerald-50/80 border-emerald-200', badge: 'bg-emerald-600 text-white', title: 'Mastered — Strong Physics Solution' }
-        : g.score >= 4
-        ? { box: 'bg-amber-50/80 border-amber-200', badge: 'bg-amber-500 text-white', title: 'Partial Credit — Review Feedback' }
-        : { box: 'bg-rose-50/80 border-rose-200', badge: 'bg-rose-600 text-white', title: 'Needs Review — Check Sign Convention' };
-
-      box.className = `mb-5 rounded-2xl border p-4 sm:p-5 space-y-3 ${theme.box}`;
-      const badge = document.getElementById('fbScoreBadge');
-      badge.className = `px-3 py-1 rounded-full text-xs font-extrabold ${theme.badge}`;
-      badge.textContent = `${g.score} / 10 pts`;
-      document.getElementById('fbTitle').textContent = theme.title;
-      document.getElementById('fbEngineTag').textContent = g.engine || 'Smart Physics Rubric';
-
-      const rubricRow = document.getElementById('fbRubricRow');
-      rubricRow.innerHTML = `
-        <div class="bg-white/90 rounded-xl px-3 py-2 border border-slate-200/80 flex justify-between"><span class="text-slate-600 font-medium">Method &amp; Formula</span><strong class="text-slate-900">${g.methodPts} / 3</strong></div>
-        <div class="bg-white/90 rounded-xl px-3 py-2 border border-slate-200/80 flex justify-between"><span class="text-slate-600 font-medium">Derivation &amp; Signs</span><strong class="text-slate-900">${g.stepPts} / 3</strong></div>
-        <div class="bg-white/90 rounded-xl px-3 py-2 border border-slate-200/80 flex justify-between"><span class="text-slate-600 font-medium">Final Result &amp; Units</span><strong class="text-slate-900">${g.resultPts} / 4</strong></div>
-      `;
-
-      const commEl = document.getElementById('fbComments');
-      commEl.innerHTML = '';
-      (g.partResults || []).forEach(pr => {
-        const row = document.createElement('div');
-        row.className = 'flex items-start gap-2 text-xs bg-white/80 rounded-lg px-3 py-1.5 border border-slate-200/60';
-        const icon = pr.ok === true ? '✓' : (pr.ok === 'partial' ? '≈' : '✕');
-        const color = pr.ok === true ? 'text-emerald-700' : (pr.ok === 'partial' ? 'text-amber-700' : 'text-rose-700');
-        row.innerHTML = `<span class="font-extrabold ${color}">${icon}</span><span><strong class="text-slate-800"></strong> <span class="text-slate-600"></span></span>`;
-        row.querySelector('strong').textContent = pr.label + ':';
-        row.querySelectorAll('span')[2].textContent = pr.note;
-        commEl.appendChild(row);
+      const bar = document.getElementById('symToolbar');
+      bar.innerHTML = '';
+      (CONFIG.symbols || ['π', '√', '^2', '^3', 'sin', 'cos', 'tan', 'ln', '≈', '±', '∞']).forEach(sym => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = sym;
+        b.className = 'sym-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 text-xs font-mono font-semibold text-slate-700';
+        b.onclick = () => {
+          const ta = document.getElementById('essayInput');
+          const s = ta.selectionStart || ta.value.length;
+          ta.value = ta.value.slice(0, s) + sym + ta.value.slice(ta.selectionEnd || s);
+          state.essays[q.id] = ta.value;
+          saveState();
+          ta.focus();
+        };
+        bar.appendChild(b);
       });
 
-      (g.comments || []).forEach(c => {
-        const p = document.createElement('p');
-        p.className = 'text-slate-800 pt-1';
-        p.textContent = c;
-        commEl.appendChild(p);
-      });
-    }
+      const ta = document.getElementById('essayInput');
+      ta.value = state.essays[q.id] || '';
+      ta.oninput = () => { state.essays[q.id] = ta.value; saveState(); };
 
-    function renderQuestion(filtered) {
-      const emptyEl = document.getElementById('emptyState');
-      const wrapEl = document.getElementById('activeQuestionWrap');
-      if (filtered.length === 0) {
-        emptyEl.classList.remove('hidden');
-        wrapEl.classList.add('hidden');
-        return;
-      }
-      emptyEl.classList.add('hidden');
-      wrapEl.classList.remove('hidden');
-
-      if (state.currentIndexInFiltered >= filtered.length) state.currentIndexInFiltered = 0;
-      const q = filtered[state.currentIndexInFiltered];
-      const reveal = state.mode === 'practice' || state.examSubmitted;
-
-      document.getElementById('qNumberBadge').textContent = `Problem ${q.id} / ${TOTAL_Q}`;
-      const diffBadge = document.getElementById('qDiffBadge');
-      diffBadge.textContent = q.difficulty;
-      diffBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold ' + (
-        q.difficulty === 'Direct' ? 'bg-emerald-50 text-emerald-700' :
-        q.difficulty === 'Medium' ? 'bg-amber-50 text-amber-700' :
-        'bg-rose-50 text-rose-700'
-      );
-      document.getElementById('qTopicBadge').textContent = q.topic;
-
-      const isFlagged = state.flagged.has(q.id);
-      document.getElementById('flagIcon').textContent = isFlagged ? '★' : '☆';
-      document.getElementById('flagText').textContent = isFlagged ? 'Flagged' : 'Flag';
-
-      document.getElementById('qText').textContent = q.question;
-
-      // Populate Essay textarea
-      const essayEl = document.getElementById('essayInput');
-      essayEl.value = state.essays[q.id] || '';
-
-      // Populate optional quick final-answer inputs per subpart
-      const finalsWrap = document.getElementById('finalInputsWrap');
-      finalsWrap.innerHTML = '';
-      const savedFinals = state.finalVals[q.id] || {};
-      q.expected.forEach((exp, idx) => {
-        const div = document.createElement('div');
-        div.className = 'bg-white border border-slate-200 rounded-xl px-3 py-2';
+      const expWrap = document.getElementById('expectedInputs');
+      expWrap.innerHTML = '';
+      const fm = state.finals[q.id] || {};
+      (q.expected || []).forEach((exp, idx) => {
+        const box = document.createElement('div');
         const lbl = document.createElement('label');
-        lbl.className = 'block text-[11px] font-semibold text-slate-500 mb-1';
-        lbl.textContent = `Final ${exp.label} (optional quick box)`;
+        lbl.className = 'block text-xs font-semibold text-slate-600 mb-1';
+        lbl.textContent = exp.label + (exp.unit ? ` (${exp.unit})` : '');
         const inp = document.createElement('input');
         inp.type = 'text';
-        inp.value = savedFinals[idx] || '';
-        inp.placeholder = exp.unit ? `e.g. value in ${exp.unit}` : 'e.g. ratio (1.5 or 3:2)';
-        inp.className = 'w-full text-xs font-mono text-slate-900 focus:outline-none';
-        inp.addEventListener('input', (e) => {
-          if (!state.finalVals[q.id]) state.finalVals[q.id] = {};
-          state.finalVals[q.id][idx] = e.target.value;
+        inp.value = fm[idx] || '';
+        inp.placeholder = exp.unit ? `e.g. value in ${exp.unit}` : 'Exact fraction or decimal';
+        inp.className = 'w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+        inp.oninput = () => {
+          if (!state.finals[q.id]) state.finals[q.id] = {};
+          state.finals[q.id][idx] = inp.value;
           saveState();
-          updateStats();
-        });
-        div.appendChild(lbl);
-        div.appendChild(inp);
-        finalsWrap.appendChild(div);
+        };
+        box.appendChild(lbl);
+        box.appendChild(inp);
+        expWrap.appendChild(box);
       });
 
-      // Grade button visibility in exam mode vs practice mode
-      const gradeBtn = document.getElementById('btnGradeEssay');
-      gradeBtn.classList.toggle('hidden', state.mode === 'exam' && !state.examSubmitted);
-
-      renderFeedback(q);
-
-      // Hint & Solution visibility
-      const hintBtn = document.getElementById('btnHint');
-      const solBtn = document.getElementById('btnSolution');
-      hintBtn.classList.toggle('hidden', !reveal);
-      solBtn.classList.toggle('hidden', !reveal);
-
-      const hintBox = document.getElementById('hintBox');
-      const solBox = document.getElementById('solutionBox');
-      if (reveal && state.showHint) {
-        hintBox.classList.remove('hidden');
-        document.getElementById('hintText').textContent = q.hint;
+      const resBox = document.getElementById('essayResultBox');
+      const g = state.grades[q.id];
+      if (g) {
+        resBox.classList.remove('hidden');
+        resBox.className = 'rounded-2xl border p-4 sm:p-5 space-y-3 ' + (
+          g.status === 'mastered' ? 'bg-emerald-50/70 border-emerald-200' :
+          g.status === 'partial' ? 'bg-amber-50/70 border-amber-200' : 'bg-rose-50/70 border-rose-200'
+        );
+        const partsHtml = (g.partResults || []).map(p =>
+          `<div class="text-xs px-2.5 py-1.5 rounded-lg bg-white border ${p.ok === true ? 'border-emerald-300 text-emerald-800' : p.ok === 'partial' ? 'border-amber-300 text-amber-800' : 'border-rose-200 text-rose-700'}"><strong>${p.label}:</strong> ${p.note}</div>`
+        ).join('');
+        const commentsHtml = (g.comments || []).map(c => `<li class="text-xs sm:text-sm text-slate-700">${c}</li>`).join('');
+        resBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold ${g.status === 'mastered' ? 'text-emerald-800' : g.status === 'partial' ? 'text-amber-800' : 'text-rose-800'}">Score: ${g.score} / 10 pts</span>
+            <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">${g.engine}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-white rounded-lg p-2 border border-slate-200"><div class="font-extrabold text-slate-900">${g.methodPts} / 3</div><div class="text-slate-500">Method</div></div>
+            <div class="bg-white rounded-lg p-2 border border-slate-200"><div class="font-extrabold text-slate-900">${g.stepPts} / 3</div><div class="text-slate-500">Steps</div></div>
+            <div class="bg-white rounded-lg p-2 border border-slate-200"><div class="font-extrabold text-slate-900">${g.resultPts} / 4</div><div class="text-slate-500">Result</div></div>
+          </div>
+          ${partsHtml ? `<div class="space-y-1.5">${partsHtml}</div>` : ''}
+          <ul class="list-disc pl-5 space-y-1">${commentsHtml}</ul>
+        `;
       } else {
-        hintBox.classList.add('hidden');
+        resBox.classList.add('hidden');
       }
-      if (reveal && state.showSolution) {
-        solBox.classList.remove('hidden');
-        document.getElementById('expectedAnsBadge').textContent = q.expected.map(e => `${e.value}${e.unit ? ' ' + e.unit : ''}`).join(' | ');
-        document.getElementById('solutionText').textContent = q.solution;
-      } else {
-        solBox.classList.add('hidden');
-      }
-
-      document.getElementById('btnPrev').disabled = state.currentIndexInFiltered === 0;
-      document.getElementById('btnNext').disabled = state.currentIndexInFiltered === filtered.length - 1;
-
-      renderMath(document.getElementById('activeQuestionWrap'));
     }
 
-    function openAnalytics() {
-      const body = document.getElementById('analyticsBody');
-      const graded = QUESTIONS.filter(q => state.grades[q.id]);
-      const totalPts = graded.reduce((acc, q) => acc + state.grades[q.id].score, 0);
-      const avgPct = graded.length ? Math.round((totalPts / (graded.length * 10)) * 100) : 0;
-      const mastered = graded.filter(q => state.grades[q.id].score >= 8).length;
-
-      let html = `
-        <div class="grid grid-cols-3 gap-3 text-center">
-          <div class="p-3 rounded-xl bg-indigo-50">
-            <div class="text-2xl font-extrabold text-indigo-700">${graded.length}/${TOTAL_Q}</div>
-            <div class="text-xs text-indigo-600 font-medium">Essays Graded</div>
-          </div>
-          <div class="p-3 rounded-xl bg-emerald-50">
-            <div class="text-2xl font-extrabold text-emerald-700">${totalPts}/${MAX_PTS}</div>
-            <div class="text-xs text-emerald-600 font-medium">Total Points</div>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-100">
-            <div class="text-2xl font-extrabold text-slate-800">${avgPct}%</div>
-            <div class="text-xs text-slate-600 font-medium">Avg Score (${mastered} Mastered)</div>
-          </div>
-        </div>
-        <div class="space-y-2.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Performance by Difficulty</div>`;
-
-      for (const d of ['Direct', 'Medium', 'Hard']) {
-        const qs = QUESTIONS.filter(q => q.difficulty === d);
-        const pts = qs.reduce((acc, q) => acc + (state.grades[q.id] ? state.grades[q.id].score : 0), 0);
-        const maxD = qs.length * 10;
-        const pct = maxD ? Math.round((pts / maxD) * 100) : 0;
-        html += `
-          <div>
-            <div class="flex justify-between text-xs font-medium mb-1">
-              <span>${d} (${qs.length} problems)</span>
-              <span>${pts} / ${maxD} pts (${pct}%)</span>
-            </div>
-            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full bg-indigo-600" style="width:${pct}%"></div>
-            </div>
-          </div>`;
-      }
-      html += `</div>`;
-      body.innerHTML = html;
-      document.getElementById('modalAnalytics').classList.remove('hidden');
-    }
-
-    function renderAll() {
+    function render() {
       const filtered = getFilteredQuestions();
       updateStats();
       renderNavigator(filtered);
-      renderQuestion(filtered);
+
+      const card = document.getElementById('questionCard');
+      const empty = document.getElementById('emptyState');
+      if (!filtered.length) {
+        card.classList.add('hidden'); empty.classList.remove('hidden'); return;
+      }
+      card.classList.remove('hidden'); empty.classList.add('hidden');
+
+      let q = filtered.find(item => item.id === state.currentId);
+      if (!q) { q = filtered[0]; state.currentId = q.id; }
+
+      document.getElementById('qNumBadge').textContent = `Q${q.id}`;
+      const gBadge = document.getElementById('qGroupBadge');
+      if (CONFIG.groupField && q[CONFIG.groupField] !== undefined) {
+        gBadge.textContent = `${CONFIG.groupPrefix || 'Ch'} ${q[CONFIG.groupField]}`;
+        gBadge.classList.remove('hidden');
+      } else gBadge.classList.add('hidden');
+
+      const tBadge = document.getElementById('qTypeBadge');
+      if (CONFIG.mode === 'hybrid') {
+        tBadge.classList.remove('hidden');
+        tBadge.textContent = q.type === 'essay' ? 'AI Essay' : 'MCQ';
+        tBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold ' + (q.type === 'essay' ? 'bg-violet-50 text-violet-700' : 'bg-sky-50 text-sky-700');
+      } else tBadge.classList.add('hidden');
+
+      const eBadge = document.getElementById('qExtraBadge');
+      if (q.source) { eBadge.textContent = q.source; eBadge.classList.remove('hidden'); }
+      else eBadge.classList.add('hidden');
+
+      const diffEl = document.getElementById('qDiffBadge');
+      diffEl.textContent = q.difficulty;
+      diffEl.className = 'px-2.5 py-1 rounded-lg text-xs font-bold ' + (
+        q.difficulty === 'Direct' ? 'bg-emerald-50 text-emerald-700' :
+        q.difficulty === 'Medium' ? 'bg-amber-50 text-amber-800' : 'bg-rose-50 text-rose-700'
+      );
+
+      const flagBtn = document.getElementById('btnFlag');
+      flagBtn.textContent = state.flagged[q.id] ? '★ Flagged' : '☆ Flag';
+      flagBtn.className = state.flagged[q.id]
+        ? 'px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs font-bold text-amber-800 no-print'
+        : 'px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-amber-50 text-xs font-semibold text-slate-600 no-print';
+
+      document.getElementById('qTopic').textContent = q.topic || '';
+      const stemEl = document.getElementById('qStem');
+      stemEl.textContent = q.question;
+      renderMath(stemEl);
+
+      const mcqArea = document.getElementById('mcqArea');
+      const essayArea = document.getElementById('essayArea');
+      const solToggle = document.getElementById('btnToggleSolution');
+      const solBox = document.getElementById('solutionBox');
+      const solBody = document.getElementById('solutionBody');
+
+      if (isEssay(q)) {
+        mcqArea.classList.add('hidden');
+        renderEssayBox(q);
+        const graded = !!state.grades[q.id];
+        if (graded || state.showSolutionIds[q.id]) {
+          solToggle.classList.remove('hidden');
+          const showSol = state.showSolutionIds[q.id] !== false;
+          solBox.className = 'rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4 sm:p-5 space-y-2' + (showSol ? '' : ' hidden');
+          document.getElementById('solutionVerdict').textContent = 'Model Solution';
+          document.getElementById('solutionVerdict').className = 'text-sm font-extrabold text-indigo-800';
+          solBody.innerHTML = '';
+          const p = document.createElement('div');
+          p.className = 'text-sm text-slate-800 leading-relaxed whitespace-pre-line';
+          p.textContent = q.solution;
+          solBody.appendChild(p);
+          renderMath(p);
+        } else {
+          solToggle.classList.remove('hidden');
+          solToggle.textContent = 'Show Model Solution';
+          solBox.classList.add('hidden');
+        }
+      } else {
+        essayArea.classList.add('hidden');
+        mcqArea.classList.remove('hidden');
+        mcqArea.innerHTML = '';
+        const userAns = state.answers[q.id];
+        const reveal = userAns !== undefined;
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'opt-btn w-full text-left p-4 rounded-xl border-2 flex items-start gap-3 text-sm sm:text-base ';
+          if (!reveal) cls += 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800';
+          else if (idx === q.correctIndex) cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          else if (idx === userAns) cls += 'border-rose-500 bg-rose-50 text-rose-950 font-semibold';
+          else cls += 'border-slate-200 bg-slate-50 text-slate-500';
+          btn.className = cls;
+
+          const badge = document.createElement('span');
+          badge.className = 'w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-xs font-extrabold ' + (
+            reveal && idx === q.correctIndex ? 'bg-emerald-600 text-white' :
+            reveal && idx === userAns ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'
+          );
+          badge.textContent = LETTERS[idx];
+
+          const label = document.createElement('span');
+          label.className = 'flex-1 leading-snug';
+          label.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          btn.onclick = () => {
+            state.answers[q.id] = idx;
+            state.showSolutionIds[q.id] = true;
+            saveState();
+            render();
+          };
+          mcqArea.appendChild(btn);
+          renderMath(label);
+        });
+
+        if (reveal) {
+          solToggle.classList.remove('hidden');
+          solToggle.textContent = 'Toggle Explanation';
+          const showSol = state.showSolutionIds[q.id] !== false;
+          const isCorrect = userAns === q.correctIndex;
+          solBox.className = 'rounded-2xl border p-4 sm:p-5 space-y-3 ' + (
+            isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'
+          ) + (showSol ? '' : ' hidden');
+          document.getElementById('solutionVerdict').textContent = isCorrect
+            ? `✓ Correct! (${LETTERS[q.correctIndex]})`
+            : `✗ Incorrect — You chose ${LETTERS[userAns]}, correct answer is ${LETTERS[q.correctIndex]}`;
+          document.getElementById('solutionVerdict').className = 'text-sm font-extrabold ' + (isCorrect ? 'text-emerald-800' : 'text-rose-800');
+
+          solBody.innerHTML = '';
+          if (Array.isArray(q.optionNotes) && q.optionNotes.length === 4) {
+            q.optionNotes.forEach(n => {
+              const row = document.createElement('div');
+              row.className = 'rounded-xl p-3 border text-xs sm:text-sm leading-relaxed ' + (
+                n.isCorrect ? 'bg-white border-emerald-300 text-emerald-950' : 'bg-white/90 border-slate-200 text-slate-700'
+              );
+              const tag = document.createElement('span');
+              tag.className = 'inline-block mr-2 px-1.5 py-0.5 rounded text-[11px] font-extrabold ' + (
+                n.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-100 text-rose-700'
+              );
+              tag.textContent = n.isCorrect ? `✓ ${n.letter} (Correct)` : `✗ ${n.letter} (Why wrong)`;
+              const msg = document.createElement('span');
+              msg.textContent = n.note;
+              row.appendChild(tag); row.appendChild(msg);
+              solBody.appendChild(row);
+              renderMath(msg);
+            });
+          } else {
+            const p = document.createElement('div');
+            p.className = 'text-sm text-slate-800 leading-relaxed whitespace-pre-line';
+            p.textContent = q.solution;
+            solBody.appendChild(p);
+            renderMath(p);
+          }
+        } else {
+          solToggle.classList.add('hidden');
+          solBox.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('hintBox').classList.add('hidden');
+      const hintText = document.getElementById('hintText');
+      hintText.textContent = q.hint || '';
+      renderMath(hintText);
+
+      const pos = filtered.findIndex(item => item.id === q.id);
+      document.getElementById('btnPrev').disabled = pos <= 0;
+      document.getElementById('btnNext').disabled = pos >= filtered.length - 1;
     }
 
-    // ==================== EVENT LISTENERS ====================
-    document.getElementById('essayInput').addEventListener('input', (e) => {
-      const filtered = getFilteredQuestions();
-      if (!filtered.length) return;
-      const q = filtered[state.currentIndexInFiltered];
-      state.essays[q.id] = e.target.value;
-      saveState();
-      updateStats();
-    });
+    function setZenMode(on) { document.body.classList.toggle('zen-mode', !!on); }
 
-    document.getElementById('symbolBar').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-sym]');
-      if (!btn) return;
-      const sym = btn.getAttribute('data-sym');
-      const ta = document.getElementById('essayInput');
-      const start = ta.selectionStart || 0;
-      const end = ta.selectionEnd || 0;
-      ta.value = ta.value.slice(0, start) + sym + ta.value.slice(end);
-      ta.focus();
-      ta.selectionStart = ta.selectionEnd = start + sym.length;
-      ta.dispatchEvent(new Event('input'));
-    });
+    function openAnalytics() {
+      const body = document.getElementById('analyticsBody');
+      body.innerHTML = '';
+      const groups = {};
+      QUESTIONS.forEach(q => {
+        const key = CONFIG.groupField ? q[CONFIG.groupField] : (q.difficulty || 'All');
+        const name = CONFIG.groupNameField ? (q[CONFIG.groupNameField] || `${CONFIG.groupPrefix} ${key}`) : key;
+        if (!groups[key]) groups[key] = { name, total: 0, answered: 0, good: 0 };
+        const g = groups[key];
+        g.total++;
+        const out = getItemOutcome(q);
+        if (out !== 'unanswered') { g.answered++; if (out === 'correct') g.good++; }
+      });
+      Object.values(groups).forEach(g => {
+        const pct = g.answered ? Math.round((g.good / g.answered) * 100) : 0;
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5';
+        div.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-800">${g.name}</span>
+            <span class="text-indigo-700">${g.good}/${g.answered} (${g.answered ? pct + '%' : '—'}) • ${g.total} Qs</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600" style="width:${g.answered ? pct : 0}%"></div>
+          </div>`;
+        body.appendChild(div);
+      });
+      document.getElementById('analyticsModal').classList.remove('hidden');
+    }
 
-    document.getElementById('btnGradeEssay').addEventListener('click', async () => {
-      const filtered = getFilteredQuestions();
-      if (!filtered.length) return;
-      const q = filtered[state.currentIndexInFiltered];
-      const essay = state.essays[q.id] || '';
-      const finals = state.finalVals[q.id] || {};
-      const btnText = document.getElementById('gradeBtnText');
-      btnText.textContent = state.geminiApiKey ? 'Grading with Gemini...' : 'Evaluating...';
+    // Wire events
+    document.getElementById('btnZen').onclick = () => setZenMode(true);
+    document.getElementById('zenExitBtn').onclick = () => setZenMode(false);
+    document.getElementById('btnFormulas').onclick = () => {
+      const m = document.getElementById('formulasModal');
+      m.classList.remove('hidden'); renderMath(m);
+    };
+    document.getElementById('btnAnalytics').onclick = openAnalytics;
+    document.getElementById('btnShare').onclick = () => {
+      document.getElementById('shareText').value = JSON.stringify({
+        answers: state.answers, essays: state.essays, finals: state.finals, grades: state.grades, flagged: state.flagged
+      });
+      document.getElementById('shareMsg').classList.add('hidden');
+      document.getElementById('shareModal').classList.remove('hidden');
+    };
+    document.getElementById('btnCopyState').onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById('shareText').value);
+      const m = document.getElementById('shareMsg');
+      m.textContent = 'Copied snapshot to clipboard!'; m.classList.remove('hidden');
+    };
+    document.getElementById('btnImportState').onclick = () => {
+      try {
+        const d = JSON.parse(document.getElementById('shareText').value);
+        state.answers = d.answers || {}; state.essays = d.essays || {};
+        state.finals = d.finals || {}; state.grades = d.grades || {}; state.flagged = d.flagged || {};
+        saveState(); render();
+        const m = document.getElementById('shareMsg');
+        m.textContent = 'Snapshot imported successfully!'; m.classList.remove('hidden');
+      } catch (e) { alert('Invalid JSON snapshot.'); }
+    };
+    document.getElementById('btnDownloadJson').onclick = () => {
+      const blob = new Blob([JSON.stringify(QUESTIONS, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = CONFIG.jsonFilename; a.click();
+    };
+
+    const btnAI = document.getElementById('btnAIGrader');
+    if (btnAI) {
+      btnAI.onclick = () => {
+        document.getElementById('geminiKeyInput').value = state.geminiApiKey;
+        document.getElementById('aiModalMsg').classList.add('hidden');
+        document.getElementById('aiModal').classList.remove('hidden');
+      };
+      document.getElementById('btnSaveGeminiKey').onclick = () => {
+        state.geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+        document.getElementById('aiModeBadge').textContent = state.geminiApiKey ? 'Gemini Live' : 'Smart Rubric';
+        const m = document.getElementById('aiModalMsg');
+        m.textContent = state.geminiApiKey ? 'Gemini 2.5 Flash enabled for this session.' : 'Using Smart Rubric.';
+        m.classList.remove('hidden');
+      };
+      document.getElementById('btnClearGeminiKey').onclick = () => {
+        state.geminiApiKey = '';
+        document.getElementById('geminiKeyInput').value = '';
+        document.getElementById('aiModeBadge').textContent = 'Smart Rubric';
+        const m = document.getElementById('aiModalMsg');
+        m.textContent = 'Switched to Smart Rubric.'; m.classList.remove('hidden');
+      };
+    }
+
+    document.getElementById('btnGradeEssay').onclick = async () => {
+      const q = QUESTIONS.find(x => x.id === state.currentId);
+      if (!q) return;
+      const btn = document.getElementById('btnGradeEssay');
+      const prev = btn.textContent;
+      btn.textContent = 'Grading...'; btn.disabled = true;
       const result = state.geminiApiKey
-        ? await evaluateWithGeminiLive(q, essay, finals)
-        : evaluateWithSmartRubric(q, essay, finals);
+        ? await evaluateWithGeminiLive(q, state.essays[q.id] || '', state.finals[q.id] || {})
+        : evaluateWithSmartRubric(q, state.essays[q.id] || '', state.finals[q.id] || {});
       state.grades[q.id] = result;
+      state.showSolutionIds[q.id] = true;
       saveState();
-      btnText.textContent = 'AI-Correct My Essay';
-      renderAll();
-      showToast(`Graded: ${result.score} / 10 pts`);
-    });
+      btn.textContent = prev; btn.disabled = false;
+      render();
+    };
 
-    document.getElementById('btnCopyForChat').addEventListener('click', () => {
-      const filtered = getFilteredQuestions();
-      if (!filtered.length) return;
-      const q = filtered[state.currentIndexInFiltered];
-      const essay = state.essays[q.id] || '(No derivation written yet)';
-      const finals = state.finalVals[q.id] || {};
-      const fStr = q.expected.map((e, i) => `${e.label}: ${finals[i] || '(see essay)'}`).join(', ');
-      const payload = `Please AI-correct my PHY 101 Doppler Effect essay solution (Problem #${q.id} — ${q.topic}, ${q.difficulty}):\n\nProblem:\n${q.question}\n\nMy Derivation:\n${essay}\n\nMy Final Answers: ${fStr}`;
-      copyTextSafe(payload, 'Copied essay prompt — paste directly into Gemini Chat!');
-    });
+    document.getElementById('btnCopyGemini').onclick = () => {
+      const q = QUESTIONS.find(x => x.id === state.currentId);
+      if (!q) return;
+      const prompt = `Grade my solution out of 10 (Method 3, Steps 3, Final Result 4):\n\nProblem: ${q.question}\n\nMy Essay:\n${state.essays[q.id] || '(none)'}\n\nMy Final Values:\n${(q.expected || []).map((e, i) => `${e.label}: ${(state.finals[q.id] || {})[i] || ''}`).join('\n')}`;
+      navigator.clipboard?.writeText(prompt);
+      const m = document.getElementById('copyGeminiMsg');
+      m.classList.remove('hidden');
+      setTimeout(() => m.classList.add('hidden'), 1800);
+    };
 
-    document.getElementById('btnClearEssay').addEventListener('click', () => {
-      const filtered = getFilteredQuestions();
-      if (!filtered.length) return;
-      const q = filtered[state.currentIndexInFiltered];
-      delete state.essays[q.id];
-      delete state.finalVals[q.id];
-      delete state.grades[q.id];
-      saveState();
-      renderAll();
-      showToast('Cleared response for Problem ' + q.id);
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.onclick = () => document.getElementById(btn.dataset.close).classList.add('hidden');
     });
+    document.getElementById('btnFlag').onclick = () => {
+      if (state.flagged[state.currentId]) delete state.flagged[state.currentId];
+      else state.flagged[state.currentId] = true;
+      saveState(); render();
+    };
+    document.getElementById('btnHint').onclick = () => document.getElementById('hintBox').classList.toggle('hidden');
+    document.getElementById('btnToggleSolution').onclick = () => {
+      const cur = !!state.showSolutionIds[state.currentId];
+      state.showSolutionIds[state.currentId] = !cur;
+      render();
+    };
+    document.getElementById('btnPrev').onclick = () => {
+      const f = getFilteredQuestions(); const idx = f.findIndex(q => q.id === state.currentId);
+      if (idx > 0) { state.currentId = f[idx - 1].id; saveState(); render(); }
+    };
+    document.getElementById('btnNext').onclick = () => {
+      const f = getFilteredQuestions(); const idx = f.findIndex(q => q.id === state.currentId);
+      if (idx < f.length - 1) { state.currentId = f[idx + 1].id; saveState(); render(); }
+    };
 
-    document.getElementById('btnModePractice').addEventListener('click', () => {
-      state.mode = 'practice';
-      stopTimer();
-      document.getElementById('examBar').classList.add('hidden');
-      document.getElementById('btnModePractice').className = 'px-3 py-1.5 rounded-md bg-indigo-500 text-white';
-      document.getElementById('btnModeExam').className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white';
-      renderAll();
-    });
-
-    document.getElementById('btnModeExam').addEventListener('click', () => {
-      state.mode = 'exam';
-      state.examSubmitted = false;
-      state.showHint = false;
-      state.showSolution = false;
-      document.getElementById('examBar').classList.remove('hidden');
-      document.getElementById('btnModeExam').className = 'px-3 py-1.5 rounded-md bg-indigo-500 text-white';
-      document.getElementById('btnModePractice').className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white';
-      startTimer();
-      renderAll();
-    });
-
-    document.getElementById('btnToggleTimer').addEventListener('click', () => {
-      if (state.timerRunning) stopTimer(); else startTimer();
-    });
-    document.getElementById('btnSubmitExam').addEventListener('click', submitExam);
-
-    document.getElementById('diffFilter').addEventListener('change', (e) => {
-      state.filters.diff = e.target.value;
-      state.currentIndexInFiltered = 0;
-      state.showHint = false; state.showSolution = false;
-      renderAll();
-    });
-    document.getElementById('statusFilter').addEventListener('change', (e) => {
-      state.filters.status = e.target.value;
-      state.currentIndexInFiltered = 0;
-      state.showHint = false; state.showSolution = false;
-      renderAll();
-    });
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      state.filters.search = e.target.value;
-      state.currentIndexInFiltered = 0;
-      renderAll();
-    });
-
-    function resetFilters() {
-      state.filters = { diff: 'all', status: 'all', search: '' };
+    const resetFilters = () => {
+      document.getElementById('searchInput').value = '';
+      ['groupFilter', 'sourceFilter', 'formatFilter'].forEach(id => { const el = document.getElementById(id); if (el) el.value = 'all'; });
       document.getElementById('diffFilter').value = 'all';
       document.getElementById('statusFilter').value = 'all';
-      document.getElementById('searchInput').value = '';
-      state.currentIndexInFiltered = 0;
-      renderAll();
-    }
-    document.getElementById('btnResetFilters').addEventListener('click', resetFilters);
-    document.getElementById('btnClearEmpty').addEventListener('click', resetFilters);
-
-    document.getElementById('btnFlag').addEventListener('click', () => {
-      const filtered = getFilteredQuestions();
-      if (!filtered.length) return;
-      const q = filtered[state.currentIndexInFiltered];
-      if (state.flagged.has(q.id)) state.flagged.delete(q.id); else state.flagged.add(q.id);
-      saveState();
-      renderAll();
-    });
-
-    document.getElementById('btnHint').addEventListener('click', () => { state.showHint = !state.showHint; renderAll(); });
-    document.getElementById('btnSolution').addEventListener('click', () => { state.showSolution = !state.showSolution; renderAll(); });
-
-    document.getElementById('btnPrev').addEventListener('click', () => {
-      if (state.currentIndexInFiltered > 0) {
-        state.currentIndexInFiltered--;
-        state.showHint = false; state.showSolution = false;
-        renderAll();
+      render();
+    };
+    document.getElementById('btnResetFilters').onclick = resetFilters;
+    document.getElementById('btnEmptyReset').onclick = resetFilters;
+    document.getElementById('btnResetProgress').onclick = () => {
+      if (confirm('Clear all saved progress for this Question Bank?')) {
+        state.answers = {}; state.essays = {}; state.finals = {}; state.grades = {}; state.flagged = {};
+        saveState(); render();
       }
+    };
+
+    ['searchInput', 'groupFilter', 'sourceFilter', 'formatFilter', 'diffFilter', 'statusFilter'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(id === 'searchInput' ? 'input' : 'change', render);
     });
-    document.getElementById('btnNext').addEventListener('click', () => {
-      const filtered = getFilteredQuestions();
-      if (state.currentIndexInFiltered < filtered.length - 1) {
-        state.currentIndexInFiltered++;
-        state.showHint = false; state.showSolution = false;
-        renderAll();
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.body.classList.contains('zen-mode')) setZenMode(false);
+        document.querySelectorAll('[id$="Modal"]').forEach(m => m.classList.add('hidden'));
       }
     });
 
-    document.getElementById('btnResetProgress').addEventListener('click', () => {
-      state.essays = {};
-      state.finalVals = {};
-      state.grades = {};
-      state.flagged = new Set();
-      state.examSubmitted = false;
-      state.timerSeconds = 75 * 60;
-      document.getElementById('timerDisplay').textContent = formatTime(state.timerSeconds);
-      saveState();
-      showToast('All essay progress cleared.');
-      renderAll();
-    });
-
-    // Modals
-    document.getElementById('btnFormulas').addEventListener('click', () => {
-      document.getElementById('modalFormulas').classList.remove('hidden');
-      renderMath(document.getElementById('formulaContent'));
-    });
-    document.getElementById('closeFormulas').addEventListener('click', () => document.getElementById('modalFormulas').classList.add('hidden'));
-
-    document.getElementById('btnAIGrader').addEventListener('click', () => {
-      document.getElementById('geminiKeyInput').value = state.geminiApiKey;
-      document.getElementById('modalAI').classList.remove('hidden');
-    });
-    document.getElementById('closeAI').addEventListener('click', () => document.getElementById('modalAI').classList.add('hidden'));
-    document.getElementById('btnSaveAIKey').addEventListener('click', () => {
-      const k = document.getElementById('geminiKeyInput').value.trim();
-      state.geminiApiKey = k;
-      document.getElementById('modalAI').classList.add('hidden');
-      updateStats();
-      showToast(k ? 'Live Gemini 2.5 Flash grader enabled.' : 'Using built-in Smart Physics Rubric.');
-    });
-    document.getElementById('btnClearAIKey').addEventListener('click', () => {
-      state.geminiApiKey = '';
-      document.getElementById('geminiKeyInput').value = '';
-      document.getElementById('modalAI').classList.add('hidden');
-      updateStats();
-      showToast('Switched to built-in Smart Physics Rubric.');
-    });
-
-    document.getElementById('btnAnalytics').addEventListener('click', openAnalytics);
-    document.getElementById('closeAnalytics').addEventListener('click', () => document.getElementById('modalAnalytics').classList.add('hidden'));
-
-    document.getElementById('btnShare').addEventListener('click', () => document.getElementById('modalShare').classList.remove('hidden'));
-    document.getElementById('closeShare').addEventListener('click', () => document.getElementById('modalShare').classList.add('hidden'));
-
-    document.getElementById('btnCopyProgress').addEventListener('click', () => {
-      const snapshot = JSON.stringify({ essays: state.essays, finalVals: state.finalVals, grades: state.grades, flagged: Array.from(state.flagged) });
-      copyTextSafe(snapshot, 'Progress JSON copied to clipboard!');
-    });
-
-    document.getElementById('btnDownloadJSON').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(QUESTIONS, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Physics_I_Doppler_25_Essay_QB.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Downloaded 25-question Doppler JSON.');
-    });
-
-    document.getElementById('btnImportProgress').addEventListener('click', () => {
-      try {
-        const parsed = JSON.parse(document.getElementById('importBox').value.trim());
-        if (parsed.essays && typeof parsed.essays === 'object') state.essays = parsed.essays;
-        if (parsed.finalVals && typeof parsed.finalVals === 'object') state.finalVals = parsed.finalVals;
-        if (parsed.grades && typeof parsed.grades === 'object') state.grades = parsed.grades;
-        if (Array.isArray(parsed.flagged)) state.flagged = new Set(parsed.flagged);
-        saveState();
-        document.getElementById('modalShare').classList.add('hidden');
-        showToast('Progress loaded!');
-        renderAll();
-      } catch (e) {
-        showToast('Invalid JSON format.');
-      }
-    });
-
-    // Close modals on backdrop click
-    ['modalFormulas', 'modalAI', 'modalAnalytics', 'modalShare'].forEach(id => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) e.target.classList.add('hidden');
-      });
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderAll();
-    });
-
-    // Zen Mode (Distraction-Free Practice Toggle)
-    let zenActive = false;
-    function setZenMode(on) {
-      zenActive = !!on;
-      document.body.classList.toggle('zen-mode', zenActive);
-      const exitBtn = document.getElementById('btnExitZen');
-      if (exitBtn) exitBtn.classList.toggle('hidden', !zenActive);
-      showToast(zenActive ? 'Zen Mode ON — click Exit Zen Mode or press Esc to restore panels.' : 'All panels restored.');
-    }
-    document.getElementById('btnZenMode').addEventListener('click', () => setZenMode(!zenActive));
-    document.getElementById('btnExitZen').addEventListener('click', () => setZenMode(false));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && zenActive) setZenMode(false);
-    });
+    window.addEventListener('load', () => { loadState(); render(); });
   </script>
 </body>
 </html>
