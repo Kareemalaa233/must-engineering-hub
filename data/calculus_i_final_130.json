@@ -299,37 +299,29 @@
     "type": "essay",
     "unit": 5,
     "unitName": "Unit 5: Applications of Derivatives & Series",
-    "topic": "Rolle's Theorem & Uniqueness",
+    "topic": "Rolle's Theorem",
     "difficulty": "Medium",
-    "question": "Prove using IVT and Rolle's Theorem that $f(x) = x^3 + 3x - 2$ has EXACTLY one real root. Also find $f(0)$ and $f(1)$ to bracket the root.",
+    "question": "Verify that Rolle's Theorem applies to $f(x) = x^3 - 3x^2 + 2x$ on $[0, 1]$, and find the guaranteed number $c \\in (0, 1)$ such that $f'(c) = 0$. (Give the decimal value to 3 decimal places.)",
     "expected": [
       {
-        "label": "f(0)",
-        "value": -2,
+        "label": "Value of c in (0, 1)",
+        "value": 0.423,
         "unit": "",
-        "tolPct": 1.0
-      },
-      {
-        "label": "f(1)",
-        "value": 2,
-        "unit": "",
-        "tolPct": 1.0
+        "tolPct": 2.0
       }
     ],
     "traps": [
       {
-        "value": 0,
-        "msg": "Check f(0) = -2 and f(1) = 1 + 3 - 2 = 2. Since f'(x) = 3x^2 + 3 > 0, Rolle's Theorem forbids two distinct roots."
+        "value": 1.577,
+        "msg": "1 + 1/√3 ≈ 1.577 lies outside the open interval (0, 1). Choose the minus root c = 1 - 1/√3 ≈ 0.423."
       }
     ],
     "formulaHints": [
-      "3x\\^2\\s*\\+\\s*3",
-      "rolle|ivt|intermediate",
-      "-2",
-      "2"
+      "3c\\^2\\s*-\\s*6c\\s*\\+\\s*2|f'\\(c\\)",
+      "0\\.423|1\\s*-\\s*1/"
     ],
-    "hint": "Show $f(0) < 0 < f(1)$ (existence by IVT), then assume two roots $a < b$ and apply Rolle's Theorem to reach a contradiction with $f'(x) = 3x^2 + 3 > 0$.",
-    "solution": "$f(0) = -2 < 0$ and $f(1) = 2 > 0$, so by IVT at least one root exists in $(0, 1)$. If two roots existed, Rolle's Theorem would require $f'(c) = 0$ for some $c$, impossible since $f'(x) = 3x^2 + 3 \\ge 3 > 0$. Hence exactly one real root.",
+    "hint": "Check $f(0) = f(1) = 0$, then solve $f'(c) = 3c^2 - 6c + 2 = 0$ with the quadratic formula and pick the root inside $(0, 1)$.",
+    "solution": "$f$ is a polynomial (continuous on $[0,1]$, differentiable on $(0,1)$) and $f(0) = 0 = f(1)$. Solving $f'(c) = 3c^2 - 6c + 2 = 0$ gives $c = \\frac{6 \\pm \\sqrt{36 - 24}}{6} = 1 \\pm \\frac{1}{\\sqrt{3}}$. Only $c = 1 - \\frac{1}{\\sqrt{3}} \\approx 0.423$ lies inside $(0, 1)$.",
     "id": 11
   },
   {
@@ -993,29 +985,34 @@
   {
     "type": "essay",
     "unit": 4,
-    "unitName": "Unit 4: Differentiation & Inverses",
-    "topic": "Higher-Order Derivatives (Leibniz Rule)",
+    "unitName": "Unit 4: Differentiation Rules & Techniques",
+    "topic": "Higher-Order Derivatives",
     "difficulty": "Medium",
-    "question": "Use Leibniz's Rule $(uv)^{(n)} = \\sum_{k=0}^n \\binom{n}{k} u^{(n-k)} v^{(k)}$ to find the 3rd derivative $y'''(0)$ of $y = x^2 e^{3x}$.",
+    "question": "Find the third derivative $f'''(x)$ of $f(x) = x^4 - 3x^3 + 5x^2 - 7x + 2$, and evaluate $f'''(2)$.",
     "expected": [
       {
-        "label": "y'''(0)",
-        "value": 18,
+        "label": "Value of f'''(2)",
+        "value": 30,
         "unit": "",
         "tolPct": 1.0
       }
     ],
     "traps": [
       {
-        "value": 6,
-        "msg": "Include the binomial coefficient C(3,2) = 3: at x=0, only the k=2 term survives: 3 * (2) * (3 e^0) = 18."
+        "value": 22,
+        "msg": "22 is f''(2) = 12(4) - 18(2) + 10. Differentiate one more time to get f'''(x) = 24x - 18."
+      },
+      {
+        "value": 48,
+        "msg": "Don't forget the constant term -18 from d/dx(-9x^2) -> -18x -> -18: f'''(2) = 48 - 18 = 30."
       }
     ],
     "formulaHints": [
-      "C\\(3|3\\s*\\*\\s*2\\s*\\*\\s*3|18"
+      "4x\\^3|12x\\^2",
+      "24x\\s*-\\s*18"
     ],
-    "hint": "Let $u = x^2$ and $v = e^{3x}$. At $x=0$, $u(0)=0$, $u'(0)=0$, $u''(0)=2$, $u'''(0)=0$.",
-    "solution": "$y''' = u'''v + 3u''v' + 3u'v'' + uv'''$. At $x=0$, only $3u''(0)v'(0)$ survives: $3(2)(3e^0) = 18$.",
+    "hint": "Apply the power rule three times in sequence before substituting $x = 2$.",
+    "solution": "$f'(x) = 4x^3 - 9x^2 + 10x - 7$, $f''(x) = 12x^2 - 18x + 10$, and $f'''(x) = 24x - 18$. Evaluating at $x = 2$: $f'''(2) = 24(2) - 18 = 30$.",
     "id": 41
   },
   {
@@ -2815,37 +2812,36 @@
   {
     "type": "essay",
     "unit": 1,
-    "unitName": "Unit 1: Functions, Sets & Inequalities",
+    "unitName": "Unit 1: Sets, Inequalities & Functions",
     "topic": "Even & Odd Functions",
     "difficulty": "Medium",
-    "question": "Decompose $f(x) = e^x + 3x^2 - 4x$ into the sum of an even function $E(x)$ and an odd function $O(x)$, then evaluate $E(0)$ and $O(1)$ (to 2 decimal places).",
+    "question": "Let $g(x) = f(x) - 4$ be an odd function. If $f(2) = 10$, use the odd-function symmetry property $g(-x) = -g(x)$ to find $g(-2)$ and $f(-2)$.",
     "expected": [
       {
-        "label": "E(0)",
-        "value": 1,
+        "label": "Value of g(-2)",
+        "value": -6,
         "unit": "",
         "tolPct": 1.0
       },
       {
-        "label": "O(1)",
-        "value": -2.82,
+        "label": "Value of f(-2)",
+        "value": -2,
         "unit": "",
-        "tolPct": 2.0
+        "tolPct": 1.0
       }
     ],
     "traps": [
       {
-        "value": 2.82,
-        "msg": "Check the sign of -4x in O(x) = sinh(x) - 4x: at x=1, 1.1752 - 4 = -2.82."
+        "value": -10,
+        "msg": "f(x) itself is shifted by +4, so only g(x) = f(x) - 4 is odd. First find g(2) = 10 - 4 = 6, then g(-2) = -6, then f(-2) = g(-2) + 4 = -2."
       }
     ],
     "formulaHints": [
-      "f\\(-x\\)",
-      "cosh|e\\^x\\s*\\+\\s*e\\^\\{?-x\\}?",
-      "sinh|e\\^x\\s*-\\s*e\\^\\{?-x\\}?"
+      "g\\(2\\)\\s*=\\s*6|10\\s*-\\s*4",
+      "g\\(-2\\)\\s*=\\s*-6|-g\\(2\\)"
     ],
-    "hint": "Use $E(x) = \\frac{f(x) + f(-x)}{2}$ and $O(x) = \\frac{f(x) - f(-x)}{2}$.",
-    "solution": "$E(x) = \\frac{e^x + e^{-x}}{2} + 3x^2 = \\cosh x + 3x^2 \\implies E(0) = 1 + 0 = 1$. $O(x) = \\frac{e^x - e^{-x}}{2} - 4x = \\sinh x - 4x \\implies O(1) = \\frac{e - e^{-1}}{2} - 4 \\approx 1.175 - 4 = -2.82$.",
+    "hint": "Compute $g(2) = f(2) - 4$, negate it to get $g(-2)$, and add $4$ back to find $f(-2)$.",
+    "solution": "1) $g(2) = f(2) - 4 = 10 - 4 = 6$. 2) Since $g$ is odd, $g(-2) = -g(2) = -6$. 3) Therefore $f(-2) = g(-2) + 4 = -6 + 4 = -2$.",
     "id": 117
   },
   {
