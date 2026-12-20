@@ -27,8 +27,8 @@
       </a>
       <div class="flex items-center gap-2 text-xs text-slate-600">
         <span class="px-2.5 py-1 rounded-full bg-slate-100 font-semibold">3 Subjects</span>
-        <span class="px-2.5 py-1 rounded-full bg-slate-100 font-semibold">4 Question Banks</span>
-        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold">355 Problems</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 font-semibold">4 QBs</span>
+        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold">51 Videos</span>
       </div>
     </div>
   </header>
@@ -39,7 +39,7 @@
     <section id="homeView" class="space-y-6">
       <div>
         <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Choose a Subject</h2>
-        <p class="text-sm text-slate-500 mt-1">Select a subject block to open its question banks and study resources.</p>
+        <p class="text-sm text-slate-500 mt-1">Select a subject block to open its Question Banks and Explanation Sources.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -47,7 +47,7 @@
         <button type="button" data-open="math101" class="card text-left bg-white rounded-2xl border border-slate-200 hover:border-emerald-400 p-7 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">
           <div class="flex items-center justify-between mb-5 w-full">
             <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">∫</div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">1 QB • 130 Qs</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">1 QB • 17 Videos</span>
           </div>
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">MATH 101</span>
           <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Calculus I</h3>
@@ -62,7 +62,7 @@
         <button type="button" data-open="phy101" class="card text-left bg-white rounded-2xl border border-slate-200 hover:border-indigo-400 p-7 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500">
           <div class="flex items-center justify-between mb-5 w-full">
             <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">Φ</div>
-            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">2 QBs • 125 Qs</span>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">2 QBs • 34 Videos</span>
           </div>
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">PHY 101</span>
           <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Physics I</h3>
@@ -95,7 +95,7 @@
       <button type="button" data-back="home" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
         ← Back to All Subjects
       </button>
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-slate-200">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">∫</div>
           <div>
@@ -103,10 +103,15 @@
             <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">Calculus I</h2>
           </div>
         </div>
-        <span class="text-xs font-semibold text-slate-500">1 Question Bank • 130 Problems</span>
+        <!-- 2 Sections Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-200/70 p-1 text-xs font-bold" data-tabs="math101">
+          <button type="button" data-tab="qbs" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Question Banks (1)</button>
+          <button type="button" data-tab="sources" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Explanation Sources (17)</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Tab: QBs -->
+      <div data-panel="math101-qbs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <article class="card bg-white rounded-2xl border border-slate-200 hover:border-emerald-300 p-6 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-4">
             <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">Fall 2026</span>
@@ -123,6 +128,9 @@
           </div>
         </article>
       </div>
+
+      <!-- Tab: Explanation Sources (Timeline) -->
+      <div data-panel="math101-sources" class="hidden space-y-5"></div>
     </section>
 
     <!-- SUBJECT VIEW: PHY 101 -->
@@ -130,7 +138,7 @@
       <button type="button" data-back="home" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
         ← Back to All Subjects
       </button>
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-slate-200">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-sm">Φ</div>
           <div>
@@ -138,10 +146,15 @@
             <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">Physics I</h2>
           </div>
         </div>
-        <span class="text-xs font-semibold text-slate-500">2 Question Banks • 125 Problems</span>
+        <!-- 2 Sections Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-200/70 p-1 text-xs font-bold" data-tabs="phy101">
+          <button type="button" data-tab="qbs" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Question Banks (2)</button>
+          <button type="button" data-tab="sources" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Explanation Sources (34)</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Tab: QBs -->
+      <div data-panel="phy101-qbs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <article class="card bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-6 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-4">
             <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">Fall 2026</span>
@@ -174,6 +187,9 @@
           </div>
         </article>
       </div>
+
+      <!-- Tab: Explanation Sources (Timeline) -->
+      <div data-panel="phy101-sources" class="hidden space-y-5"></div>
     </section>
 
     <!-- SUBJECT VIEW: GE 104 -->
@@ -181,7 +197,7 @@
       <button type="button" data-back="home" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
         ← Back to All Subjects
       </button>
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-slate-200">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-sm">ΣF</div>
           <div>
@@ -189,10 +205,15 @@
             <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">Engineering Mechanics (Statics)</h2>
           </div>
         </div>
-        <span class="text-xs font-semibold text-slate-500">1 Question Bank • 100 Problems</span>
+        <!-- 2 Sections Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-200/70 p-1 text-xs font-bold" data-tabs="ge104">
+          <button type="button" data-tab="qbs" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Question Banks (1)</button>
+          <button type="button" data-tab="sources" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Explanation Sources</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Tab: QBs -->
+      <div data-panel="ge104-qbs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <article class="card bg-white rounded-2xl border border-slate-200 hover:border-amber-300 p-6 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-4">
             <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">Fall 2026</span>
@@ -209,28 +230,269 @@
           </div>
         </article>
       </div>
+
+      <!-- Tab: Explanation Sources (Empty State) -->
+      <div data-panel="ge104-sources" class="hidden">
+        <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
+          <div class="text-base font-extrabold text-slate-800">Explanation Sources Coming Soon</div>
+          <p class="text-xs text-slate-500">Engineering Mechanics (GE 104) video timeline hasn't been added yet.</p>
+        </div>
+      </div>
     </section>
 
   </main>
+
+  <!-- In-Platform YouTube Embed Popup Modal -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-0.5">
+            <span id="vmBadge" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold"></span>
+            <span id="vmDuration" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold"></span>
+          </div>
+          <h3 id="vmTitle" class="font-bold text-sm sm:text-base text-slate-900 truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="vmWatchedBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 text-xs font-bold text-slate-700 transition">Mark Watched</button>
+          <button id="vmCloseBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white transition">✕ Close</button>
+        </div>
+      </div>
+      <div class="relative w-full bg-black" style="padding-top: 56.25%;">
+        <iframe id="vmIframe" class="absolute inset-0 w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
 
   <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
     MUST Engineering Hub • Misr University for Science and Technology • Interactive Study Platform
   </footer>
 
+  <script id="sources-data" type="application/json">{"phy101": {"driveUrl": "https://drive.google.com/drive/folders/1tkCT1l1egf7OTayhTt5bSDtCMpCQD5Jh?usp=sharing", "driveLabel": "Open Physics I Google Drive (Lectures, Sheets & Book)", "introNote": "All core PHY 101 explanation & practice videos ordered by chapter. Click Watch to open any video directly inside the platform without YouTube distractions.", "chapters": [{"badge": "Ch 1", "title": "Chapter 1: Units & Dimensions", "note": "", "videos": [{"id": "-q18cgk9_Bs", "title": "Dimensions and units_ الوحدات والأبعاد _Dr. Yasser El-Batawy", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 4364, "durationText": "1 Hour and 13 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "B3ZvyV27UOI", "title": "Dimensions & Units 2 - Examples - الوحدات و الأبعاد", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1330, "durationText": "22 minutes", "kind": "Practice", "optional": false, "start": 0, "note": ""}]}, {"badge": "Ch 2", "title": "Chapter 2: Elastic Properties of Solid Materials", "note": "Full playlist included in order (9 videos — Explanation + Examples).", "videos": [{"id": "o0U5-2l891U", "title": "Elasticity 01 (Introduction) _ (المرونة (مقدمة", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 670, "durationText": "11 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "t_Wza_EmXqA", "title": "Elasticity 02 _ Tensile Stress _  (المرونة (الإجهاد الطولي", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1221, "durationText": "20 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "CfgzgdSzFI0", "title": "Elasticity 03 _ Shear Stress _ المرونة _إجهاد القص", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 912, "durationText": "15 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "UPvhCPHCcHA", "title": "Elasticity 04 - Bulk Stress - الإجهاد الحجمى", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 612, "durationText": "10 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "r5VhiZyDksY", "title": "Thermal Expansion 01_ التمدد الحراري _ الإجهاد الحراري", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1736, "durationText": "29 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "PR3Ske90q-M", "title": "Elasticity 05 - Examples (Part 1) - المرونة - أمثلة", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 932, "durationText": "16 minutes", "kind": "Examples", "optional": false, "start": 0, "note": ""}, {"id": "_JH5wmcOdQY", "title": "Elasticity 06 - Examples (Part 2) -  المرونة - أمثلة", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 851, "durationText": "14 minutes", "kind": "Examples", "optional": false, "start": 0, "note": ""}, {"id": "NwKoV5GhJng", "title": "Elasticity 07- Hooke's Law -  قانون هوك", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1071, "durationText": "18 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "68gDP4e4V2I", "title": "Thermal Expansion - Examples - التمدد الحراري", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 766, "durationText": "13 minutes", "kind": "Examples", "optional": false, "start": 0, "note": ""}]}, {"badge": "Ch 3", "title": "Chapter 3: Fluid Mechanics (Statics)", "note": "Important: Only the first 3 videos and the last 3 videos are included here (Fluid Dynamics videos in between are intentionally skipped).", "videos": [{"id": "4dgWkOFQvyE", "title": "Fluid Statics 01 - Static Fluid Pressure - ميكانيكا الموائع", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1157, "durationText": "19 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "E0LKLEKvD8M", "title": "Fluid Statics 02 - Pascal's Law - ميكانيكا الموائع - قانون باسكال", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 913, "durationText": "15 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "5wgeVOTzU8A", "title": "Fluid Statics 03 - Buoyant Force - قوة الدفع - قاعدة أرشميدس", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 997, "durationText": "17 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "3_L48SOgsDA", "title": "Fluid Statics 04 - Examples (I) - ميكانيكا الموائع  - أمثلة", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1073, "durationText": "18 minutes", "kind": "Examples", "optional": false, "start": 0, "note": ""}, {"id": "vJMAhfZ0Cmw", "title": "Fluid Statics 05 - Examples (Part 2) - ميكانيكا الموائع - أمثلة 2", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1014, "durationText": "17 minutes", "kind": "Examples", "optional": false, "start": 0, "note": ""}, {"id": "J-iOHi88D0c", "title": "Fluid Statics 06 - Examples (Part 3) - ميكانيكا الموائع - أمثلة", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 790, "durationText": "13 minutes", "kind": "Examples", "optional": false, "start": 0, "note": ""}]}, {"badge": "Ch 4.1", "title": "Chapter 4 Part 1: Introduction to Oscillatory Motion", "note": "", "videos": [{"id": "joaBGYWxrPk", "title": "Oscillatory Motion _ الحركة التوافقية البسيطة", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 3578, "durationText": "1 Hour", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "qit91J6RpPo", "title": "Oscillatory Motion - Examples (I) - الحركة التوافقية البسيطة أمثلة", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 1137, "durationText": "19 minutes", "kind": "Practice", "optional": false, "start": 0, "note": ""}]}, {"badge": "Ch 4.2", "title": "Chapter 4 Part 2: Simple Applications on Oscillatory Motion", "note": "Read the lecture file carefully, and check Additional Resources in the Physics I Drive folder for the collected law proofs after watching these videos.", "videos": [{"id": "Xrfio444mkg", "title": "Lecture 1 - Uniform Circular Motion", "channel": "Dr. Mohamed Ismail", "durationSec": 3136, "durationText": "52 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": "Introduction to Circular Motion"}, {"id": "zTUhDB-Bt0A", "title": "Physical Pendulum", "channel": "ASCPhysicsAndAstronomy", "durationSec": 475, "durationText": "8 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": "Physical Pendulum"}, {"id": "qxDvW8_fm7I", "title": "Damping and Damped Harmonic Motion", "channel": "Andrey K", "durationSec": 858, "durationText": "14 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": "Damping"}, {"id": "H6wAgtvX_8w", "title": "Damping of Simple Harmonic Motion (not DAMPENING, silly, it might mold!) | Doc Physics", "channel": "Doc Schuster", "durationSec": 649, "durationText": "11 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": "Damping (Continued)"}]}, {"badge": "Ch 5.1", "title": "Chapter 5 Part 1: Introduction to Waves", "note": "", "videos": [{"id": "ZHfeTMlImto", "title": "Lecture 1 - Wave motion (part 1 )", "channel": "Dr. Mohamed Ismail", "durationSec": 3374, "durationText": "56 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "FYJHzapophM", "title": "Lecture 2 - Wave motion ( part 2 )", "channel": "Dr. Mohamed Ismail", "durationSec": 3283, "durationText": "55 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "fb8Yxs1F3_c", "title": "Waves 04 - Wave Over a String - الموجات", "channel": "Yasser El-Batawy ياسر البطاوى", "durationSec": 654, "durationText": "11 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}]}, {"badge": "Ch 5.2", "title": "Chapter 5 Part 2: Interference, Superposition & Standing Waves", "note": "", "videos": [{"id": "Xr_lrxu1yBw", "title": "I-7-1) Interference of Waves - تداخل الموجات", "channel": "UTL Science Education", "durationSec": 3077, "durationText": "51 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "sGf5Uj1T0EI", "title": "I-8-1) Standing Waves (Reflection) - الموجات الموقوفة", "channel": "UTL Science Education", "durationSec": 4526, "durationText": "1 Hour and 15 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}]}, {"badge": "Ch 6.1", "title": "Chapter 6 Part 1: Sound Waves, Displacement–Pressure Equations & Sound Levels", "note": "Key law to remember for velocity of sound in air: V_air = 331 × √(1 + Tc ÷ 273).", "videos": [{"id": "P5-vhav-tfw", "title": "I-3-1) Velocity of Sound Waves", "channel": "UTL Science Education", "durationSec": 1898, "durationText": "32 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "ZlYcSER-UMY", "title": "I-4-1) Displacement and Pressure waves موجات الإزاحة و الضغط", "channel": "UTL Science Education", "durationSec": 2264, "durationText": "38 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "GcnHs_QdGuk", "title": "I-5-1) Sound Wave Intensity - شدة الموجات الصوتية", "channel": "UTL Science Education", "durationSec": 3102, "durationText": "52 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}]}, {"badge": "Ch 6.2", "title": "Chapter 6 Part 2: Doppler Effect & Mach Number", "note": "Mach Number reference: Physics for Engineers book, pages 327 → 330.", "videos": [{"id": "yMe0osGdiSI", "title": "Lecture 3 - Sound Waves", "channel": "Dr. Mohamed Ismail", "durationSec": 3575, "durationText": "1 Hour", "kind": "Explanation", "optional": false, "start": 2034, "note": "Starts directly at the Doppler Effect section (33:54)"}, {"id": "FeZI24QyJpI", "title": "I-6-1) Doppler Effect - تأثير دوبلر", "channel": "UTL Science Education", "durationSec": 2402, "durationText": "40 minutes", "kind": "Optional", "optional": true, "start": 0, "note": "Optional extra explanation on Doppler Effect"}, {"id": "HaxYI6gaUZQ", "title": "I-6-2) Problems on Doppler effect -  مسائل على تأثير دوبلر", "channel": "UTL Science Education", "durationSec": 4707, "durationText": "1 Hour and 18 minutes", "kind": "Practice", "optional": false, "start": 0, "note": "High-order problems on Doppler Effect"}]}]}, "math101": {"driveUrl": "https://drive.google.com/drive/folders/1tkCT1l1egf7OTayhTt5bSDtCMpCQD5Jh?usp=sharing", "driveLabel": "Open Calculus I Google Drive (Lectures, Sections & Practice)", "introNote": "Ordered from Lecture 2 onward (check Lecture 1 briefly for Sets & Numbers). Videos marked Optional include extra depth that supports the syllabus indirectly.", "chapters": [{"badge": "U1", "title": "Unit 1: Functions, Composite, Inverse, Exp/Log & Trig", "note": "Tip: Skim the very first lecture file for Sets & Numbers before starting this timeline.", "videos": [{"id": "UddHQzWDZZ4", "title": "Calculus I - Chapter 1: Elementary Functions - Introduction to Functions Part 1 (Video 1)", "topic": "Introduction to Functions (Part 1)", "channel": "Dr. Mohamed Nassar", "durationSec": 4886, "durationText": "1 Hour and 21 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "2I80QksfPUI", "title": "Calculus A Chapter 1: Elementary Transcendental Functions - Introduction to Functions Part 2 (Vid...", "topic": "Introduction to Functions (Continued)", "channel": "Dr. Mohamed Nassar", "durationSec": 5058, "durationText": "1 Hour and 24 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "FWKGo30iGiM", "title": "Calculus A Chapter 1: Elementary Transcendental Functions - Introduction to Functions Part 3, Vid...", "topic": "Composite & Inverse Functions", "channel": "Dr. Mohamed Nassar", "durationSec": 5460, "durationText": "1 Hour and 31 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "RTRSEEI36uc", "title": "Calculus 1 Chapter 1: Exponential and Logarithmic Functions - Video 4", "topic": "Exponential & Logarithmic Functions", "channel": "Dr. Mohamed Nassar", "durationSec": 4788, "durationText": "1 Hour and 20 minutes", "kind": "Optional", "optional": true, "start": 0, "note": "Marked optional (🔵) — extra helpful background"}, {"id": "sE6DfekIvxo", "title": "Calculus 1 Chapter 1: Trigonometric and Inverse Trigonometric Functions - Video 5", "topic": "Trigonometric & Inverse Trigonometric Functions", "channel": "Dr. Mohamed Nassar", "durationSec": 5748, "durationText": "1 Hour and 36 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}]}, {"badge": "U2", "title": "Unit 2: Limits, Asymptotes & Continuity", "note": "", "videos": [{"id": "xSNvpN98Ub8", "title": "Calculus A Chapter2 Limits and continuity Limits Part 1 video 8", "topic": "Introduction to Limits", "channel": "Dr. Mohamed Nassar", "durationSec": 8341, "durationText": "2 Hours and 19 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "XkIDP7snFWk", "title": "Calculus A Chapter 2: Limits and Continuity - Limits Involving Infinity, Horizontal and Vertical ...", "topic": "Asymptotic Lines & Infinite Limits", "channel": "Dr. Mohamed Nassar", "durationSec": 4656, "durationText": "1 Hour and 18 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "1xXxqE4DT4c", "title": "Calculus A Chapter 2: Limits and Continuity - Continuity of Functions - Video 10", "topic": "Continuity of Functions", "channel": "Dr. Mohamed Nassar", "durationSec": 5611, "durationText": "1 Hour and 34 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}]}, {"badge": "U3–4", "title": "Units 3–4: Differentiation & Differentiability", "note": "For types of non-differentiability (e.g. Cusp, Corner, Vertical Tangent), review your class announcements note on 'Cusp'.", "videos": [{"id": "D1FrXpO_SAA", "title": "Calculus A Chapter 3: The Derivative - Part 1, Video 12", "topic": "Introduction to Differentiation (Part 1)", "channel": "Dr. Mohamed Nassar", "durationSec": 5689, "durationText": "1 Hour and 35 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "8hW6A21U8Bk", "title": "Calculus A Chapter 3: The Derivative - Part 2 - Video 13", "topic": "Introduction to Differentiation (Continued)", "channel": "Dr. Mohamed Nassar", "durationSec": 5574, "durationText": "1 Hour and 33 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "XOs9vVmzE70", "title": "Derivatives of inverse functions | Advanced derivatives | AP Calculus AB | Khan Academy", "topic": "Derivatives of Inverse Functions (Part 1)", "channel": "Khan Academy", "durationSec": 285, "durationText": "5 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "UBctoCirje0", "title": "Derivatives of inverse functions: from equation | AP Calculus AB | Khan Academy", "topic": "Derivatives of Inverse Functions (From Equation)", "channel": "Khan Academy", "durationSec": 303, "durationText": "5 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "fml0-ELYLaE", "title": "Continuity and Differentiability", "topic": "Continuity & Differentiability", "channel": "The Organic Chemistry Tutor", "durationSec": 1967, "durationText": "33 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}]}, {"badge": "U5", "title": "Unit 5: L'Hôpital, Extrema, Theorems, Maclaurin & Curve Sketching", "note": "", "videos": [{"id": "iGA5QBS2x6c", "title": "Calculus A Chapter 3: The Derivative - Part 3: L’Hospital’s Rule - Video 14", "topic": "L'Hôpital's Rule", "channel": "Dr. Mohamed Nassar", "durationSec": 4660, "durationText": "1 Hour and 18 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "bQTK_Ia_gH0", "title": "Calculus A Chapter 4: Applications of the Derivative - Part 1: Required Theorems - Video 17", "topic": "Local & Absolute Extrema & Required Theorems", "channel": "Dr. Mohamed Nassar", "durationSec": 4521, "durationText": "1 Hour and 15 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "MG1Pfws8kEQ", "title": "Application of Derivative | Taylor Series | Maclaurin Series | شرح عربى", "topic": "Taylor & Maclaurin Series", "channel": "Mahmoud Sobhy", "durationSec": 646, "durationText": "11 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}, {"id": "lqPIzISVJxc", "title": "Calculus A Chapter 4: Applications of the Derivative - Part 2: Curve Sketching (Video 18)", "topic": "Monotony & Convexity of Functions", "channel": "Dr. Mohamed Nassar", "durationSec": 5034, "durationText": "1 Hour and 24 minutes", "kind": "Explanation", "optional": false, "start": 0, "note": ""}]}]}, "ge104": {"driveUrl": "", "driveLabel": "", "introNote": "", "chapters": []}}</script>
   <script>
+    const SOURCES = JSON.parse(document.getElementById('sources-data').textContent);
+    const WATCHED_KEY = 'must_hub_watched_videos_v1';
+    const validViews = new Set(['math101', 'phy101', 'ge104']);
+    const accentMap = {
+      math101: { dot: 'bg-emerald-600', badge: 'bg-emerald-50 text-emerald-700', btn: 'bg-emerald-600 hover:bg-emerald-500 text-white', bar: 'bg-emerald-600', ring: 'border-emerald-200' },
+      phy101:  { dot: 'bg-indigo-600',  badge: 'bg-indigo-50 text-indigo-700',   btn: 'bg-indigo-600 hover:bg-indigo-500 text-white',   bar: 'bg-indigo-600',  ring: 'border-indigo-200' },
+      ge104:   { dot: 'bg-amber-500',   badge: 'bg-amber-50 text-amber-800',     btn: 'bg-amber-500 hover:bg-amber-400 text-slate-950', bar: 'bg-amber-500',   ring: 'border-amber-200' }
+    };
+
+    let watched = {};
+    let activeVideoId = null;
+
+    function loadWatched() {
+      try { watched = JSON.parse(localStorage.getItem(WATCHED_KEY) || '{}') || {}; } catch (e) { watched = {}; }
+    }
+    function saveWatched() {
+      try { localStorage.setItem(WATCHED_KEY, JSON.stringify(watched)); } catch (e) {}
+    }
+
+    function fmtTotalDuration(totalSec) {
+      const totalMin = Math.max(1, Math.round(totalSec / 60));
+      if (totalMin < 60) return totalMin === 1 ? '1 minute' : `${totalMin} minutes`;
+      const hrs = Math.floor(totalMin / 60);
+      const mins = totalMin % 60;
+      const hw = hrs === 1 ? 'Hour' : 'Hours';
+      if (mins === 0) return `${hrs} ${hw}`;
+      return `${hrs} ${hw} and ${mins} ${mins === 1 ? 'minute' : 'minutes'}`;
+    }
+
+    function fmtStart(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function renderTimeline(subj) {
+      const data = SOURCES[subj];
+      const container = document.querySelector(`[data-panel="${subj}-sources"]`);
+      if (!data || !container || !data.chapters.length) return;
+      const acc = accentMap[subj];
+
+      const allVids = data.chapters.flatMap(ch => ch.videos);
+      const totalSec = allVids.reduce((a, v) => a + v.durationSec, 0);
+      const doneCount = allVids.filter(v => watched[v.id]).length;
+      const pct = allVids.length ? Math.round((doneCount / allVids.length) * 100) : 0;
+
+      let html = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 max-w-2xl">
+            <div class="text-sm font-extrabold text-slate-900">Ordered Video Timeline</div>
+            <p class="text-xs text-slate-500 leading-relaxed">${escHtml(data.introNote)}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="text-right text-xs">
+              <div class="font-extrabold text-slate-900">${doneCount} / ${allVids.length} Watched (${pct}%)</div>
+              <div class="text-slate-500">Total: ${fmtTotalDuration(totalSec)}</div>
+            </div>
+            ${data.driveUrl ? `<a href="${data.driveUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap">Google Drive ↗</a>` : ''}
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${acc.bar} transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+        </div>
+        <div class="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+      `;
+
+      data.chapters.forEach(ch => {
+        const chSec = ch.videos.reduce((a, v) => a + v.durationSec, 0);
+        html += `
+          <div class="relative">
+            <div class="absolute -left-6 sm:-left-8 top-1 w-6 h-6 sm:w-8 sm:h-8 rounded-full ${acc.dot} text-white flex items-center justify-center text-[10px] sm:text-xs font-extrabold shadow-sm ring-4 ring-slate-50">${escHtml(ch.badge)}</div>
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-sm sm:text-base text-slate-900">${escHtml(ch.title)}</h3>
+                  ${ch.note ? `<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 mt-1.5 inline-block">${escHtml(ch.note)}</p>` : ''}
+                </div>
+                <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">${ch.videos.length} video${ch.videos.length === 1 ? '' : 's'} • ${fmtTotalDuration(chSec)}</span>
+              </div>
+              <div class="divide-y divide-slate-100">
+        `;
+
+        ch.videos.forEach((v, idx) => {
+          const isDone = !!watched[v.id];
+          const displayTitle = v.topic ? `${v.topic}` : v.title;
+          const subLine = v.topic ? v.title : (v.note || v.channel || '');
+          const kindCls = v.optional
+            ? 'bg-sky-50 text-sky-700 border border-sky-200'
+            : (v.kind === 'Practice' || v.kind === 'Examples')
+              ? 'bg-amber-50 text-amber-800'
+              : acc.badge;
+
+          html += `
+            <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50/60 transition ${isDone ? 'opacity-75' : ''}">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <button type="button" data-toggle-watch="${v.id}" data-subj="${subj}" title="Mark as watched" class="mt-0.5 w-5 h-5 shrink-0 rounded-md border flex items-center justify-center text-[11px] font-bold transition ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300 hover:border-emerald-500 text-transparent'}">✓</button>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${kindCls}">${escHtml(v.optional ? 'Optional' : v.kind)}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold">${escHtml(v.durationText)}</span>
+                    ${v.start ? `<span class="px-2 py-0.5 rounded bg-violet-50 text-violet-700 text-[10px] font-semibold">Starts at ${fmtStart(v.start)}</span>` : ''}
+                  </div>
+                  <div class="text-sm font-bold text-slate-900 leading-snug ${isDone ? 'line-through decoration-emerald-500/70' : ''}">${idx + 1}. ${escHtml(displayTitle)}</div>
+                  ${subLine ? `<div class="text-xs text-slate-500 truncate mt-0.5">${escHtml(subLine)}</div>` : ''}
+                  ${v.topic && v.note ? `<div class="text-[11px] text-sky-700 mt-0.5">${escHtml(v.note)}</div>` : ''}
+                </div>
+              </div>
+              <button type="button" data-play='${escHtml(JSON.stringify({ id: v.id, title: displayTitle, badge: ch.badge, dur: v.durationText, start: v.start || 0, subj }))}' class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl ${acc.btn} text-xs font-bold transition shadow-sm">
+                <span>▶ Watch</span>
+              </button>
+            </div>
+          `;
+        });
+
+        html += `</div></div></div>`;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+
+      container.querySelectorAll('[data-toggle-watch]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.toggleWatch;
+          if (watched[id]) delete watched[id]; else watched[id] = true;
+          saveWatched();
+          renderTimeline(btn.dataset.subj);
+        };
+      });
+
+      container.querySelectorAll('[data-play]').forEach(btn => {
+        btn.onclick = () => openVideoModal(JSON.parse(btn.dataset.play));
+      });
+    }
+
+    function openVideoModal(info) {
+      activeVideoId = info.id;
+      activeSubj = info.subj;
+      document.getElementById('vmTitle').textContent = info.title;
+      document.getElementById('vmBadge').textContent = info.badge;
+      document.getElementById('vmDuration').textContent = info.dur;
+      updateModalWatchedBtn();
+      const startParam = info.start ? `&start=${info.start}` : '';
+      document.getElementById('vmIframe').src = `https://www.youtube.com/embed/${info.id}?autoplay=1&rel=0${startParam}`;
+      document.getElementById('videoModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    let activeSubj = null;
+    function updateModalWatchedBtn() {
+      const btn = document.getElementById('vmWatchedBtn');
+      const isDone = !!watched[activeVideoId];
+      btn.textContent = isDone ? '✓ Watched' : 'Mark Watched';
+      btn.className = isDone
+        ? 'px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold text-white transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 text-xs font-bold text-slate-700 transition';
+    }
+
+    function closeVideoModal() {
+      document.getElementById('vmIframe').src = '';
+      document.getElementById('videoModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeVideoId = null;
+    }
+
+    document.getElementById('vmCloseBtn').onclick = closeVideoModal;
+    document.getElementById('vmWatchedBtn').onclick = () => {
+      if (!activeVideoId) return;
+      if (watched[activeVideoId]) delete watched[activeVideoId]; else watched[activeVideoId] = true;
+      saveWatched();
+      updateModalWatchedBtn();
+      if (activeSubj) renderTimeline(activeSubj);
+    };
+    document.getElementById('videoModal').addEventListener('click', e => {
+      if (e.target.id === 'videoModal') closeVideoModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.getElementById('videoModal').classList.contains('hidden')) closeVideoModal();
+    });
+
+    function switchTab(subj, tab) {
+      const tabBar = document.querySelector(`[data-tabs="${subj}"]`);
+      if (!tabBar) return;
+      tabBar.querySelectorAll('[data-tab]').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition'
+          : 'px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      });
+      document.querySelector(`[data-panel="${subj}-qbs"]`)?.classList.toggle('hidden', tab !== 'qbs');
+      document.querySelector(`[data-panel="${subj}-sources"]`)?.classList.toggle('hidden', tab !== 'sources');
+      if (tab === 'sources') renderTimeline(subj);
+    }
+
+    document.querySelectorAll('[data-tabs]').forEach(bar => {
+      const subj = bar.dataset.tabs;
+      bar.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          switchTab(subj, tab);
+          history.replaceState(null, '', tab === 'sources' ? `#${subj}/sources` : `#${subj}`);
+        });
+      });
+    });
+
     const homeView = document.getElementById('homeView');
     const views = document.querySelectorAll('section[data-view]');
-    const validViews = new Set(['math101', 'phy101', 'ge104']);
 
-    function showView(name, pushHash = true) {
-      if (!validViews.has(name)) {
+    function showView(rawHash, pushHash = true) {
+      const clean = (rawHash || '').replace('#', '');
+      const [subj, tab] = clean.split('/');
+      if (!validViews.has(subj)) {
         homeView.classList.remove('hidden');
         views.forEach(v => v.classList.add('hidden'));
         if (pushHash) history.replaceState(null, '', '#home');
       } else {
         homeView.classList.add('hidden');
-        views.forEach(v => v.classList.toggle('hidden', v.dataset.view !== name));
-        if (pushHash) location.hash = '#' + name;
+        views.forEach(v => v.classList.toggle('hidden', v.dataset.view !== subj));
+        switchTab(subj, tab === 'sources' ? 'sources' : 'qbs');
+        if (pushHash) location.hash = tab === 'sources' ? `#${subj}/sources` : `#${subj}`;
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -242,18 +504,12 @@
       btn.addEventListener('click', () => showView('home'));
     });
     document.getElementById('brandHomeLink').addEventListener('click', e => {
-      e.preventDefault();
-      showView('home');
+      e.preventDefault(); showView('home');
     });
+    window.addEventListener('hashchange', () => showView(location.hash, false));
 
-    window.addEventListener('hashchange', () => {
-      const h = (location.hash || '').replace('#', '');
-      showView(h, false);
-    });
-
-    // Initial load honors deep-link hash (e.g. #ge104)
-    const initial = (location.hash || '').replace('#', '');
-    showView(initial, false);
+    loadWatched();
+    showView(location.hash, false);
   </script>
 </body>
 </html>
