@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics I (PHY 101) — 100-Problem Final Exam Question Bank</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .katex { font-size: 1.04em; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+    .opt-btn { transition: all 0.15s ease; }
+    .opt-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+    }
+    body.zen-mode #topHeader,
+    body.zen-mode #leftSidebar,
+    body.zen-mode #scopeBanner { display: none !important; }
+    body.zen-mode #mainWorkspace { max-width: 56rem; grid-template-columns: 1fr; padding-top: 2.25rem; }
+    body.zen-mode #questionSection { grid-column: 1 / -1; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header id="topHeader" class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-lg shadow-sm">Φ</div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">Physics I (PHY 101) — Final Exam Question Bank</h1>
+          <p class="text-xs text-slate-300">Strictly 100 Problem-Based Questions • 30% Direct / 50% Medium / 20% Hard • Chapters 1–6</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../index.html" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700" title="Back to Question Banks Hub">← Hub</a>
+        <div class="inline-flex rounded-lg bg-slate-800 p-1 text-xs font-semibold">
+          <button id="btnModePractice" type="button" class="px-3 py-1.5 rounded-md bg-indigo-500 text-white">Practice Mode</button>
+          <button id="btnModeExam" type="button" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white">Exam Simulation</button>
+        </div>
+        <button id="btnFormulas" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700">Constants &amp; Formulas</button>
+        <button id="btnAnalytics" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700">Analytics</button>
+        <button id="btnZenMode" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-teal-300 border border-teal-500/40" title="Hide sidebars and panels for distraction-free practice">Zen Mode</button>
+        <button id="btnShare" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">Share / Export</button>
+      </div>
+    </div>
+
+    <!-- Exam Timer Bar (visible in Exam mode) -->
+    <div id="examBar" class="hidden bg-indigo-950 border-t border-indigo-800 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-3">
+          <span class="px-2 py-0.5 rounded bg-indigo-800 text-indigo-100 font-semibold">EXAM SIMULATION</span>
+          <span class="text-slate-200">Time Remaining: <strong id="timerDisplay" class="font-mono text-amber-300 text-sm">02:00:00</strong></span>
+          <button id="btnToggleTimer" type="button" class="underline text-indigo-300 hover:text-white">Pause</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="examProgressLabel" class="text-slate-200">0 / 100 Answered</span>
+          <button id="btnSubmitExam" type="button" class="px-3 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">Submit &amp; Grade Exam</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="mainWorkspace" class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- Left Sidebar: Filters & Navigator -->
+    <aside id="leftSidebar" class="lg:col-span-4 xl:col-span-3 space-y-4 no-print">
+      <!-- Live Stats Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Progress</span>
+          <span id="statCount" class="text-xs font-bold text-indigo-600">0 / 100</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3">
+          <div id="statBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-emerald-50 rounded-xl p-2">
+            <div id="statCorrect" class="text-lg font-extrabold text-emerald-700">0</div>
+            <div class="text-[11px] text-emerald-600 font-medium">Correct</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-2">
+            <div id="statWrong" class="text-lg font-extrabold text-rose-700">0</div>
+            <div class="text-[11px] text-rose-600 font-medium">Wrong</div>
+          </div>
+          <div class="bg-amber-50 rounded-xl p-2">
+            <div id="statFlagged" class="text-lg font-extrabold text-amber-700">0</div>
+            <div class="text-[11px] text-amber-600 font-medium">Flagged</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Filters</h2>
+          <button id="btnResetFilters" type="button" class="text-xs text-indigo-600 hover:underline font-medium">Reset</button>
+        </div>
+
+        <div>
+          <label for="searchInput" class="block text-xs font-medium text-slate-600 mb-1">Search (# or Topic)</label>
+          <input id="searchInput" type="text" placeholder="e.g. 42, pendulum, Pascal..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label for="chapterFilter" class="block text-xs font-medium text-slate-600 mb-1">Chapter</label>
+          <select id="chapterFilter" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Chapters (100)</option>
+            <option value="1">Ch 1: Dimensions &amp; Units (16)</option>
+            <option value="2">Ch 2: Elastic Properties (16)</option>
+            <option value="3">Ch 3: Hydrostatics (17)</option>
+            <option value="4">Ch 4: Oscillatory Motion (18)</option>
+            <option value="5">Ch 5: Waves &amp; Standing Waves (17)</option>
+            <option value="6">Ch 6: Sound Waves (16)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="diffFilter" class="block text-xs font-medium text-slate-600 mb-1">Difficulty</label>
+            <select id="diffFilter" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">All Levels</option>
+              <option value="Direct">Direct (30)</option>
+              <option value="Medium">Medium (50)</option>
+              <option value="Hard">Hard (20)</option>
+            </select>
+          </div>
+          <div>
+            <label for="statusFilter" class="block text-xs font-medium text-slate-600 mb-1">Status</label>
+            <select id="statusFilter" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">All Status</option>
+              <option value="unanswered">Unanswered</option>
+              <option value="wrong">Incorrect Only</option>
+              <option value="flagged">Flagged Only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Grid Navigator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator</h2>
+          <span id="filteredCountLabel" class="text-xs font-semibold text-slate-500">100 shown</span>
+        </div>
+        <div id="navGrid" class="nav-grid max-h-72 overflow-y-auto pr-1"></div>
+        <div class="mt-3 pt-2 border-t border-slate-100 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>Correct</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>Wrong</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block"></span>Saved</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-amber-400 inline-block"></span>Flagged</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Question Panel -->
+    <section id="questionSection" class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
+      <div id="questionCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm flex-1 flex flex-col">
+        <!-- Empty filter state -->
+        <div id="emptyState" class="hidden py-16 text-center">
+          <p class="text-slate-500 font-medium mb-3">No problems match your current filter.</p>
+          <button id="btnClearEmpty" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500">Show All 100 Problems</button>
+        </div>
+
+        <!-- Active Question Container -->
+        <div id="activeQuestionWrap" class="flex-1 flex flex-col">
+          <!-- Meta badges -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qNumberBadge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">Problem 1 / 100</span>
+              <span id="qChapterBadge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">Chapter 1</span>
+              <span id="qDiffBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Direct</span>
+              <span id="qTopicBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">Topic</span>
+            </div>
+            <button id="btnFlag" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 flex items-center gap-1.5">
+              <span id="flagIcon">☆</span> <span id="flagText">Flag</span>
+            </button>
+          </div>
+
+          <!-- Question Text -->
+          <div id="qText" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed my-5"></div>
+
+          <!-- Options -->
+          <div id="optionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+          <!-- Hint & Solution Controls -->
+          <div class="flex flex-wrap items-center gap-2 mt-auto pt-3 border-t border-slate-100">
+            <button id="btnHint" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200">Show Hint</button>
+            <button id="btnSolution" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold border border-indigo-200">Show Step-by-Step Solution</button>
+            <div class="ml-auto flex items-center gap-2">
+              <button id="btnPrev" type="button" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-sm font-semibold text-slate-700">← Prev</button>
+              <button id="btnNext" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white">Next →</button>
+            </div>
+          </div>
+
+          <!-- Hint Box -->
+          <div id="hintBox" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950">
+            <div class="font-bold text-xs uppercase tracking-wider text-amber-700 mb-1">Hint</div>
+            <div id="hintText"></div>
+          </div>
+
+          <!-- Solution Box -->
+          <div id="solutionBox" class="hidden mt-4 p-4 rounded-xl bg-slate-900 text-slate-100 text-sm">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-xs uppercase tracking-wider text-emerald-400">Step-by-Step Solution</span>
+              <span id="correctAnsBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300"></span>
+            </div>
+            <div id="solutionText" class="leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scope Banner -->
+      <div id="scopeBanner" class="bg-slate-100 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2 no-print">
+        <span><strong>Strict Final Scope:</strong> Ch 1–6 quantitative problems only. Excluded topics (Uncertainty/Sig Figs, Coordinates, Fluid Dynamics, Surface Tension/Capillarity, Viscosity, Damped/SHM Apps, Doppler, Sound Barrier, Ultrasound) are 100% omitted.</span>
+        <button id="btnResetProgress" type="button" class="text-rose-600 hover:underline font-semibold">Reset All Progress</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Constants & Formulas -->
+  <div id="modalFormulas" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+        <h3 class="font-bold text-lg text-slate-900">Physics I (PHY 101) — Exam Constants &amp; Formula Sheet</h3>
+        <button id="closeFormulas" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-700" id="formulaContent">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-900 mb-1">Standard Constants</div>
+          <p>$g = 9.80\text{ m/s}^2$, $P_0 = 1.013 \times 10^5\text{ Pa} = 1\text{ atm}$, $\rho_{\text{water}} = 1000\text{ kg/m}^3$, $I_0 = 1.00 \times 10^{-12}\text{ W/m}^2$</p>
+        </div>
+        <div>
+          <div class="font-bold text-indigo-700">Ch 2 — Elasticity</div>
+          <p>$Y = \frac{F/A}{\Delta L/L_0}$, $S = \frac{F/A}{\Delta x/h}$, $B = -\frac{\Delta P}{\Delta V/V_0}$, $\nu = -\frac{\Delta d/d_0}{\Delta L/L_0}$, $W = \frac{1}{2}F\Delta L$</p>
+        </div>
+        <div>
+          <div class="font-bold text-indigo-700">Ch 3 — Hydrostatics</div>
+          <p>$P = P_0 + \rho g h$, $\frac{F_1}{A_1} = \frac{F_2}{A_2}$, $F_B = \rho_f V_{\text{disp}} g$, $F_{\text{dam}} = \frac{1}{2}\rho g w H^2$</p>
+        </div>
+        <div>
+          <div class="font-bold text-indigo-700">Ch 4 — Oscillatory Motion</div>
+          <p>$x(t) = A\cos(\omega t + \phi)$, $\omega = \sqrt{k/m}$, $v = \pm\omega\sqrt{A^2-x^2}$, $E = \frac{1}{2}kA^2$, $T_{\text{simple}} = 2\pi\sqrt{\frac{L}{g}}$, $T_{\text{phys}} = 2\pi\sqrt{\frac{I}{mgd}}$, $T_{\text{torsion}} = 2\pi\sqrt{\frac{I}{\kappa}}$</p>
+        </div>
+        <div>
+          <div class="font-bold text-indigo-700">Ch 5 — Waves &amp; Standing Waves</div>
+          <p>$y = A\sin(kx \mp \omega t + \phi)$, $v = \lambda f = \frac{\omega}{k} = \sqrt{\frac{T}{\mu}}$, $P_{\text{avg}} = \frac{1}{2}\mu\omega^2 A^2 v$, $A_{\text{res}} = 2A\cos(\phi/2)$, $f_{n,\text{string/open}} = \frac{nv}{2L}$, $f_{n,\text{closed}} = \frac{nv}{4L}\;(n=1,3,5\dots)$</p>
+        </div>
+        <div>
+          <div class="font-bold text-indigo-700">Ch 6 — Sound Waves</div>
+          <p>$v_{\text{fluid}} = \sqrt{\frac{B}{\rho}}$, $v_{\text{rod}} = \sqrt{\frac{Y}{\rho}}$, $v_{\text{air}} = 331\sqrt{1+\frac{T_C}{273}}$, $\Delta P_{\max} = \rho v \omega s_{\max}$, $I = \frac{P_{\text{avg}}}{4\pi r^2} = \frac{(\Delta P_{\max})^2}{2\rho v}$, $\beta = 10\log_{10}\left(\frac{I}{I_0}\right)$</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Analytics Dashboard -->
+  <div id="modalAnalytics" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+        <h3 class="font-bold text-lg text-slate-900">Performance &amp; Mastery Analytics</h3>
+        <button id="closeAnalytics" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div id="analyticsBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Share / Export -->
+  <div id="modalShare" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="font-bold text-lg text-slate-900">Share &amp; Export Question Bank</h3>
+        <button id="closeShare" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-sm text-slate-600">Share this standalone HTML file directly with classmates, or copy your progress snapshot below to continue on another device.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button id="btnCopyProgress" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Copy Progress Code</button>
+        <button id="btnDownloadJSON" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold">Download 100-Q JSON</button>
+      </div>
+      <div>
+        <label for="importBox" class="block text-xs font-semibold text-slate-600 mb-1">Import Progress Code (paste JSON)</label>
+        <textarea id="importBox" rows="3" placeholder='{"answers":{},"flagged":[]}' class="w-full p-2.5 text-xs font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <button id="btnImportProgress" type="button" class="mt-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Load Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Exit Zen Mode Button -->
+  <button id="btnExitZen" type="button" class="hidden fixed top-4 right-4 z-40 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white text-xs font-semibold shadow-lg border border-slate-700 backdrop-blur no-print flex items-center gap-1.5"><span>✕</span> <span>Exit Zen Mode</span> <span class="text-slate-400 font-mono text-[10px]">(Esc)</span></button>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Derived Dimensions", "difficulty": "Direct", "question": "Which physical quantity has the dimensional formula $[M L^{-1} T^{-2}]$?", "options": ["Young's modulus", "Linear momentum", "Power", "Force"], "correctIndex": 0, "hint": "Compare $[F/A]$ with $[M L T^{-2}]/[L^2]$.", "solution": "Young's modulus is stress divided by dimensionless strain: $[Y] = [F]/[A] = [M L T^{-2}]/[L^2] = [M L^{-1} T^{-2}]$."}, {"id": 2, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Derived Dimensions", "difficulty": "Direct", "question": "What is the dimensional formula of mechanical power $P = W/t$?", "options": ["$[M L^2 T^{-2}]$", "$[M L^{-1} T^{-3}]$", "$[M L T^{-3}]$", "$[M L^2 T^{-3}]$"], "correctIndex": 3, "hint": "Divide the dimensions of work $[M L^2 T^{-2}]$ by time $[T]$.", "solution": "Work has dimensions $[W] = [F][d] = [M L^2 T^{-2}]$. Therefore $[P] = [W]/[T] = [M L^2 T^{-3}]$."}, {"id": 3, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Unit Prefixes", "difficulty": "Direct", "question": "Express a bulk modulus of $2.4\\text{ GPa}$ in $\\text{kPa}$.", "options": ["$2.4 \\times 10^3\\text{ kPa}$", "$2.4 \\times 10^{-6}\\text{ kPa}$", "$2.4 \\times 10^9\\text{ kPa}$", "$2.4 \\times 10^6\\text{ kPa}$"], "correctIndex": 3, "hint": "Use $1\\text{ GPa} = 10^9\\text{ Pa}$ and $1\\text{ kPa} = 10^3\\text{ Pa}$.", "solution": "$2.4\\text{ GPa} = 2.4 \\times 10^9\\text{ Pa} = 2.4 \\times 10^6 \\times 10^3\\text{ Pa} = 2.4 \\times 10^6\\text{ kPa}$."}, {"id": 4, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Unit Conversions", "difficulty": "Direct", "question": "The density of mercury is $13.6\\text{ g/cm}^3$. What is this density in SI units ($\\text{kg/m}^3$)?", "options": ["$1.36 \\times 10^4\\text{ kg/m}^3$", "$1.36 \\times 10^5\\text{ kg/m}^3$", "$1.36 \\times 10^3\\text{ kg/m}^3$", "$136\\text{ kg/m}^3$"], "correctIndex": 0, "hint": "Multiply $\\text{g/cm}^3$ by $1000$ to convert to $\\text{kg/m}^3$.", "solution": "$1\\text{ g/cm}^3 = 10^{-3}\\text{ kg}/(10^{-2}\\text{ m})^3 = 10^3\\text{ kg/m}^3$, so $13.6\\text{ g/cm}^3 = 1.36 \\times 10^4\\text{ kg/m}^3$."}, {"id": 5, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Derived Dimensions", "difficulty": "Direct", "question": "Given Coulomb's law $F = K\\frac{q_1 q_2}{r^2}$ where electric charge has dimension $[Q]$, find the dimensional formula of $K$.", "options": ["$[M L^3 T^{-2} Q^{-2}]$", "$[M L^2 T^{-2} Q^{-2}]$", "$[M L^3 T^{-2} Q^{-1}]$", "$[M L^3 T^{-1} Q^{-2}]$"], "correctIndex": 0, "hint": "Isolate $K = F r^2 / (q_1 q_2)$.", "solution": "$[K] = \\frac{[M L T^{-2}][L^2]}{[Q^2]} = [M L^3 T^{-2} Q^{-2}]$."}, {"id": 6, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Dimensional Homogeneity", "difficulty": "Medium", "question": "The volume of an expanding chamber is modeled by $V = A t^3 + \\frac{B}{t}$, where $V$ is in $\\text{m}^3$ and $t$ is in seconds. What are the dimensions of the ratio $B/A$?", "options": ["$[T^4]$", "$[T^{-4}]$", "$[T^2]$", "$[L^3 T^{-4}]$"], "correctIndex": 0, "hint": "Find $[A]$ and $[B]$ separately from $[V] = [L^3]$, then divide $[B]/[A]$.", "solution": "$[A] = [V]/[T^3] = [L^3 T^{-3}]$ and $[B] = [V][T] = [L^3 T]$. Hence $[B/A] = [L^3 T]/[L^3 T^{-3}] = [T^4]$."}, {"id": 7, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Dimensional Analysis (Exponents)", "difficulty": "Medium", "question": "The speed of sound $v$ in a medium is expressed as $v = (d / E)^x$, where $d$ is density and $E$ is the elastic modulus. What is the value of $x$?", "options": ["$-1/2$", "$-1$", "$1$", "$1/2$"], "correctIndex": 0, "hint": "Use $[d] = [M L^{-3}]$ and $[E] = [M L^{-1} T^{-2}]$.", "solution": "$[d/E] = [M L^{-3}]/[M L^{-1} T^{-2}] = [L^{-2} T^2] = [v]^{-2}$. Thus $[v] = [d/E]^{-1/2}$, giving $x = -1/2$."}, {"id": 8, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Van der Waals Constants", "difficulty": "Medium", "question": "In the van der Waals equation of state $\\left(P + \\frac{a}{V^2}\\right)(V - b) = R T$, where $P$ is pressure and $V$ is volume, what are the dimensions of the constant $a$?", "options": ["$[M L^5 T^{-1}]$", "$[M L^5 T^{-2}]$", "$[M L^{-1} T^{-2}]$", "$[M L^2 T^{-2}]$"], "correctIndex": 1, "hint": "The term $a/V^2$ must have the same dimensions as pressure $P$.", "solution": "$[a/V^2] = [P] \\implies [a] = [P][V^2] = [M L^{-1} T^{-2}][L^6] = [M L^5 T^{-2}]$."}, {"id": 9, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Dimensional Analysis (Exponents)", "difficulty": "Medium", "question": "The de Broglie wavelength $\\lambda$ of a particle depends on its mass $m$, speed $v$, and Planck's constant $h$ (dimensions $[M L^2 T^{-1}]$) as $\\lambda = k m^x v^y h^z$. What is the sum $x + y + z$?", "options": ["$0$", "$1$", "$-2$", "$-1$"], "correctIndex": 3, "hint": "Match exponents of $M$, $L$, and $T$ on both sides of $[L] = [M]^x [L T^{-1}]^y [M L^2 T^{-1}]^z$.", "solution": "From $M$: $x+z=0$; from $T$: $-y-z=0$; from $L$: $y+2z=1$. Solving gives $z=1, y=-1, x=-1$, so $x+y+z = -1$."}, {"id": 10, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Unit Conversions (Area/Volume)", "difficulty": "Medium", "question": "A rectangular engineering plate measures $12.0\\text{ in} \\times 8.0\\text{ in}$ and is $0.50\\text{ in}$ thick. What is its volume in $\\text{cm}^3$? ($1\\text{ in} = 2.54\\text{ cm}$)", "options": ["$310\\text{ cm}^3$", "$122\\text{ cm}^3$", "$1573\\text{ cm}^3$", "$787\\text{ cm}^3$"], "correctIndex": 3, "hint": "Compute the volume in $\\text{in}^3$ first, then multiply by $(2.54)^3$.", "solution": "$V = 12.0 \\times 8.0 \\times 0.50 = 48.0\\text{ in}^3$. Converting: $48.0 \\times (2.54)^3 = 786.6\\text{ cm}^3 \\approx 787\\text{ cm}^3$."}, {"id": 11, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Dimensional Analysis (Period)", "difficulty": "Medium", "question": "Assuming the period $T$ of a simple pendulum depends on length $L$, bob mass $m$, and gravitational acceleration $g$ as $T = k L^a m^b g^c$, find $(a, b, c)$.", "options": ["$(1/2,\\; 0,\\; -1/2)$", "$(-1/2,\\; 0,\\; 1/2)$", "$(1,\\; 0,\\; -1)$", "$(1/2,\\; 1/2,\\; -1/2)$"], "correctIndex": 0, "hint": "Equate powers of $M$, $L$, and $T$ in $[T] = [L]^a [M]^b [L T^{-2}]^c$.", "solution": "$M: b=0$; $T: -2c = 1 \\implies c = -1/2$; $L: a + c = 0 \\implies a = 1/2$. So $(a, b, c) = (1/2, 0, -1/2)$."}, {"id": 12, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Dimensionless Groups", "difficulty": "Medium", "question": "If $P$ is radiation pressure, $Q$ is radiation energy striking unit area per unit time (intensity), and $c$ is the speed of light, which non-zero integers $(x, y, z)$ make $P^x Q^y c^z$ dimensionless?", "options": ["$x=-1,\\; y=1,\\; z=1$", "$x=1,\\; y=-1,\\; z=-1$", "$x=1,\\; y=-1,\\; z=1$", "$x=1,\\; y=1,\\; z=1$"], "correctIndex": 2, "hint": "Note $[P] = [M L^{-1} T^{-2}]$ and $[Q] = [M L^2 T^{-2}]/([L^2][T]) = [M T^{-3}]$.", "solution": "$[P^x Q^y c^z] = [M^{x+y} L^{-x+z} T^{-2x-3y-z}] = [M^0 L^0 T^0]$. Setting $x=1$ gives $y=-1$ and $z=1$."}, {"id": 13, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Unit Conversions (Rates)", "difficulty": "Medium", "question": "A pump delivers water at a rate of $36.0\\text{ L/min}$. What is this volume flow rate in $\\text{cm}^3/\\text{s}$?", "options": ["$2.16 \\times 10^3\\text{ cm}^3/\\text{s}$", "$60.0\\text{ cm}^3/\\text{s}$", "$6.00\\text{ cm}^3/\\text{s}$", "$600\\text{ cm}^3/\\text{s}$"], "correctIndex": 3, "hint": "Recall $1\\text{ L} = 1000\\text{ cm}^3$ and $1\\text{ min} = 60\\text{ s}$.", "solution": "$36.0\\text{ L/min} = \\frac{36.0 \\times 1000\\text{ cm}^3}{60\\text{ s}} = 600\\text{ cm}^3/\\text{s}$."}, {"id": 14, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Empirical Unit Conversion", "difficulty": "Hard", "question": "An empirical gas-consumption formula is $V = 1.5 t + 0.0080 t^2$, where $V$ is in millions of $\\text{ft}^3$ ($10^6\\text{ ft}^3$) and $t$ is in months ($1\\text{ month} = 30\\text{ days}$). When rewritten in $\\text{ft}^3$ and seconds as $V = c_1 t_s + c_2 t_s^2$, what is the coefficient $c_1$?", "options": ["$1.74\\text{ ft}^3/\\text{s}$", "$5.79 \\times 10^{-7}\\text{ ft}^3/\\text{s}$", "$0.579\\text{ ft}^3/\\text{s}$", "$0.0193\\text{ ft}^3/\\text{s}$"], "correctIndex": 2, "hint": "Convert $1.5 \\times 10^6\\text{ ft}^3/\\text{month}$ using $1\\text{ month} = 30 \\times 86400\\text{ s}$.", "solution": "$1\\text{ month} = 30 \\times 24 \\times 3600 = 2.592 \\times 10^6\\text{ s}$. Thus $c_1 = \\frac{1.5 \\times 10^6}{2.592 \\times 10^6} = 0.579\\text{ ft}^3/\\text{s}$."}, {"id": 15, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Unit Conversion Ratios", "difficulty": "Hard", "question": "In a custom system of units, the unit of mass is $2\\text{ kg}$, the unit of length is $4\\text{ m}$, and the unit of time is $2\\text{ s}$. How many SI joules ($1\\text{ J} = 1\\text{ kg}\\cdot\\text{m}^2/\\text{s}^2$) equal $1$ unit of energy in this custom system?", "options": ["$8\\text{ J}$", "$32\\text{ J}$", "$4\\text{ J}$", "$16\\text{ J}$"], "correctIndex": 0, "hint": "Substitute $M' = 2\\text{ kg}$, $L' = 4\\text{ m}$, $T' = 2\\text{ s}$ into $[E] = [M L^2 T^{-2}]$.", "solution": "$1\\text{ custom energy unit} = (2\\text{ kg})(4\\text{ m})^2(2\\text{ s})^{-2} = 2 \\times 16 / 4 = 8\\text{ J}$."}, {"id": 16, "chapter": 1, "chapterName": "Chapter 1: Dimensions & Units", "topic": "Fundamental Systems", "difficulty": "Hard", "question": "If force $F$, velocity $v$, and time $T$ are chosen as fundamental physical quantities instead of $M, L, T$, what is the dimensional formula of density $\\rho$?", "options": ["$[F v^{-4} T^{-1}]$", "$[F v^{-4} T^{-2}]$", "$[F v^{-3} T^{-2}]$", "$[F v^{-2} T^{-3}]$"], "correctIndex": 1, "hint": "Express $M = F T / v$ and $L = v T$, then substitute into $\\rho = M / L^3$.", "solution": "Since $F = M L T^{-2} = M v T^{-1}$, we get $[M] = [F v^{-1} T]$ and $[L] = [v T]$. Thus $[\\rho] = [M L^{-3}] = [F v^{-1} T][v^{-3} T^{-3}] = [F v^{-4} T^{-2}]$."}, {"id": 17, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Young's Modulus", "difficulty": "Direct", "question": "A wire $5.0\\text{ m}$ long and $4.0\\text{ mm}$ in diameter supports a $80\\text{ kg}$ load and stretches by $2.6\\text{ mm}$. Find Young's modulus of the wire ($g = 9.8\\text{ m/s}^2$).", "options": ["$2.40 \\times 10^{11}\\text{ Pa}$", "$1.20 \\times 10^{11}\\text{ Pa}$", "$3.00 \\times 10^{10}\\text{ Pa}$", "$4.80 \\times 10^{11}\\text{ Pa}$"], "correctIndex": 1, "hint": "Use $Y = \\frac{F L_0}{A \\Delta L}$ with $A = \\pi (d/2)^2$ and $F = mg$.", "solution": "$F = 80(9.8) = 784\\text{ N}$, $A = \\pi(2.0 \\times 10^{-3})^2 = 1.257 \\times 10^{-5}\\text{ m}^2$. $Y = \\frac{784 \\times 5.0}{1.257 \\times 10^{-5} \\times 2.6 \\times 10^{-3}} = 1.20e+11\\text{ Pa}$."}, {"id": 18, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Ultimate Strength", "difficulty": "Direct", "question": "The ultimate tensile strength of a steel rod is $5.0 \\times 10^8\\text{ Pa}$. What is the maximum tension a rod of diameter $25\\text{ mm}$ can withstand?", "options": ["$245\\text{ kN}$", "$982\\text{ kN}$", "$491\\text{ kN}$", "$123\\text{ kN}$"], "correctIndex": 0, "hint": "Use $F_{\\max} = \\sigma_{\\text{ult}} A = \\sigma_{\\text{ult}} \\frac{\\pi d^2}{4}$.", "solution": "$A = \\pi(0.0125)^2 = 4.909 \\times 10^{-4}\\text{ m}^2$. $F_{\\max} = (5.0 \\times 10^8)(4.909 \\times 10^{-4}) = 245\\text{ kN}$."}, {"id": 19, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Elastic Limit Ratios", "difficulty": "Direct", "question": "Wire 1 (length $L$, diameter $d$) can support a maximum load $F$ at its elastic limit. Wire 2, made of the same material, has length $3L$ and diameter $2d$. What maximum load can Wire 2 support at its elastic limit?", "options": ["$2F$", "$4F$", "$4F/3$", "$F/4$"], "correctIndex": 1, "hint": "The maximum load at the elastic limit depends only on cross-sectional area ($F_{\\max} = \\sigma_{\\text{el}} A$), not length.", "solution": "Since $F_{\\max} = \\sigma_{\\text{el}} \\frac{\\pi d^2}{4}$ is independent of $L$, doubling $d$ quadruples the area: $F_2 = 4F$."}, {"id": 20, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Bulk Modulus", "difficulty": "Direct", "question": "The bulk modulus of kerosene is $1.3\\text{ GPa}$. When a uniform pressure of $1.8\\text{ MPa}$ is applied to $1.0\\text{ L}$ of kerosene, by how much does its volume decrease?", "options": ["$0.72\\text{ mL}$", "$2.34\\text{ mL}$", "$13.8\\text{ mL}$", "$1.38\\text{ mL}$"], "correctIndex": 3, "hint": "Use $|\\Delta V| = V_0 \\frac{\\Delta P}{B}$.", "solution": "$|\\Delta V| = (1000\\text{ mL})\\frac{1.8 \\times 10^6\\text{ Pa}}{1.3 \\times 10^9\\text{ Pa}} = 1.38\\text{ mL}$."}, {"id": 21, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Elastic Potential Energy", "difficulty": "Direct", "question": "A metal wire stretches elastically by $2.5\\text{ mm}$ when a tensile force increases linearly from $0$ to $1.2\\text{ kN}$. How much elastic work is done in stretching the wire?", "options": ["$3.00\\text{ J}$", "$1.50\\text{ J}$", "$6.00\\text{ J}$", "$0.75\\text{ J}$"], "correctIndex": 1, "hint": "Within the elastic limit, $W = \\frac{1}{2} F \\Delta L$.", "solution": "$W = \\frac{1}{2} F \\Delta L = \\frac{1}{2}(1200\\text{ N})(2.5 \\times 10^{-3}\\text{ m}) = 1.50\\text{ J}$."}, {"id": 22, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Young's Modulus Design", "difficulty": "Medium", "question": "Find the minimum diameter of an $18.0\\text{ m}$ steel wire ($Y = 2.0 \\times 10^{11}\\text{ Pa}$) that will stretch no more than $9.0\\text{ mm}$ when supporting a $380\\text{ kg}$ load ($g = 9.8\\text{ m/s}^2$).", "options": ["$9.75\\text{ mm}$", "$3.45\\text{ mm}$", "$6.89\\text{ mm}$", "$13.8\\text{ mm}$"], "correctIndex": 2, "hint": "Solve $A_{\\min} = \\frac{m g L_0}{Y \\Delta L_{\\max}}$, then $d = 2\\sqrt{A/\\pi}$.", "solution": "$A_{\\min} = \\frac{380(9.8)(18.0)}{(2.0 \\times 10^{11})(9.0 \\times 10^{-3})} = 3.724 \\times 10^{-5}\\text{ m}^2$. $d = \\sqrt{4A/\\pi} = 6.89\\text{ mm}$."}, {"id": 23, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Elastic Limit", "difficulty": "Medium", "question": "The elastic limit of aluminum is $1.8 \\times 10^8\\text{ Pa}$. What is the maximum mass that an aluminum wire of diameter $1.5\\text{ mm}$ and length $50\\text{ cm}$ can support without exceeding its elastic limit?", "options": ["$16.2\\text{ kg}$", "$32.5\\text{ kg}$", "$64.9\\text{ kg}$", "$130\\text{ kg}$"], "correctIndex": 1, "hint": "Set $m g / A = \\sigma_{\\text{el}}$ and solve for $m$.", "solution": "$A = \\pi(0.75 \\times 10^{-3})^2 = 1.767 \\times 10^{-6}\\text{ m}^2$. $m_{\\max} = \\frac{(1.8 \\times 10^8)(1.767 \\times 10^{-6})}{9.8} = 32.5\\text{ kg}$."}, {"id": 24, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Shear Strength (Punching)", "difficulty": "Medium", "question": "The shear strength of a $2.5\\text{ mm}$ thick steel sheet is $3.0 \\times 10^8\\text{ Pa}$. What force is required to punch a $6.0\\text{ mm} \\times 6.0\\text{ mm}$ square hole through the sheet?", "options": ["$7.2\\text{ kN}$", "$18\\text{ kN}$", "$36\\text{ kN}$", "$27\\text{ kN}$"], "correctIndex": 1, "hint": "The sheared area is the perimeter of the hole times the sheet thickness: $A_{\\text{shear}} = 4 s t$.", "solution": "$A_{\\text{shear}} = 4(6.0 \\times 10^{-3})(2.5 \\times 10^{-3}) = 6.0 \\times 10^{-5}\\text{ m}^2$. $F = (3.0 \\times 10^8)(6.0 \\times 10^{-5}) = 18\\text{ kN}$."}, {"id": 25, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Shear Stress (Rivets)", "difficulty": "Medium", "question": "Two steel beams are joined by $8$ identical rivets, each $10\\text{ mm}$ in diameter. If a tensile load of $55\\text{ kN}$ is shared equally among the rivets in single shear, what is the shearing stress on each rivet?", "options": ["$175\\text{ MPa}$", "$700\\text{ MPa}$", "$87.5\\text{ MPa}$", "$43.8\\text{ MPa}$"], "correctIndex": 2, "hint": "Divide the total force by the combined cross-sectional area of all $8$ rivets.", "solution": "$A_{\\text{total}} = 8 \\times \\pi(5.0 \\times 10^{-3})^2 = 6.283 \\times 10^{-4}\\text{ m}^2$. $\\tau = \\frac{55 \\times 10^3}{6.283 \\times 10^{-4}} = 87.5\\text{ MPa}$."}, {"id": 26, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Elastic Work Ratio", "difficulty": "Medium", "question": "Wire A stretches by $1.0\\text{ mm}$ under a force of $1.0\\text{ kN}$. Wire B has the same material and length as Wire A, but $4$ times its diameter, and is subjected to the same $1.0\\text{ kN}$ force. What is the ratio of elastic work $W_A / W_B$?", "options": ["$16$", "$8$", "$64$", "$4$"], "correctIndex": 0, "hint": "Since $W = \\frac{1}{2} F \\Delta L$ and $F$ is the same, $W_A/W_B = \\Delta L_A / \\Delta L_B = (d_B / d_A)^2$.", "solution": "$\\Delta L \\propto 1/d^2$, so $\\Delta L_B = \\Delta L_A / 16$. Since $W = \\frac{1}{2} F \\Delta L$, $W_A / W_B = 16$."}, {"id": 27, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Bulk Stress", "difficulty": "Medium", "question": "Water expands by $9.0\\%$ in volume when it freezes. Taking the bulk modulus of ice as $2.0 \\times 10^9\\text{ Pa}$, what pressure increase would develop inside a rigid engine block if trapped water froze inside it?", "options": ["$18\\text{ MPa}$", "$222\\text{ MPa}$", "$180\\text{ MPa}$", "$1.8\\text{ GPa}$"], "correctIndex": 2, "hint": "Use $\\Delta P = B |\\Delta V / V_0|$ with $|\\Delta V / V_0| = 0.090$.", "solution": "$\\Delta P = (2.0 \\times 10^9\\text{ Pa})(0.090) = 1.8 \\times 10^8\\text{ Pa} = 180\\text{ MPa}$."}, {"id": 28, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Thermal Stress", "difficulty": "Medium", "question": "A steel wire ($Y = 2.0 \\times 10^{11}\\text{ Pa}$, $\\alpha = 1.2 \\times 10^{-5}\\;^\\circ\\text{C}^{-1}$) of cross-sectional area $1.0 \\times 10^{-6}\\text{ m}^2$ is held taut between rigid supports. What is the change in tension if its temperature drops by $15^\\circ\\text{C}$?", "options": ["$72.0\\text{ N}$", "$36.0\\text{ N}$", "$24.0\\text{ N}$", "$18.0\\text{ N}$"], "correctIndex": 1, "hint": "Thermal strain is $\\Delta L/L_0 = \\alpha \\Delta T$, so $\\Delta F = Y A \\alpha \\Delta T$.", "solution": "$\\Delta F = (2.0 \\times 10^{11})(1.0 \\times 10^{-6})(1.2 \\times 10^{-5})(15) = 36.0\\text{ N}$."}, {"id": 29, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Shear Force Ratio", "difficulty": "Medium", "question": "The same steel alloy is used for a cylindrical bolt of diameter $d = 1.00\\text{ cm}$ and a plate of thickness $t = 0.50\\text{ cm}$. What is the ratio of the force needed to punch a $1.00\\text{ cm}$-diameter hole in the plate to the force needed to shear the bolt across its cross-section?", "options": ["$0.50$", "$4.00$", "$1.00$", "$2.00$"], "correctIndex": 3, "hint": "Compare the punch shear area $\\pi d t$ with the bolt cross-sectional area $\\frac{\\pi d^2}{4}$.", "solution": "$\\frac{F_{\\text{punch}}}{F_{\\text{bolt}}} = \\frac{\\pi d t}{\\pi d^2 / 4} = \\frac{4t}{d} = \\frac{4(0.50)}{1.00} = 2.00$."}, {"id": 30, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Dynamic Tensile Stress", "difficulty": "Hard", "question": "A steel cable of cross-sectional area $2.5\\text{ cm}^2$ supports a $1000\\text{ kg}$ elevator. The elastic limit of steel is $3.0 \\times 10^8\\text{ Pa}$. If the cable stress must not exceed $20\\%$ of the elastic limit, what is the maximum upward acceleration of the elevator ($g = 9.8\\text{ m/s}^2$)?", "options": ["$5.2\\text{ m/s}^2$", "$15.0\\text{ m/s}^2$", "$24.8\\text{ m/s}^2$", "$9.8\\text{ m/s}^2$"], "correctIndex": 0, "hint": "Find $T_{\\max} = 0.20\\,\\sigma_{\\text{el}} A$, then apply Newton's second law $T_{\\max} - mg = ma$.", "solution": "$T_{\\max} = (0.20)(3.0 \\times 10^8)(2.5 \\times 10^{-4}) = 15000\\text{ N}$. Then $a_{\\max} = \\frac{T_{\\max} - mg}{m} = \\frac{15000 - 9800}{1000} = 5.2\\text{ m/s}^2$."}, {"id": 31, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Composite Wires in Series", "difficulty": "Hard", "question": "A $2.0\\text{ m}$ steel wire ($Y_s = 2.0 \\times 10^{11}\\text{ Pa}$) is joined end-to-end with a $1.0\\text{ m}$ copper wire ($Y_c = 1.0 \\times 10^{11}\\text{ Pa}$). Both have cross-sectional area $2.0 \\times 10^{-6}\\text{ m}^2$. When a $400\\text{ N}$ load hangs from the bottom, what is the total elongation?", "options": ["$2.0\\text{ mm}$", "$4.0\\text{ mm}$", "$3.0\\text{ mm}$", "$6.0\\text{ mm}$"], "correctIndex": 1, "hint": "In series, both wires carry the same tension $F$ and total elongation is $\\Delta L_s + \\Delta L_c$.", "solution": "$\\Delta L_s = \\frac{(400)(2.0)}{(2.0 \\times 10^{-6})(2.0 \\times 10^{11})} = 2.0\\text{ mm}$, $\\Delta L_c = \\frac{(400)(1.0)}{(2.0 \\times 10^{-6})(1.0 \\times 10^{11})} = 2.0\\text{ mm}$. Total $\\Delta L = 4.0\\text{ mm}$."}, {"id": 32, "chapter": 2, "chapterName": "Chapter 2: Elastic Properties of Solids", "topic": "Poisson's Ratio & Stress", "difficulty": "Hard", "question": "A steel rod of diameter $10.0\\text{ mm}$ ($Y = 2.0 \\times 10^{11}\\text{ Pa}$, Poisson's ratio $\\nu = 0.30$) carries an axial tensile load of $10.0\\text{ kN}$. By how much does its diameter decrease?", "options": ["$3.82\\;\\mu\\text{m}$", "$0.95\\;\\mu\\text{m}$", "$1.91\\;\\mu\\text{m}$", "$6.37\\;\\mu\\text{m}$"], "correctIndex": 2, "hint": "Compute $\\epsilon_{\\text{long}} = \\frac{F}{A Y}$, then $|\\Delta d| = \\nu \\epsilon_{\\text{long}} d_0$.", "solution": "$A = \\pi(5.0 \\times 10^{-3})^2 = 7.854 \\times 10^{-5}\\text{ m}^2$, $\\epsilon_{\\text{long}} = \\frac{10^4}{7.854 \\times 10^{-5} \\times 2.0 \\times 10^{11}} = 6.366 \\times 10^{-4}$. $|\\Delta d| = (0.30)(6.366 \\times 10^{-4})(10.0\\text{ mm}) = 1.91\\;\\mu\\text{m}$."}, {"id": 33, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Pressure with Depth", "difficulty": "Direct", "question": "Find the absolute pressure (in atm) in freshwater ($\\rho = 1000\\text{ kg/m}^3$) at the base of a dam $200\\text{ m}$ deep. Take $1\\text{ atm} = 1.01 \\times 10^5\\text{ Pa}$ and $g = 9.8\\text{ m/s}^2$.", "options": ["$19.4\\text{ atm}$", "$29.4\\text{ atm}$", "$24.7\\text{ atm}$", "$20.4\\text{ atm}$"], "correctIndex": 3, "hint": "Use $P = P_0 + \\rho g h$ and divide by $1.01 \\times 10^5\\text{ Pa/atm}$.", "solution": "$P = 1.01 \\times 10^5 + (1000)(9.8)(200) = 2.061 \\times 10^6\\text{ Pa} = 20.4\\text{ atm}$."}, {"id": 34, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Specific Gravity", "difficulty": "Direct", "question": "Ethanol has a specific gravity of $0.79$. What is the weight of $1.0\\text{ L}$ ($10^{-3}\\text{ m}^3$) of ethanol?", "options": ["$0.79\\text{ N}$", "$9.80\\text{ N}$", "$12.4\\text{ N}$", "$7.74\\text{ N}$"], "correctIndex": 3, "hint": "Density is $\\rho = \\text{SG} \\times 1000\\text{ kg/m}^3$, and weight is $W = \\rho V g$.", "solution": "$\\rho = 790\\text{ kg/m}^3$, so $W = (790)(10^{-3})(9.8) = 7.74\\text{ N}$."}, {"id": 35, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Pascal's Principle", "difficulty": "Direct", "question": "A hydraulic lift raises a $2000\\text{ kg}$ car when a $500\\text{ N}$ force is applied to the small piston of area $10\\text{ cm}^2$. What is the area of the large piston?", "options": ["$40\\text{ cm}^2$", "$196\\text{ cm}^2$", "$392\\text{ cm}^2$", "$784\\text{ cm}^2$"], "correctIndex": 2, "hint": "Apply Pascal's principle: $\\frac{F_1}{A_1} = \\frac{F_2}{A_2}$ with $F_2 = mg$.", "solution": "$F_2 = 2000(9.8) = 19600\\text{ N}$. $A_2 = A_1 \\frac{F_2}{F_1} = 10 \\times \\frac{19600}{500} = 392\\text{ cm}^2$."}, {"id": 36, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Hydraulic Displacement", "difficulty": "Direct", "question": "A U-tube containing an incompressible fluid has two arms where the wide arm has twice the diameter of the narrow arm. When a piston in the narrow arm is pushed down a distance $d$, how far does the piston in the wide arm rise?", "options": ["$2d$", "$d/4$", "$4d$", "$d/2$"], "correctIndex": 1, "hint": "Volume displaced is equal in both arms: $A_1 d_1 = A_2 d_2$.", "solution": "Since $d_2 = 2 d_1$, $A_2 = 4 A_1$. From $A_1 d = A_2 h$, we obtain $h = d/4$."}, {"id": 37, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Floating Object Density", "difficulty": "Direct", "question": "A solid rubber ball floats in freshwater ($\\rho_w = 1000\\text{ kg/m}^3$) with one-third of its volume above the water surface. What is the density of the rubber?", "options": ["$333\\text{ kg/m}^3$", "$500\\text{ kg/m}^3$", "$750\\text{ kg/m}^3$", "$667\\text{ kg/m}^3$"], "correctIndex": 3, "hint": "If $1/3$ is above water, then $2/3$ is submerged.", "solution": "$\\rho_{\\text{ball}} = \\frac{V_{\\text{sub}}}{V} \\rho_w = \\frac{2}{3}(1000) = 667\\text{ kg/m}^3$."}, {"id": 38, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Multi-Layer Hydrostatics", "difficulty": "Medium", "question": "An open tank contains a $5.00\\text{ m}$ bottom layer of salt water ($\\rho = 1025\\text{ kg/m}^3$) topped by an $8.00\\text{ m}$ layer of oil ($\\rho = 700\\text{ kg/m}^3$). Find the absolute pressure at the bottom of the tank ($P_0 = 1.01 \\times 10^5\\text{ Pa}$).", "options": ["$1.05 \\times 10^5\\text{ Pa}$", "$1.56 \\times 10^5\\text{ Pa}$", "$2.06 \\times 10^5\\text{ Pa}$", "$2.56 \\times 10^5\\text{ Pa}$"], "correctIndex": 2, "hint": "Sum the pressures layer by layer: $P_{\\text{bot}} = P_0 + \\rho_{\\text{oil}} g h_1 + \\rho_{\\text{sw}} g h_2$.", "solution": "$P_{\\text{bot}} = 1.01 \\times 10^5 + (700)(9.8)(8.00) + (1025)(9.8)(5.00) = 2.06 \\times 10^5\\text{ Pa}$."}, {"id": 39, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Archimedes' Principle", "difficulty": "Medium", "question": "An iron anchor ($\\rho_{\\text{iron}} = 7870\\text{ kg/m}^3$) appears $200\\text{ N}$ lighter when fully submerged in freshwater ($\\rho_w = 1000\\text{ kg/m}^3$) than in air. What is the anchor's true weight in air?", "options": ["$1574\\text{ N}$", "$787\\text{ N}$", "$1774\\text{ N}$", "$1374\\text{ N}$"], "correctIndex": 0, "hint": "The weight loss equals $F_B = \\rho_w V g$, while $W_{\\text{air}} = \\rho_{\\text{iron}} V g$. Take their ratio!", "solution": "$W_{\\text{air}} = F_B \\frac{\\rho_{\\text{iron}}}{\\rho_w} = 200 \\times \\frac{7870}{1000} = 1574\\text{ N}$."}, {"id": 40, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Two-Fluid Flotation", "difficulty": "Medium", "question": "A block of wood floats in freshwater ($\\rho_w = 1000\\text{ kg/m}^3$) with $2/3$ of its volume submerged. In a certain oil, it floats with $90\\%$ of its volume submerged. What is the density of the oil?", "options": ["$600\\text{ kg/m}^3$", "$741\\text{ kg/m}^3$", "$667\\text{ kg/m}^3$", "$900\\text{ kg/m}^3$"], "correctIndex": 1, "hint": "Equate the block's weight to the buoyant force in both fluids: $\\rho_w f_w = \\rho_{\\text{oil}} f_{\\text{oil}}$.", "solution": "$\\rho_{\\text{wood}} = \\frac{2}{3}(1000) = 666.7\\text{ kg/m}^3$. Then $\\rho_{\\text{oil}} = \\frac{\\rho_{\\text{wood}}}{0.90} = 741\\text{ kg/m}^3$."}, {"id": 41, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Hydrostatic Force on Porthole", "difficulty": "Medium", "question": "A circular submarine porthole of diameter $30.0\\text{ cm}$ is at an ocean depth of $1000\\text{ m}$ ($\\rho_{\\text{sea}} = 1024\\text{ kg/m}^3$, $P_0 = 1.013 \\times 10^5\\text{ Pa}$). What total inward force does the seawater exert on the porthole?", "options": ["$7.17 \\times 10^5\\text{ N}$", "$3.58 \\times 10^5\\text{ N}$", "$1.43 \\times 10^6\\text{ N}$", "$2.87 \\times 10^6\\text{ N}$"], "correctIndex": 0, "hint": "Find $P = P_0 + \\rho g h$ and multiply by $A = \\pi (d/2)^2$.", "solution": "$P = 1.013 \\times 10^5 + (1024)(9.8)(1000) = 1.014 \\times 10^7\\text{ Pa}$. $F = P \\pi (0.15)^2 = 7.17 \\times 10^5\\text{ N}$."}, {"id": 42, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Submerged Lifting Force", "difficulty": "Medium", "question": "What upward force is required to lift a $1000\\text{ kg}$ concrete block ($\\rho_c = 2300\\text{ kg/m}^3$) at constant speed while it is completely submerged in a freshwater lake?", "options": ["$4.26\\text{ kN}$", "$5.54\\text{ kN}$", "$7.50\\text{ kN}$", "$9.80\\text{ kN}$"], "correctIndex": 1, "hint": "Use $F = W - F_B = mg\\left(1 - \\frac{\\rho_w}{\\rho_c}\\right)$.", "solution": "$F = (1000)(9.8)\\left(1 - \\frac{1000}{2300}\\right) = 9800(0.5652) = 5.54\\text{ kN}$."}, {"id": 43, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Buoyancy in Air", "difficulty": "Medium", "question": "A balloon of empty mass $100\\text{ kg}$ has a volume of $1000\\text{ m}^3$ and is filled with hydrogen ($\\rho_{\\text{H}} = 0.09\\text{ kg/m}^3$). If air density is $1.30\\text{ kg/m}^3$, what maximum payload mass can it lift?", "options": ["$1010\\text{ kg}$", "$1110\\text{ kg}$", "$1210\\text{ kg}$", "$1300\\text{ kg}$"], "correctIndex": 1, "hint": "Net lifting capacity equals $(\\rho_{\\text{air}} - \\rho_{\\text{H}})V - m_{\\text{balloon}}$.", "solution": "$m_{\\text{payload}} = (1.30 - 0.09)(1000) - 100 = 1210 - 100 = 1110\\text{ kg}$."}, {"id": 44, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Submerged Equilibrium", "difficulty": "Medium", "question": "A Ping-Pong ball of diameter $3.80\\text{ cm}$ and average density $84\\text{ kg/m}^3$ is held completely submerged under freshwater. What downward force is required to keep it submerged?", "options": ["$0.52\\text{ N}$", "$1.03\\text{ N}$", "$0.13\\text{ N}$", "$0.26\\text{ N}$"], "correctIndex": 3, "hint": "Apply $F_{\\text{down}} = F_B - W = (\\rho_w - \\rho_{\\text{ball}}) V g$ with $V = \\frac{4}{3}\\pi r^3$.", "solution": "$V = \\frac{4}{3}\\pi(0.019)^3 = 2.873 \\times 10^{-5}\\text{ m}^3$. $F = (1000 - 84)(2.873 \\times 10^{-5})(9.8) = 0.26\\text{ N}$."}, {"id": 45, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Force on a Dam", "difficulty": "Medium", "question": "Dam A and Dam B have identical width and water depth $H$, but Dam A holds back a lake of volume $1.0\\text{ km}^3$ while Dam B holds back $3.0\\text{ km}^3$. What is the ratio of the total hydrostatic force on Dam A to that on Dam B?", "options": ["$3$", "$1/3$", "$1$", "$1/9$"], "correctIndex": 2, "hint": "The force on a vertical rectangular dam is $F = \\frac{1}{2}\\rho g w H^2$, independent of lake volume.", "solution": "Hydrostatic force depends only on water depth $H$ and dam width $w$: $F = \\frac{1}{2}\\rho g w H^2$. Thus $F_A / F_B = 1$."}, {"id": 46, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Manometer", "difficulty": "Medium", "question": "An open-tube mercury manometer ($\\rho_{\\text{Hg}} = 13600\\text{ kg/m}^3$) is connected to a gas tank. The mercury column in the open arm stands $15.0\\text{ cm}$ higher than in the tank arm. If $P_0 = 101.3\\text{ kPa}$, what is the absolute gas pressure?", "options": ["$81.3\\text{ kPa}$", "$121.3\\text{ kPa}$", "$141.3\\text{ kPa}$", "$103.3\\text{ kPa}$"], "correctIndex": 1, "hint": "Use $P_{\\text{gas}} = P_0 + \\rho_{\\text{Hg}} g h$.", "solution": "$P_{\\text{gas}} = 101.3\\text{ kPa} + (13600)(9.8)(0.15)\\text{ Pa} = 101.3 + 20.0 = 121.3\\text{ kPa}$."}, {"id": 47, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Force on a Dam (Integration)", "difficulty": "Hard", "question": "Freshwater ($\\rho = 1000\\text{ kg/m}^3$) is held to a depth of $H = 12.0\\text{ m}$ behind a vertical rectangular dam of width $w = 50.0\\text{ m}$. Calculate the total horizontal gauge force exerted by the water on the dam.", "options": ["$17.6\\text{ MN}$", "$5.88\\text{ MN}$", "$70.6\\text{ MN}$", "$35.3\\text{ MN}$"], "correctIndex": 3, "hint": "Integrate gauge pressure over depth: $F = \\int_0^H \\rho g y\\, w\\, dy = \\frac{1}{2}\\rho g w H^2$.", "solution": "$F = \\frac{1}{2}(1000)(9.8)(50.0)(12.0)^2 = 35.3\\text{ MN}$."}, {"id": 48, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "U-Tube Equilibrium", "difficulty": "Hard", "question": "An open U-tube initially contains water ($\\rho_w = 1000\\text{ kg/m}^3$). Oil is poured into one arm until the oil column is $25.0\\text{ cm}$ tall, and the top surface of the oil stands $5.0\\text{ cm}$ higher than the water surface in the other arm. What is the density of the oil?", "options": ["$800\\text{ kg/m}^3$", "$850\\text{ kg/m}^3$", "$750\\text{ kg/m}^3$", "$900\\text{ kg/m}^3$"], "correctIndex": 0, "hint": "At the oil-water interface level, $\\rho_{\\text{oil}} g h_{\\text{oil}} = \\rho_w g h_w$, where $h_w = h_{\\text{oil}} - \\Delta h$.", "solution": "$h_w = 25.0 - 5.0 = 20.0\\text{ cm}$. Equating pressures at the interface: $\\rho_{\\text{oil}} = 1000 \\times \\frac{20.0}{25.0} = 800\\text{ kg/m}^3$."}, {"id": 49, "chapter": 3, "chapterName": "Chapter 3: Fluid Mechanics (Hydrostatics)", "topic": "Interface Flotation", "difficulty": "Hard", "question": "A solid block of density $920\\text{ kg/m}^3$ floats at the interface between a layer of oil ($\\rho_{\\text{oil}} = 800\\text{ kg/m}^3$) and freshwater ($\\rho_w = 1000\\text{ kg/m}^3$), completely covered by the two liquids. What fraction of the block's volume is submerged in the water?", "options": ["$40\\%$", "$80\\%$", "$60\\%$", "$50\\%$"], "correctIndex": 2, "hint": "Set total buoyant force equal to block weight: $\\rho_w f_w + \\rho_{\\text{oil}}(1 - f_w) = \\rho_{\\text{block}}$.", "solution": "$1000 f_w + 800(1 - f_w) = 920 \\implies 200 f_w = 120 \\implies f_w = 0.60 = 60\\%$."}, {"id": 50, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Spring-Mass Frequency", "difficulty": "Direct", "question": "A $2.0\\text{ kg}$ block is attached to a horizontal spring of force constant $k = 290\\text{ N/m}$ on a frictionless surface. What is its oscillation frequency?", "options": ["$1.92\\text{ Hz}$", "$3.84\\text{ Hz}$", "$0.52\\text{ Hz}$", "$12.0\\text{ Hz}$"], "correctIndex": 0, "hint": "Use $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$.", "solution": "$f = \\frac{1}{2\\pi}\\sqrt{\\frac{290}{2.0}} = \\frac{12.04}{2\\pi} = 1.92\\text{ Hz}$."}, {"id": 51, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Maximum Velocity", "difficulty": "Direct", "question": "A particle undergoing SHM has a period of $0.40\\text{ s}$ and an amplitude of $12\\text{ mm}$. What is its maximum speed?", "options": ["$37.7\\text{ cm/s}$", "$3.0\\text{ cm/s}$", "$18.8\\text{ cm/s}$", "$47.1\\text{ cm/s}$"], "correctIndex": 2, "hint": "Use $v_{\\max} = \\omega A = \\frac{2\\pi}{T} A$.", "solution": "$v_{\\max} = \\frac{2\\pi}{0.40\\text{ s}}(1.2\\text{ cm}) = 18.8\\text{ cm/s}$."}, {"id": 52, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Phase", "difficulty": "Direct", "question": "A particle oscillates according to $x(t) = 5.0\\sin\\left(\\pi t + \\frac{\\pi}{3}\\right)$ (in SI units). What is the phase of the motion (in radians) at $t = 2.0\\text{ s}$?", "options": ["$5\\pi/3$", "$\\pi/3$", "$7\\pi/3$", "$2\\pi$"], "correctIndex": 2, "hint": "The phase is the full argument of the trigonometric function: $\\omega t + \\phi$.", "solution": "At $t = 2.0\\text{ s}$, phase $= \\pi(2.0) + \\frac{\\pi}{3} = \\frac{7\\pi}{3}\\text{ rad}$."}, {"id": 53, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Period Scaling Ratio", "difficulty": "Direct", "question": "A $20\\text{ g}$ mass on a spring oscillates with a period of $3.0\\text{ s}$. What mass must replace it to increase the period to $6.0\\text{ s}$?", "options": ["$10\\text{ g}$", "$160\\text{ g}$", "$80\\text{ g}$", "$40\\text{ g}$"], "correctIndex": 2, "hint": "Since $T = 2\\pi\\sqrt{m/k}$, $m \\propto T^2$.", "solution": "Doubling the period $T$ requires quadrupling the mass: $m_2 = 20 \\times (6/3)^2 = 80\\text{ g}$."}, {"id": 54, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Amplitude", "difficulty": "Direct", "question": "A $0.20\\text{ kg}$ block attached to a spring ($k = 500\\text{ N/m}$) executes SHM with a maximum speed of $5.0\\text{ m/s}$. What is the amplitude of oscillation?", "options": ["$0.50\\text{ m}$", "$0.050\\text{ m}$", "$0.20\\text{ m}$", "$0.10\\text{ m}$"], "correctIndex": 3, "hint": "Use $v_{\\max} = A\\sqrt{k/m}$ or $\\frac{1}{2}k A^2 = \\frac{1}{2}m v_{\\max}^2$.", "solution": "$\\omega = \\sqrt{500/0.20} = 50\\text{ rad/s}$, so $A = v_{\\max}/\\omega = 5.0/50 = 0.10\\text{ m}$."}, {"id": 55, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Vertical Spring SHM", "difficulty": "Medium", "question": "A $5.0\\text{ kg}$ block hung from a vertical spring stretches it by $10\\text{ cm}$ at equilibrium. The block is then pulled downward an additional $5.0\\text{ cm}$ and released from rest at $t = 0$. Taking upward as $+y$ from equilibrium, what is $y(t)$?", "options": ["$y = -0.10\\cos(9.9 t)$", "$y = -0.05\\cos(9.9 t)$", "$y = -0.05\\cos(14.0 t)$", "$y = 0.05\\sin(9.9 t)$"], "correctIndex": 1, "hint": "At equilibrium $k/m = g/\\Delta y_0$, and the amplitude is only the additional displacement from equilibrium.", "solution": "$\\omega = \\sqrt{k/m} = \\sqrt{g/\\Delta y_0} = \\sqrt{9.8/0.10} = 9.9\\text{ rad/s}$. Released from $y(0) = -0.05\\text{ m}$ at rest gives $y(t) = -0.05\\cos(9.9t)$."}, {"id": 56, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Velocity Function", "difficulty": "Medium", "question": "A particle moves in SHM according to $x(t) = 5.0\\sin\\left(\\pi t + \\frac{\\pi}{3}\\right)$ (SI units). What is its velocity at $t = 1.0\\text{ s}$?", "options": ["$-7.85\\text{ m/s}$", "$-13.6\\text{ m/s}$", "$+7.85\\text{ m/s}$", "$+13.6\\text{ m/s}$"], "correctIndex": 0, "hint": "Differentiate: $v(t) = \\omega A \\cos(\\omega t + \\phi)$.", "solution": "$v(1.0) = 5.0\\pi\\cos(4\\pi/3) = 5.0\\pi(-0.5) = -7.85\\text{ m/s}$."}, {"id": 57, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Energy Timing", "difficulty": "Medium", "question": "The position of a mass on a spring is $x(t) = 10\\sin(\\pi t)$ (with $x$ in cm and $t$ in s). What is the earliest positive time $t$ at which its potential energy equals its kinetic energy?", "options": ["$0.250\\text{ s}$", "$0.125\\text{ s}$", "$0.500\\text{ s}$", "$0.750\\text{ s}$"], "correctIndex": 0, "hint": "Set $|\\sin(\\pi t)| = 1/\\sqrt{2}$, so the smallest positive angle is $\\pi t = \\pi/4$.", "solution": "$K = U \\implies |x| = A/\\sqrt{2} \\implies \\sin(\\pi t) = \\frac{1}{\\sqrt{2}} \\implies \\pi t = \\frac{\\pi}{4} \\implies t = 0.250\\text{ s}$."}, {"id": 58, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Speed vs Position", "difficulty": "Medium", "question": "An object oscillates in SHM with amplitude $1.00\\text{ cm}$ and period $0.200\\text{ s}$. What is its speed when its displacement from equilibrium is $0.300\\text{ cm}$?", "options": ["$9.42\\text{ cm/s}$", "$15.0\\text{ cm/s}$", "$30.0\\text{ cm/s}$", "$31.4\\text{ cm/s}$"], "correctIndex": 2, "hint": "Use $v = \\omega\\sqrt{A^2 - x^2}$ with $\\omega = 2\\pi/T$.", "solution": "$\\omega = \\frac{2\\pi}{0.200} = 31.42\\text{ rad/s}$. $v = 31.42\\sqrt{1.00^2 - 0.300^2} = 31.42(0.9539) = 30.0\\text{ cm/s}$."}, {"id": 59, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Maximum Force", "difficulty": "Medium", "question": "A $400\\text{ g}$ compressor piston oscillates up and down through a total stroke (peak-to-peak distance) of $80\\text{ mm}$ at $10\\text{ Hz}$. What is the maximum net force acting on the piston?", "options": ["$6.3\\text{ N}$", "$253\\text{ N}$", "$63.2\\text{ N}$", "$126\\text{ N}$"], "correctIndex": 2, "hint": "The amplitude is half the total stroke ($A = 40\\text{ mm}$), and $F_{\\max} = m\\omega^2 A$.", "solution": "$A = 0.040\\text{ m}$, $\\omega = 20\\pi\\text{ rad/s}$. $F_{\\max} = (0.40)(20\\pi)^2(0.040) = 63.2\\text{ N}$."}, {"id": 60, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Simple Pendulum Gravity", "difficulty": "Medium", "question": "At a location where $g = 9.80\\text{ m/s}^2$, a simple pendulum of period $2.00\\text{ s}$ has length $0.993\\text{ m}$. At another location, a pendulum with the same $2.00\\text{ s}$ period has length $0.970\\text{ m}$. What is $g$ at the second location?", "options": ["$9.68\\text{ m/s}^2$", "$9.57\\text{ m/s}^2$", "$9.35\\text{ m/s}^2$", "$10.0\\text{ m/s}^2$"], "correctIndex": 1, "hint": "For equal periods, $L_1/g_1 = L_2/g_2$.", "solution": "$g_2 = g_1 \\frac{L_2}{L_1} = 9.80 \\times \\frac{0.970}{0.993} = 9.57\\text{ m/s}^2$."}, {"id": 61, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Physical Pendulum", "difficulty": "Medium", "question": "A planar physical pendulum of mass $2.20\\text{ kg}$ oscillates at $0.450\\text{ Hz}$ about a pivot located $0.350\\text{ m}$ from its center of mass. What is its moment of inertia about the pivot?", "options": ["$0.236\\text{ kg}\\cdot\\text{m}^2$", "$1.89\\text{ kg}\\cdot\\text{m}^2$", "$0.944\\text{ kg}\\cdot\\text{m}^2$", "$0.472\\text{ kg}\\cdot\\text{m}^2$"], "correctIndex": 2, "hint": "Use $T = 2\\pi\\sqrt{\\frac{I}{mgd}} \\implies I = \\frac{mgd}{(2\\pi f)^2}$.", "solution": "$I = \\frac{(2.20)(9.80)(0.350)}{(2\\pi \\times 0.450)^2} = 0.944\\text{ kg}\\cdot\\text{m}^2$."}, {"id": 62, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Physical Pendulum (Rod)", "difficulty": "Medium", "question": "A uniform thin rod of mass $1.0\\text{ kg}$ and length $2.0\\text{ m}$ ($I_{\\text{end}} = \\frac{1}{3}mL^2$) oscillates as a physical pendulum pivoted at one end. What is its period for small oscillations?", "options": ["$2.32\\text{ s}$", "$1.64\\text{ s}$", "$4.02\\text{ s}$", "$2.84\\text{ s}$"], "correctIndex": 0, "hint": "Substitute $I = \\frac{1}{3}mL^2$ and $d = L/2$ into $T = 2\\pi\\sqrt{\\frac{I}{mgd}} = 2\\pi\\sqrt{\\frac{2L}{3g}}$.", "solution": "$T = 2\\pi\\sqrt{\\frac{2(2.0)}{3(9.8)}} = 2.32\\text{ s}$."}, {"id": 63, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM & Uniform Circular Motion", "difficulty": "Medium", "question": "A particle rotates counterclockwise on a reference circle of radius $3.00\\text{ m}$ at $\\omega = 8.00\\text{ rad/s}$. At $t = 0$, its $x$-projection is $+2.00\\text{ m}$ and moving in the $+x$ direction. What is the phase constant $\\phi$ in $x(t) = A\\cos(\\omega t + \\phi)$?", "options": ["$-2.30\\text{ rad}$", "$-0.841\\text{ rad}$", "$+0.841\\text{ rad}$", "$+2.30\\text{ rad}$"], "correctIndex": 1, "hint": "Solve $\\cos\\phi = x_0/A = 2/3$ and check the sign of $v_x(0) = -\\omega A\\sin\\phi > 0$.", "solution": "$\\cos\\phi = 2/3 \\implies \\phi = \\pm 0.841\\text{ rad}$. Since $v_x(0) = -\\omega A\\sin\\phi > 0$, we need $\\sin\\phi < 0$, so $\\phi = -0.841\\text{ rad}$."}, {"id": 64, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Physical Pendulum (Parallel Axis)", "difficulty": "Hard", "question": "A uniform rod of length $L = 1.00\\text{ m}$ and mass $2.00\\text{ kg}$ ($I_{\\text{CM}} = \\frac{1}{12}mL^2$) is suspended from a pivot located $d = 0.25\\text{ m}$ above its center of mass. What is its angular frequency $\\omega$ for small oscillations?", "options": ["$4.1\\text{ rad/s}$", "$3.5\\text{ rad/s}$", "$5.4\\text{ rad/s}$", "$2.5\\text{ rad/s}$"], "correctIndex": 0, "hint": "Apply the parallel-axis theorem $I = \\frac{1}{12}mL^2 + m d^2$, then $\\omega = \\sqrt{\\frac{mgd}{I}}$.", "solution": "$I = m\\left(\\frac{1}{12} + \\frac{1}{16}\\right) = \\frac{7}{48}m$. Thus $\\omega = \\sqrt{\\frac{g(0.25)}{7/48}} = \\sqrt{\\frac{12(9.8)}{7}} = 4.1\\text{ rad/s}$."}, {"id": 65, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Spring Energy Conservation", "difficulty": "Hard", "question": "A $0.50\\text{ kg}$ block is dropped from rest from a height of $2.0\\text{ m}$ above the top of an uncompressed vertical spring. If the maximum compression of the spring is $10\\text{ cm}$, what is the spring constant $k$?", "options": ["$2058\\text{ N/m}$", "$1960\\text{ N/m}$", "$4116\\text{ N/m}$", "$1029\\text{ N/m}$"], "correctIndex": 0, "hint": "Include the compression distance in the gravitational potential drop: $mg(h + x) = \\frac{1}{2}kx^2$.", "solution": "$k = \\frac{2mg(h + x)}{x^2} = \\frac{2(0.50)(9.8)(2.0 + 0.10)}{(0.10)^2} = 2058\\text{ N/m}$."}, {"id": 66, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "SHM Initial Conditions", "difficulty": "Hard", "question": "A mass-spring system with angular frequency $\\omega = 4.0\\text{ rad/s}$ is at $x_0 = +3.0\\text{ cm}$ with velocity $v_0 = -16.0\\text{ cm/s}$ at $t = 0$. What is the amplitude of the oscillation?", "options": ["$7.0\\text{ cm}$", "$5.0\\text{ cm}$", "$4.0\\text{ cm}$", "$16.3\\text{ cm}$"], "correctIndex": 1, "hint": "Use the energy relation $A = \\sqrt{x_0^2 + (v_0/\\omega)^2}$.", "solution": "$A = \\sqrt{(3.0)^2 + (-16.0/4.0)^2} = \\sqrt{9 + 16} = 5.0\\text{ cm}$."}, {"id": 67, "chapter": 4, "chapterName": "Chapter 4: Oscillatory Motion (SHM & Pendulums)", "topic": "Spring Constant Scaling", "difficulty": "Hard", "question": "An ideal spring of stiffness $k$ and mass $m$ oscillates at frequency $f_1$. The spring is cut into two equal halves, and the same mass $m$ is attached to one half. What is the ratio $f_2 / f_1$?", "options": ["$1/2$", "$1/\\sqrt{2}$", "$2$", "$\\sqrt{2}$"], "correctIndex": 3, "hint": "Halving the length of a uniform spring doubles its spring constant ($k_2 = 2k$).", "solution": "Since $k \\propto 1/L$, each half has $k_2 = 2k$. Thus $\\frac{f_2}{f_1} = \\sqrt{\\frac{k_2}{k}} = \\sqrt{2}$."}, {"id": 68, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Traveling Wave Frequency", "difficulty": "Direct", "question": "A traveling wave is described by $y(x,t) = 0.02\\sin(30 x - 400 t)$ in SI units. What is the frequency of the wave?", "options": ["$15/\\pi\\text{ Hz}$", "$800\\pi\\text{ Hz}$", "$400\\text{ Hz}$", "$200/\\pi\\text{ Hz}$"], "correctIndex": 3, "hint": "Compare with $y = A\\sin(kx - \\omega t)$ and use $f = \\omega / (2\\pi)$.", "solution": "Here $\\omega = 400\\text{ rad/s}$, so $f = \\frac{400}{2\\pi} = \\frac{200}{\\pi}\\text{ Hz}$."}, {"id": 69, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Traveling Wave Speed", "difficulty": "Direct", "question": "What is the propagation speed of the wave $y(x,t) = 0.02\\sin(30 x - 400 t)$ (SI units)?", "options": ["$3/40\\text{ m/s}$", "$200/3\\text{ m/s}$", "$40/3\\text{ m/s}$", "$12.0\\text{ m/s}$"], "correctIndex": 2, "hint": "Compute $v = \\omega / k$.", "solution": "$v = \\frac{\\omega}{k} = \\frac{400}{30} = \\frac{40}{3}\\text{ m/s} \\approx 13.3\\text{ m/s}$."}, {"id": 70, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Standing Wave Equation", "difficulty": "Direct", "question": "A standing wave on a string is described by $y(x,t) = 3.0\\sin(2.0 x)\\cos(5.0 t)$ in SI units. What is the wavelength of the interfering traveling waves?", "options": ["$1.00\\text{ m}$", "$2.00\\text{ m}$", "$3.14\\text{ m}$", "$6.28\\text{ m}$"], "correctIndex": 2, "hint": "Identify $k = 2.0\\text{ rad/m}$ from $y = (2A\\sin kx)\\cos\\omega t$ and use $\\lambda = 2\\pi/k$.", "solution": "$\\lambda = \\frac{2\\pi}{2.0} = \\pi \\approx 3.14\\text{ m}$."}, {"id": 71, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "String Harmonics", "difficulty": "Direct", "question": "A stretched string fixed at both ends vibrates in $3$ equal segments (loops) when driven at $480\\text{ Hz}$. What is its fundamental frequency?", "options": ["$320\\text{ Hz}$", "$160\\text{ Hz}$", "$240\\text{ Hz}$", "$120\\text{ Hz}$"], "correctIndex": 1, "hint": "$3$ loops correspond to the $n = 3$ harmonic: $f_3 = 3 f_1$.", "solution": "$f_1 = f_3 / 3 = 480 / 3 = 160\\text{ Hz}$."}, {"id": 72, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Open Air Column", "difficulty": "Direct", "question": "An organ pipe open at both ends has a length of $1.70\\text{ m}$. Taking the speed of sound in air as $340\\text{ m/s}$, what is its fundamental frequency?", "options": ["$50.0\\text{ Hz}$", "$300\\text{ Hz}$", "$200\\text{ Hz}$", "$100\\text{ Hz}$"], "correctIndex": 3, "hint": "For an open-open pipe, $f_1 = \\frac{v}{2L}$.", "solution": "$f_1 = \\frac{340}{2(1.70)} = 100\\text{ Hz}$."}, {"id": 73, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Wave Power on a String", "difficulty": "Medium", "question": "A sinusoidal wave $y(x,t) = 0.020\\sin(30 x - 400 t)$ (SI units) travels along a string of linear mass density $0.0050\\text{ kg/m}$. What is the average power transmitted by the wave?", "options": ["$1.07\\text{ W}$", "$4.27\\text{ W}$", "$5.33\\text{ W}$", "$2.13\\text{ W}$"], "correctIndex": 3, "hint": "Compute $v = \\omega/k$, then $P_{\\text{avg}} = \\frac{1}{2}\\mu\\omega^2 A^2 v$.", "solution": "$v = 400/30 = 13.33\\text{ m/s}$. $P_{\\text{avg}} = \\frac{1}{2}(0.0050)(400)^2(0.020)^2(13.33) = 2.13\\text{ W}$."}, {"id": 74, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Superposition of Waves", "difficulty": "Medium", "question": "Two sinusoidal waves of identical frequency and wavelength, $y_1 = (3.0\\text{ m})\\sin(kx - \\omega t)$ and $y_2 = (3.0\\text{ m})\\sin(kx - \\omega t + 2.0\\text{ rad})$, interfere. What is the amplitude of the resultant wave?", "options": ["$4.32\\text{ m}$", "$3.00\\text{ m}$", "$3.24\\text{ m}$", "$6.00\\text{ m}$"], "correctIndex": 2, "hint": "Use $A_{\\text{res}} = |2 A \\cos(\\phi/2)|$ with $\\phi = 2.0\\text{ rad}$ (in radians, not degrees!).", "solution": "$A_{\\text{res}} = 2(3.0)\\cos(1.0\\text{ rad}) = 6.0(0.5403) = 3.24\\text{ m}$."}, {"id": 75, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Pulley-String Pulse Time", "difficulty": "Medium", "question": "A uniform string of total length $6.00\\text{ m}$ and mass $0.300\\text{ kg}$ passes over a frictionless pulley and supports a hanging $2.00\\text{ kg}$ block. If the horizontal section from wall to pulley is $5.00\\text{ m}$ long, how long does a pulse take to travel from the wall to the pulley?", "options": ["$0.126\\text{ s}$", "$0.253\\text{ s}$", "$0.303\\text{ s}$", "$0.505\\text{ s}$"], "correctIndex": 1, "hint": "Find $\\mu = m_s/L_{\\text{total}}$, $T = M g$, $v = \\sqrt{T/\\mu}$, then $t = d/v$.", "solution": "$\\mu = 0.300/6.00 = 0.050\\text{ kg/m}$, $T = 2.00(9.8) = 19.6\\text{ N}$, $v = \\sqrt{19.6/0.050} = 19.80\\text{ m/s}$. $t = 5.00/19.80 = 0.253\\text{ s}$."}, {"id": 76, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Wave Speed & Tension", "difficulty": "Medium", "question": "A $4.00\\text{ m}$ cord of mass $0.200\\text{ kg}$ is plucked at one end. The pulse makes $4$ complete trips down and back along the cord in $0.800\\text{ s}$. What is the tension in the cord?", "options": ["$80.0\\text{ N}$", "$40.0\\text{ N}$", "$160\\text{ N}$", "$20.0\\text{ N}$"], "correctIndex": 0, "hint": "Each round trip is $2L = 8.00\\text{ m}$, so total distance is $32.0\\text{ m}$. Find $v = d/t$, then $T = \\mu v^2$.", "solution": "$v = \\frac{4 \\times 2(4.00)}{0.800} = 40.0\\text{ m/s}$, $\\mu = 0.200/4.00 = 0.050\\text{ kg/m}$. $T = (0.050)(40.0)^2 = 80.0\\text{ N}$."}, {"id": 77, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Phase Difference", "difficulty": "Medium", "question": "A sinusoidal wave of frequency $500\\text{ Hz}$ travels at $350\\text{ m/s}$. How far apart are two points along the wave that differ in phase by $\\pi/3\\text{ rad}$ at the same instant?", "options": ["$35.0\\text{ cm}$", "$5.83\\text{ cm}$", "$23.3\\text{ cm}$", "$11.7\\text{ cm}$"], "correctIndex": 3, "hint": "Use $\\Delta\\phi = \\frac{2\\pi}{\\lambda}\\Delta x$ with $\\lambda = v/f$.", "solution": "$\\lambda = 350/500 = 0.700\\text{ m}$. $\\Delta x = \\frac{\\Delta\\phi}{2\\pi}\\lambda = \\frac{1}{6}(70.0\\text{ cm}) = 11.7\\text{ cm}$."}, {"id": 78, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "String Fundamental Frequency", "difficulty": "Medium", "question": "A string fixed at both ends is $200\\text{ cm}$ long, has linear mass density $0.015\\text{ g/cm}$, and is under a tension of $600\\text{ N}$. What is its fundamental frequency?", "options": ["$158\\text{ Hz}$", "$632\\text{ Hz}$", "$316\\text{ Hz}$", "$79.1\\text{ Hz}$"], "correctIndex": 0, "hint": "Use $f_1 = \\frac{1}{2L}\\sqrt{\\frac{T}{\\mu}}$ in SI units.", "solution": "$v = \\sqrt{600 / 1.5 \\times 10^{-3}} = 632.5\\text{ m/s}$. $f_1 = \\frac{632.5}{2(2.00)} = 158\\text{ Hz}$."}, {"id": 79, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Path-Difference Interference", "difficulty": "Medium", "question": "Two identical in-phase point sources generate waves in a tank. A point on the second-order constructive interference maximum ($m = 2$) is $8.0\\text{ cm}$ from one source and $6.8\\text{ cm}$ from the other. What is the wavelength?", "options": ["$1.20\\text{ cm}$", "$2.40\\text{ cm}$", "$0.40\\text{ cm}$", "$0.60\\text{ cm}$"], "correctIndex": 3, "hint": "For $m$-th order constructive interference, $\\Delta r = m\\lambda$.", "solution": "$\\Delta r = 8.0 - 6.8 = 1.2\\text{ cm} = 2\\lambda \\implies \\lambda = 0.60\\text{ cm}$."}, {"id": 80, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Standing Wave Evaluation", "difficulty": "Medium", "question": "A standing wave is described by $y(x,t) = (6.0\\text{ cm})\\sin\\left(\\frac{\\pi x}{4}\\right)\\cos(2\\pi t)$, where $x$ is in $\\text{cm}$ and $t$ is in seconds. What is the displacement $y$ at $x = 2.0\\text{ cm}$ and $t = \\frac{1}{6}\\text{ s}$?", "options": ["$6.00\\text{ cm}$", "$1.50\\text{ cm}$", "$3.00\\text{ cm}$", "$5.20\\text{ cm}$"], "correctIndex": 2, "hint": "Evaluate $\\sin(\\pi/2)$ and $\\cos(\\pi/3)$ directly.", "solution": "$y = 6.0\\sin\\left(\\frac{\\pi}{2}\\right)\\cos\\left(\\frac{\\pi}{3}\\right) = 6.0(1)(0.5) = 3.00\\text{ cm}$."}, {"id": 81, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Elastic Limit Wave Speed", "difficulty": "Hard", "question": "The elastic limit of a steel wire is $2.70 \\times 10^9\\text{ Pa}$ and its volumetric density is $7.86 \\times 10^3\\text{ kg/m}^3$. What is the maximum speed at which transverse waves can travel on this wire without exceeding its elastic limit?", "options": ["$586\\text{ m/s}$", "$415\\text{ m/s}$", "$1172\\text{ m/s}$", "$829\\text{ m/s}$"], "correctIndex": 0, "hint": "Substitute $T_{\\max} = \\sigma_{\\max} A$ and $\\mu = \\rho A$ into $v = \\sqrt{T/\\mu}$; the area $A$ cancels!", "solution": "$v_{\\max} = \\sqrt{\\frac{\\sigma_{\\max} A}{\\rho A}} = \\sqrt{\\frac{2.70 \\times 10^9}{7860}} = 586\\text{ m/s}$."}, {"id": 82, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Air Column Frequency Ratio", "difficulty": "Hard", "question": "Pipe A is open at both ends and Pipe B is closed at one end; both have identical length $L$ and contain air at the same temperature. What is the ratio of the $3^{\\text{rd}}$ harmonic frequency of Pipe A to the first overtone ($n=3$) frequency of Pipe B?", "options": ["$4$", "$2$", "$1/2$", "$1$"], "correctIndex": 1, "hint": "Compare $f_{3,\\text{open}} = \\frac{3v}{2L}$ with $f_{3,\\text{closed}} = \\frac{3v}{4L}$.", "solution": "$\\frac{f_{3,A}}{f_{3,B}} = \\frac{3v/(2L)}{3v/(4L)} = 2$."}, {"id": 83, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Wave Element Timing", "difficulty": "Hard", "question": "A string wave is described by $y(x,t) = (6.0\\text{ mm})\\sin(kx + 600 t + \\phi)$ (with $t$ in seconds). What is the shortest time for a point on the string to move from $y = +2.0\\text{ mm}$ to $y = -2.0\\text{ mm}$?", "options": ["$0.57\\text{ ms}$", "$2.27\\text{ ms}$", "$3.40\\text{ ms}$", "$1.13\\text{ ms}$"], "correctIndex": 3, "hint": "The phase changes from $+\\arcsin(1/3)$ to $-\\arcsin(1/3)$, so $\\Delta t = \\frac{2\\arcsin(1/3)}{\\omega}$.", "solution": "$\\theta = \\arcsin(2.0/6.0) = 0.3398\\text{ rad}$. $\\Delta t = \\frac{2(0.3398)}{600} = 1.133 \\times 10^{-3}\\text{ s} = 1.13\\text{ ms}$."}, {"id": 84, "chapter": 5, "chapterName": "Chapter 5: Waves & Standing Waves", "topic": "Interference Phase Difference", "difficulty": "Hard", "question": "Two identical sinusoidal waves of amplitude $A$ travel in the same direction along a string. What phase difference $\\phi$ (between $0^\\circ$ and $180^\\circ$) produces a resultant wave of amplitude $1.50 A$?", "options": ["$120^\\circ$", "$82.8^\\circ$", "$60.0^\\circ$", "$41.4^\\circ$"], "correctIndex": 1, "hint": "Set $2A\\cos(\\phi/2) = 1.50 A$ and solve for $\\phi$.", "solution": "$\\cos(\\phi/2) = 0.75 \\implies \\phi/2 = 41.41^\\circ \\implies \\phi = 82.8^\\circ$."}, {"id": 85, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Speed of Sound in Liquids", "difficulty": "Direct", "question": "The speed of sound in seawater ($\\rho = 1.03 \\times 10^3\\text{ kg/m}^3$) is $1.53 \\times 10^3\\text{ m/s}$. What is the bulk modulus of seawater?", "options": ["$2.82 \\times 10^9\\text{ Pa}$", "$2.41 \\times 10^9\\text{ Pa}$", "$2.04 \\times 10^9\\text{ Pa}$", "$2.19 \\times 10^9\\text{ Pa}$"], "correctIndex": 1, "hint": "Rearrange $v = \\sqrt{B/\\rho}$ to $B = \\rho v^2$.", "solution": "$B = (1.03 \\times 10^3)(1.53 \\times 10^3)^2 = 2.41 \\times 10^9\\text{ Pa}$."}, {"id": 86, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Speed of Sound in Solids", "difficulty": "Direct", "question": "Young's modulus for aluminum is $7.02 \\times 10^{10}\\text{ Pa}$. If the speed of sound in an aluminum rod is $5.10\\text{ km/s}$, what is the density of aluminum?", "options": ["$7.80 \\times 10^3\\text{ kg/m}^3$", "$1.40 \\times 10^3\\text{ kg/m}^3$", "$11.3 \\times 10^3\\text{ kg/m}^3$", "$2.70 \\times 10^3\\text{ kg/m}^3$"], "correctIndex": 3, "hint": "Solve $\\rho = Y / v^2$ with $v = 5100\\text{ m/s}$.", "solution": "$\\rho = \\frac{7.02 \\times 10^{10}}{(5100)^2} = 2.70 \\times 10^3\\text{ kg/m}^3$."}, {"id": 87, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Sound Speed Ratio", "difficulty": "Direct", "question": "Steel has $Y = 2.0 \\times 10^{11}\\text{ Pa}$ and $\\rho = 7.8 \\times 10^3\\text{ kg/m}^3$. Approximately how many times faster does sound travel in a steel rail than in air ($v_{\\text{air}} = 340\\text{ m/s}$)?", "options": ["$10$", "$25$", "$5$", "$15$"], "correctIndex": 3, "hint": "Compute $v_{\\text{steel}} = \\sqrt{Y/\\rho}$ and divide by $340\\text{ m/s}$.", "solution": "$v_{\\text{steel}} = \\sqrt{\\frac{2.0 \\times 10^{11}}{7800}} = 5064\\text{ m/s}$. Ratio $= \\frac{5064}{340} = 14.9 \\approx 15$."}, {"id": 88, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Decibel Intensity Ratio", "difficulty": "Direct", "question": "An $80\\text{ dB}$ sound is more intense than a $30\\text{ dB}$ sound by what factor, $I_{80}/I_{30}$?", "options": ["$500$", "$50$", "$10^8$", "$10^5$"], "correctIndex": 3, "hint": "Use $\\beta_2 - \\beta_1 = 10\\log_{10}(I_2/I_1)$.", "solution": "$\\Delta\\beta = 80 - 30 = 50\\text{ dB} = 10\\log_{10}(I_2/I_1) \\implies I_2/I_1 = 10^5$."}, {"id": 89, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Pressure Amplitude", "difficulty": "Direct", "question": "A $500\\text{ Hz}$ sound wave travels in helium ($\\rho = 0.179\\text{ kg/m}^3$, $v = 972\\text{ m/s}$) with a displacement amplitude of $5.0 \\times 10^{-8}\\text{ m}$. What is its pressure amplitude?", "options": ["$1.6 \\times 10^{-2}\\text{ Pa}$", "$2.7 \\times 10^{-2}\\text{ Pa}$", "$3.5 \\times 10^{-2}\\text{ Pa}$", "$4.2 \\times 10^{-2}\\text{ Pa}$"], "correctIndex": 1, "hint": "Use $\\Delta P_{\\max} = \\rho v \\omega s_{\\max}$ with $\\omega = 2\\pi f$.", "solution": "$\\Delta P_{\\max} = (0.179)(972)(2\\pi \\times 500)(5.0 \\times 10^{-8}) = 2.73 \\times 10^{-2}\\text{ Pa}$."}, {"id": 90, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Displacement Amplitude", "difficulty": "Medium", "question": "The maximum pressure amplitude the human ear can tolerate is $\\Delta P_{\\max} = 28\\text{ Pa}$ at $f = 1000\\text{ Hz}$ in air ($\\rho = 1.21\\text{ kg/m}^3$, $v = 343\\text{ m/s}$). What is the corresponding displacement amplitude $s_{\\max}$?", "options": ["$10.7\\;\\mu\\text{m}$", "$67.5\\;\\mu\\text{m}$", "$21.5\\;\\mu\\text{m}$", "$5.4\\;\\mu\\text{m}$"], "correctIndex": 0, "hint": "Rearrange $\\Delta P_{\\max} = \\rho v (2\\pi f) s_{\\max}$ for $s_{\\max}$.", "solution": "$s_{\\max} = \\frac{28}{(1.21)(343)(2\\pi \\times 1000)} = 10.7\\;\\mu\\text{m}$."}, {"id": 91, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Sound Speed & Temperature", "difficulty": "Medium", "question": "A $700\\text{ Hz}$ sound wave in air has a wavelength of $0.500\\text{ m}$. Using $v = 331\\sqrt{1 + T_C/273}\\text{ m/s}$, find the air temperature $T_C$.", "options": ["$19.0^\\circ\\text{C}$", "$40.1^\\circ\\text{C}$", "$32.2^\\circ\\text{C}$", "$25.2^\\circ\\text{C}$"], "correctIndex": 2, "hint": "Find $v = f\\lambda = 350\\text{ m/s}$, then solve $T_C = 273\\left[(v/331)^2 - 1\\right]$.", "solution": "$v = (700)(0.500) = 350\\text{ m/s}$. $T_C = 273\\left[\\left(\\frac{350}{331}\\right)^2 - 1\\right] = 32.2^\\circ\\text{C}$."}, {"id": 92, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Sound Echo", "difficulty": "Medium", "question": "Hikers hear an echo $3.00\\text{ s}$ after shouting when the air temperature is $22.0^\\circ\\text{C}$. How far away is the reflecting cliff?", "options": ["$497\\text{ m}$", "$258\\text{ m}$", "$1032\\text{ m}$", "$516\\text{ m}$"], "correctIndex": 3, "hint": "Compute $v$ at $22.0^\\circ\\text{C}$ and remember the echo travels round-trip ($2d = vt$).", "solution": "$v = 331\\sqrt{1 + 22/273} = 344.1\\text{ m/s}$. $d = \\frac{v t}{2} = \\frac{344.1(3.00)}{2} = 516\\text{ m}$."}, {"id": 93, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Decibels to Intensity", "difficulty": "Medium", "question": "Several identical machines operating together in a workshop produce a sound intensity level of $77.0\\text{ dB}$. What is the total sound intensity in $\\text{W/m}^2$?", "options": ["$5.01 \\times 10^{-6}\\text{ W/m}^2$", "$2.00 \\times 10^{-5}\\text{ W/m}^2$", "$7.70 \\times 10^{-5}\\text{ W/m}^2$", "$5.01 \\times 10^{-5}\\text{ W/m}^2$"], "correctIndex": 3, "hint": "Invert the decibel formula: $I = I_0 \\cdot 10^{\\beta/10}$.", "solution": "$I = (1.00 \\times 10^{-12}) \\cdot 10^{7.7} = 5.01 \\times 10^{-5}\\text{ W/m}^2$."}, {"id": 94, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Decibel Distance Law", "difficulty": "Medium", "question": "An isotropic low-frequency sound measures $103\\text{ dB}$ at a distance of $5.0\\text{ m}$ from the source. Neglecting absorption, what is its intensity level at a distance of $10.0\\text{ km}$?", "options": ["$70.0\\text{ dB}$", "$17.0\\text{ dB}$", "$37.0\\text{ dB}$", "$51.5\\text{ dB}$"], "correctIndex": 2, "hint": "Use $\\beta_2 = \\beta_1 - 20\\log_{10}(r_2 / r_1)$.", "solution": "$\\beta_2 = 103 - 20\\log_{10}\\left(\\frac{10000}{5.0}\\right) = 103 - 20(3.301) = 37.0\\text{ dB}$."}, {"id": 95, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Combining Different Decibel Levels", "difficulty": "Medium", "question": "In an arena, music plays at $80.0\\text{ dB}$ while a nearby source emits $75.0\\text{ dB}$. What is the combined sound intensity level?", "options": ["$81.2\\text{ dB}$", "$82.5\\text{ dB}$", "$155\\text{ dB}$", "$85.0\\text{ dB}$"], "correctIndex": 0, "hint": "Convert each decibel level to intensity $I$, add the intensities, then convert back to dB.", "solution": "$I_{\\text{tot}} = 10^{-4} + 3.162 \\times 10^{-5} = 1.316 \\times 10^{-4}\\text{ W/m}^2$. $\\beta = 10\\log_{10}(1.316 \\times 10^8) = 81.2\\text{ dB}$."}, {"id": 96, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Adding Identical Sources", "difficulty": "Medium", "question": "A single factory machine produces $80.0\\text{ dB}$ at a workstation. How many *additional* identical machines can be turned on at the same distance without exceeding a $90.0\\text{ dB}$ safety limit?", "options": ["$10$", "$19$", "$9$", "$8$"], "correctIndex": 2, "hint": "Find the total number of machines allowed for $+10\\text{ dB}$, then subtract the $1$ machine already running.", "solution": "$+10\\text{ dB}$ corresponds to $10$ times the intensity ($10$ machines total). Since $1$ is already running, you can add $10 - 1 = 9$ more machines."}, {"id": 97, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Pressure-Displacement Wave Link", "difficulty": "Medium", "question": "A sinusoidal sound wave in air ($\\rho = 1.20\\text{ kg/m}^3$, $v = 343\\text{ m/s}$) has wavelength $\\lambda = 0.100\\text{ m}$ and pressure amplitude $\\Delta P_{\\max} = 0.200\\text{ Pa}$. What is its displacement amplitude $s_{\\max}$?", "options": ["$4.51 \\times 10^{-8}\\text{ m}$", "$1.13 \\times 10^{-8}\\text{ m}$", "$2.25 \\times 10^{-8}\\text{ m}$", "$9.02 \\times 10^{-8}\\text{ m}$"], "correctIndex": 2, "hint": "Find $\\omega = 2\\pi v / \\lambda$, then $s_{\\max} = \\frac{\\Delta P_{\\max}}{\\rho v \\omega}$.", "solution": "$\\omega = \\frac{2\\pi(343)}{0.100} = 2.155 \\times 10^4\\text{ rad/s}$. $s_{\\max} = \\frac{0.200}{(1.20)(343)(2.155 \\times 10^4)} = 2.25 \\times 10^{-8}\\text{ m}$."}, {"id": 98, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Free Fall & Sound Travel", "difficulty": "Hard", "question": "A stone is dropped from rest into a deep well, and the splash is heard exactly $2.00\\text{ s}$ later. If the air temperature is $10.0^\\circ\\text{C}$ ($g = 9.80\\text{ m/s}^2$), what is the depth of the well?", "options": ["$19.6\\text{ m}$", "$16.5\\text{ m}$", "$18.5\\text{ m}$", "$21.4\\text{ m}$"], "correctIndex": 2, "hint": "Set $t_{\\text{fall}} + t_{\\text{sound}} = \\sqrt{\\frac{2h}{g}} + \\frac{h}{v} = 2.00\\text{ s}$ and solve the quadratic in $\\sqrt{h}$.", "solution": "$v = 331\\sqrt{1 + 10/273} = 337.0\\text{ m/s}$. Solving $\\frac{h}{337.0} + \\sqrt{\\frac{2h}{9.80}} = 2.00$ yields $\\sqrt{h} = 4.305 \\implies h = 18.5\\text{ m}$."}, {"id": 99, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Source Power from Decibels", "difficulty": "Hard", "question": "A train horn (treated as an isotropic point source) is measured at $50.0\\text{ dB}$ by an observer $10.0\\text{ km}$ away. What average acoustic power is emitted by the horn?", "options": ["$126\\text{ W}$", "$12.6\\text{ W}$", "$251\\text{ W}$", "$62.8\\text{ W}$"], "correctIndex": 0, "hint": "Convert $50.0\\text{ dB}$ to $I = 1.0 \\times 10^{-7}\\text{ W/m}^2$, then use $P_{\\text{avg}} = 4\\pi r^2 I$.", "solution": "$I = 10^{-12} \\times 10^5 = 1.0 \\times 10^{-7}\\text{ W/m}^2$. $P_{\\text{avg}} = 4\\pi(1.0 \\times 10^4)^2(1.0 \\times 10^{-7}) = 126\\text{ W}$."}, {"id": 100, "chapter": 6, "chapterName": "Chapter 6: Sound Waves", "topic": "Amplitude-Frequency Ratio", "difficulty": "Hard", "question": "Two sound waves in the same air have equal intensity $I$. Wave 1 has frequency $250\\text{ Hz}$ and Wave 2 has frequency $1000\\text{ Hz}$. What is the ratio of their displacement amplitudes, $s_{\\max,1} / s_{\\max,2}$?", "options": ["$1/4$", "$4$", "$1/2$", "$2$"], "correctIndex": 1, "hint": "From $I = \\frac{1}{2}\\rho v (2\\pi f s_{\\max})^2$, constant $I$ implies $f s_{\\max} = \\text{const}$.", "solution": "Since $I \\propto (f s_{\\max})^2$, equal intensity means $\\frac{s_{\\max,1}}{s_{\\max,2}} = \\frac{f_2}{f_1} = \\frac{1000}{250} = 4$."}];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'phy101_final_100_qb_v1';
+
+    const state = {
+      mode: 'practice', // 'practice' | 'exam'
+      examSubmitted: false,
+      timerSeconds: 120 * 60,
+      timerRunning: false,
+      timerInterval: null,
+      answers: {}, // { [id]: selectedIdx }
+      flagged: new Set(),
+      filters: { chapter: 'all', diff: 'all', status: 'all', search: '' },
+      currentIndexInFiltered: 0,
+      showHint: false,
+      showSolution: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.answers && typeof parsed.answers === 'object') state.answers = parsed.answers;
+        if (Array.isArray(parsed.flagged)) state.flagged = new Set(parsed.flagged);
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          flagged: Array.from(state.flagged)
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function latexToHtml(expr) {
+      let s = expr
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\\left\(/g, '(').replace(/\\right\)/g, ')')
+        .replace(/\\left\[/g, '[').replace(/\\right\]/g, ']')
+        .replace(/\\text\{([^}]*)\}/g, '$1')
+        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="inline-flex flex-col items-center align-middle mx-0.5 leading-tight text-[0.88em]"><span class="border-b border-current px-1">$1</span><span class="px-1">$2</span></span>')
+        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="inline-flex flex-col items-center align-middle mx-0.5 leading-tight text-[0.88em]"><span class="border-b border-current px-1">$1</span><span class="px-1">$2</span></span>')
+        .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
+        .replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\pm/g, '±')
+        .replace(/\\mp/g, '∓').replace(/\\approx/g, '≈').replace(/\\implies/g, '⇒')
+        .replace(/\\propto/g, '∝').replace(/\\ll/g, '≪').replace(/\\circ/g, '°')
+        .replace(/\\pi/g, 'π').replace(/\\omega/g, 'ω').replace(/\\phi/g, 'φ')
+        .replace(/\\Delta/g, 'Δ').replace(/\\rho/g, 'ρ').replace(/\\lambda/g, 'λ')
+        .replace(/\\mu/g, 'μ').replace(/\\theta/g, 'θ').replace(/\\alpha/g, 'α')
+        .replace(/\\beta/g, 'β').replace(/\\kappa/g, 'κ').replace(/\\nu/g, 'ν')
+        .replace(/\\sigma/g, 'σ').replace(/\\tau/g, 'τ').replace(/\\epsilon/g, 'ε')
+        .replace(/\\sin/g, 'sin').replace(/\\cos/g, 'cos').replace(/\\log/g, 'log')
+        .replace(/\\arcsin/g, 'arcsin').replace(/\\int/g, '∫')
+        .replace(/\\;/g, ' ').replace(/\\,/g, ' ').replace(/\%/g, '%')
+        .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
+        .replace(/\^([0-9a-zA-Z+-])/g, '<sup>$1</sup>')
+        .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
+        .replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>');
+      return '<span class="font-serif italic tracking-tight">' + s + '</span>';
+    }
+
+    function formatMathHtml(rawText) {
+      const escaped = String(rawText)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return escaped.replace(/\$([^$]+)\$/g, (_, inner) => latexToHtml(inner));
+    }
+
+    function renderMath(el) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } else {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeValue && n.nodeValue.includes('$')) nodes.push(n);
+        }
+        nodes.forEach(node => {
+          const span = document.createElement('span');
+          span.innerHTML = formatMathHtml(node.nodeValue);
+          node.parentNode.replaceChild(span, node);
+        });
+      }
+    }
+
+    function getFilteredQuestions() {
+      const s = state.filters.search.trim().toLowerCase();
+      return QUESTIONS.filter(q => {
+        if (state.filters.chapter !== 'all' && String(q.chapter) !== state.filters.chapter) return false;
+        if (state.filters.diff !== 'all' && q.difficulty !== state.filters.diff) return false;
+        const ans = state.answers[q.id];
+        if (state.filters.status === 'unanswered' && ans !== undefined) return false;
+        if (state.filters.status === 'wrong' && (ans === undefined || ans === q.correctIndex)) return false;
+        if (state.filters.status === 'flagged' && !state.flagged.has(q.id)) return false;
+        if (s) {
+          const hay = `${q.id} ${q.topic} ${q.chapterName} ${q.question}`.toLowerCase();
+          if (!hay.includes(s)) return false;
+        }
+        return true;
+      });
+    }
+
+    function formatTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerRunning = true;
+      document.getElementById('btnToggleTimer').textContent = 'Pause';
+      state.timerInterval = setInterval(() => {
+        if (state.timerSeconds > 0) {
+          state.timerSeconds--;
+          document.getElementById('timerDisplay').textContent = formatTime(state.timerSeconds);
+        } else {
+          clearInterval(state.timerInterval);
+          state.timerRunning = false;
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      document.getElementById('btnToggleTimer').textContent = 'Resume';
+    }
+
+    function submitExam() {
+      stopTimer();
+      state.examSubmitted = true;
+      showToast('Exam submitted! Reviewing results and solutions.');
+      renderAll();
+      openAnalytics();
+    }
+
+    function updateStats() {
+      const answeredIds = Object.keys(state.answers);
+      const totalAns = answeredIds.length;
+      let correct = 0, wrong = 0;
+      const reveal = state.mode === 'practice' || state.examSubmitted;
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.correctIndex) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById('statCount').textContent = `${totalAns} / 100`;
+      document.getElementById('statBar').style.width = `${(totalAns / 100) * 100}%`;
+      document.getElementById('statCorrect').textContent = reveal ? correct : '—';
+      document.getElementById('statWrong').textContent = reveal ? wrong : '—';
+      document.getElementById('statFlagged').textContent = state.flagged.size;
+      document.getElementById('examProgressLabel').textContent = `${totalAns} / 100 Answered`;
+    }
+
+    function renderNavigator(filtered) {
+      const grid = document.getElementById('navGrid');
+      document.getElementById('filteredCountLabel').textContent = `${filtered.length} shown`;
+      grid.innerHTML = '';
+      const reveal = state.mode === 'practice' || state.examSubmitted;
+      filtered.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+        const isCurrent = idx === state.currentIndexInFiltered;
+        const ans = state.answers[q.id];
+        let cls = 'h-8 rounded-lg text-xs font-bold border transition ';
+        if (ans === undefined) {
+          cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        } else if (!reveal) {
+          cls += 'bg-indigo-600 text-white border-indigo-600';
+        } else if (ans === q.correctIndex) {
+          cls += 'bg-emerald-500 text-white border-emerald-600';
+        } else {
+          cls += 'bg-rose-500 text-white border-rose-600';
+        }
+        if (state.flagged.has(q.id)) cls += ' ring-2 ring-amber-400';
+        if (isCurrent) cls += ' outline outline-2 outline-slate-900 outline-offset-1';
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          state.currentIndexInFiltered = idx;
+          state.showHint = false;
+          state.showSolution = false;
+          renderAll();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(filtered) {
+      const emptyEl = document.getElementById('emptyState');
+      const wrapEl = document.getElementById('activeQuestionWrap');
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+
+      if (state.currentIndexInFiltered >= filtered.length) state.currentIndexInFiltered = 0;
+      const q = filtered[state.currentIndexInFiltered];
+      const ans = state.answers[q.id];
+      const reveal = state.mode === 'practice' || state.examSubmitted;
+
+      document.getElementById('qNumberBadge').textContent = `Problem ${q.id} / 100`;
+      document.getElementById('qChapterBadge').textContent = q.chapterName;
+      const diffBadge = document.getElementById('qDiffBadge');
+      diffBadge.textContent = q.difficulty;
+      diffBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold ' + (
+        q.difficulty === 'Direct' ? 'bg-emerald-50 text-emerald-700' :
+        q.difficulty === 'Medium' ? 'bg-amber-50 text-amber-700' :
+        'bg-rose-50 text-rose-700'
+      );
+      document.getElementById('qTopicBadge').textContent = q.topic;
+
+      const isFlagged = state.flagged.has(q.id);
+      document.getElementById('flagIcon').textContent = isFlagged ? '★' : '☆';
+      document.getElementById('flagText').textContent = isFlagged ? 'Flagged' : 'Flag';
+
+      const qTextEl = document.getElementById('qText');
+      qTextEl.textContent = q.question;
+
+      const optsEl = document.getElementById('optionsList');
+      optsEl.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'opt-btn text-left p-4 rounded-xl border-2 flex items-start gap-3 text-sm sm:text-base font-medium ';
+        if (ans === undefined) {
+          cls += 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+        } else if (!reveal) {
+          cls += (ans === i)
+            ? 'border-indigo-600 bg-indigo-50 text-indigo-950'
+            : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700';
+        } else {
+          if (i === q.correctIndex) {
+            cls += 'border-emerald-500 bg-emerald-50 text-emerald-950';
+          } else if (ans === i) {
+            cls += 'border-rose-500 bg-rose-50 text-rose-950';
+          } else {
+            cls += 'border-slate-200 bg-slate-50/60 text-slate-500';
+          }
+        }
+        btn.className = cls;
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${
+          ans === i ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+        }">${LETTERS[i]}</span><span class="opt-label pt-0.5"></span>`;
+        btn.querySelector('.opt-label').textContent = opt;
+        btn.addEventListener('click', () => {
+          state.answers[q.id] = i;
+          saveState();
+          if (state.mode === 'practice') {
+            state.showSolution = true;
+          }
+          renderAll();
+        });
+        optsEl.appendChild(btn);
+      });
+
+      // Hint & Solution visibility
+      const hintBtn = document.getElementById('btnHint');
+      const solBtn = document.getElementById('btnSolution');
+      const canShowHelpers = state.mode === 'practice' || state.examSubmitted;
+      hintBtn.classList.toggle('hidden', !canShowHelpers);
+      solBtn.classList.toggle('hidden', !canShowHelpers);
+
+      const hintBox = document.getElementById('hintBox');
+      const solBox = document.getElementById('solutionBox');
+      if (canShowHelpers && state.showHint) {
+        hintBox.classList.remove('hidden');
+        document.getElementById('hintText').textContent = q.hint;
+      } else {
+        hintBox.classList.add('hidden');
+      }
+      if (canShowHelpers && state.showSolution) {
+        solBox.classList.remove('hidden');
+        document.getElementById('correctAnsBadge').textContent = `Correct: ${LETTERS[q.correctIndex]}`;
+        document.getElementById('solutionText').textContent = q.solution;
+      } else {
+        solBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrev').disabled = state.currentIndexInFiltered === 0;
+      document.getElementById('btnNext').disabled = state.currentIndexInFiltered === filtered.length - 1;
+
+      renderMath(document.getElementById('activeQuestionWrap'));
+    }
+
+    function openAnalytics() {
+      const body = document.getElementById('analyticsBody');
+      const totalAns = Object.keys(state.answers).length;
+      const totalCorrect = QUESTIONS.filter(q => state.answers[q.id] === q.correctIndex).length;
+      const pct = totalAns ? Math.round((totalCorrect / totalAns) * 100) : 0;
+
+      const chNames = {
+        1: 'Ch 1: Dimensions & Units',
+        2: 'Ch 2: Elastic Properties',
+        3: 'Ch 3: Hydrostatics',
+        4: 'Ch 4: Oscillatory Motion',
+        5: 'Ch 5: Waves & Standing Waves',
+        6: 'Ch 6: Sound Waves'
+      };
+
+      let html = `
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-indigo-50">
+            <div class="text-2xl font-extrabold text-indigo-700">${totalAns}/100</div>
+            <div class="text-xs text-indigo-600 font-medium">Attempted</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50">
+            <div class="text-2xl font-extrabold text-emerald-700">${totalCorrect}</div>
+            <div class="text-xs text-emerald-600 font-medium">Correct</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100">
+            <div class="text-2xl font-extrabold text-slate-800">${pct}%</div>
+            <div class="text-xs text-slate-600 font-medium">Accuracy</div>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">By Chapter</div>`;
+
+      for (let c = 1; c <= 6; c++) {
+        const qs = QUESTIONS.filter(q => q.chapter === c);
+        const att = qs.filter(q => state.answers[q.id] !== undefined).length;
+        const cor = qs.filter(q => state.answers[q.id] === q.correctIndex).length;
+        const barPct = qs.length ? Math.round((cor / qs.length) * 100) : 0;
+        html += `
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span>${chNames[c]}</span>
+              <span>${cor} / ${qs.length} correct (${att} attempted)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600" style="width:${barPct}%"></div>
+            </div>
+          </div>`;
+      }
+
+      html += `</div><div class="space-y-2"><div class="text-xs font-bold uppercase tracking-wider text-slate-500">By Difficulty</div><div class="grid grid-cols-3 gap-2 text-center">`;
+      for (const d of ['Direct', 'Medium', 'Hard']) {
+        const qs = QUESTIONS.filter(q => q.difficulty === d);
+        const cor = qs.filter(q => state.answers[q.id] === q.correctIndex).length;
+        html += `<div class="p-2.5 rounded-xl border border-slate-200"><div class="text-sm font-bold">${cor}/${qs.length}</div><div class="text-[11px] text-slate-500">${d}</div></div>`;
+      }
+      html += `</div></div>`;
+      body.innerHTML = html;
+      document.getElementById('modalAnalytics').classList.remove('hidden');
+    }
+
+    function renderAll() {
+      const filtered = getFilteredQuestions();
+      updateStats();
+      renderNavigator(filtered);
+      renderQuestion(filtered);
+    }
+
+    // Event Listeners
+    document.getElementById('btnModePractice').addEventListener('click', () => {
+      state.mode = 'practice';
+      stopTimer();
+      document.getElementById('examBar').classList.add('hidden');
+      document.getElementById('btnModePractice').className = 'px-3 py-1.5 rounded-md bg-indigo-500 text-white';
+      document.getElementById('btnModeExam').className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white';
+      renderAll();
+    });
+
+    document.getElementById('btnModeExam').addEventListener('click', () => {
+      state.mode = 'exam';
+      state.examSubmitted = false;
+      state.showHint = false;
+      state.showSolution = false;
+      document.getElementById('examBar').classList.remove('hidden');
+      document.getElementById('btnModeExam').className = 'px-3 py-1.5 rounded-md bg-indigo-500 text-white';
+      document.getElementById('btnModePractice').className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white';
+      startTimer();
+      renderAll();
+    });
+
+    document.getElementById('btnToggleTimer').addEventListener('click', () => {
+      if (state.timerRunning) stopTimer();
+      else startTimer();
+    });
+
+    document.getElementById('btnSubmitExam').addEventListener('click', submitExam);
+
+    document.getElementById('chapterFilter').addEventListener('change', (e) => {
+      state.filters.chapter = e.target.value;
+      state.currentIndexInFiltered = 0;
+      state.showHint = false; state.showSolution = false;
+      renderAll();
+    });
+    document.getElementById('diffFilter').addEventListener('change', (e) => {
+      state.filters.diff = e.target.value;
+      state.currentIndexInFiltered = 0;
+      state.showHint = false; state.showSolution = false;
+      renderAll();
+    });
+    document.getElementById('statusFilter').addEventListener('change', (e) => {
+      state.filters.status = e.target.value;
+      state.currentIndexInFiltered = 0;
+      state.showHint = false; state.showSolution = false;
+      renderAll();
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.filters.search = e.target.value;
+      state.currentIndexInFiltered = 0;
+      renderAll();
+    });
+
+    function resetFilters() {
+      state.filters = { chapter: 'all', diff: 'all', status: 'all', search: '' };
+      document.getElementById('chapterFilter').value = 'all';
+      document.getElementById('diffFilter').value = 'all';
+      document.getElementById('statusFilter').value = 'all';
+      document.getElementById('searchInput').value = '';
+      state.currentIndexInFiltered = 0;
+      renderAll();
+    }
+    document.getElementById('btnResetFilters').addEventListener('click', resetFilters);
+    document.getElementById('btnClearEmpty').addEventListener('click', resetFilters);
+
+    document.getElementById('btnFlag').addEventListener('click', () => {
+      const filtered = getFilteredQuestions();
+      if (!filtered.length) return;
+      const q = filtered[state.currentIndexInFiltered];
+      if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+      else state.flagged.add(q.id);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btnHint').addEventListener('click', () => {
+      state.showHint = !state.showHint;
+      renderAll();
+    });
+    document.getElementById('btnSolution').addEventListener('click', () => {
+      state.showSolution = !state.showSolution;
+      renderAll();
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (state.currentIndexInFiltered > 0) {
+        state.currentIndexInFiltered--;
+        state.showHint = false; state.showSolution = false;
+        renderAll();
+      }
+    });
+    document.getElementById('btnNext').addEventListener('click', () => {
+      const filtered = getFilteredQuestions();
+      if (state.currentIndexInFiltered < filtered.length - 1) {
+        state.currentIndexInFiltered++;
+        state.showHint = false; state.showSolution = false;
+        renderAll();
+      }
+    });
+
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      state.answers = {};
+      state.flagged = new Set();
+      state.examSubmitted = false;
+      state.timerSeconds = 120 * 60;
+      document.getElementById('timerDisplay').textContent = formatTime(state.timerSeconds);
+      saveState();
+      showToast('Progress cleared.');
+      renderAll();
+    });
+
+    // Modals
+    document.getElementById('btnFormulas').addEventListener('click', () => {
+      const m = document.getElementById('modalFormulas');
+      m.classList.remove('hidden');
+      renderMath(document.getElementById('formulaContent'));
+    });
+    document.getElementById('closeFormulas').addEventListener('click', () => document.getElementById('modalFormulas').classList.add('hidden'));
+
+    document.getElementById('btnAnalytics').addEventListener('click', openAnalytics);
+    document.getElementById('closeAnalytics').addEventListener('click', () => document.getElementById('modalAnalytics').classList.add('hidden'));
+
+    document.getElementById('btnShare').addEventListener('click', () => document.getElementById('modalShare').classList.remove('hidden'));
+    document.getElementById('closeShare').addEventListener('click', () => document.getElementById('modalShare').classList.add('hidden'));
+
+    document.getElementById('btnCopyProgress').addEventListener('click', () => {
+      const payload = JSON.stringify({ answers: state.answers, flagged: Array.from(state.flagged) });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(() => showToast('Progress code copied!')).catch(() => {
+          const ta = document.getElementById('importBox'); ta.value = payload; ta.select(); document.execCommand('copy');
+          showToast('Progress code copied!');
+        });
+      } else {
+        const ta = document.getElementById('importBox'); ta.value = payload; ta.select(); document.execCommand('copy');
+        showToast('Progress code copied!');
+      }
+    });
+
+    document.getElementById('btnDownloadJSON').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(QUESTIONS, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Physics_I_100_Question_Bank.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded 100-question JSON!');
+    });
+
+    document.getElementById('btnImportProgress').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('importBox').value);
+        if (parsed.answers) state.answers = parsed.answers;
+        if (Array.isArray(parsed.flagged)) state.flagged = new Set(parsed.flagged);
+        saveState();
+        document.getElementById('modalShare').classList.add('hidden');
+        showToast('Progress loaded!');
+        renderAll();
+      } catch (e) {
+        showToast('Invalid JSON progress code.');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+    window.addEventListener('load', () => {
+      renderMath(document.body);
+    });
+
+    // Zen Mode (Distraction-Free Practice Toggle)
+    let zenActive = false;
+    function setZenMode(on) {
+      zenActive = !!on;
+      document.body.classList.toggle('zen-mode', zenActive);
+      const exitBtn = document.getElementById('btnExitZen');
+      if (exitBtn) exitBtn.classList.toggle('hidden', !zenActive);
+      showToast(zenActive ? 'Zen Mode ON — click Exit Zen Mode or press Esc to restore panels.' : 'All panels restored.');
+    }
+    document.getElementById('btnZenMode').addEventListener('click', () => setZenMode(!zenActive));
+    document.getElementById('btnExitZen').addEventListener('click', () => setZenMode(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && zenActive) setZenMode(false);
+    });
+  </script>
+</body>
+</html>
