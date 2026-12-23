@@ -21,6 +21,22 @@
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .card { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
     .card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.14); }
+    @keyframes humnGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(124, 58, 237, 0.45), 0 0 22px rgba(139, 92, 246, 0.22); }
+      50%      { box-shadow: 0 0 16px rgba(124, 58, 237, 0.72), 0 0 32px rgba(139, 92, 246, 0.38); }
+    }
+    .humn-temp-btn {
+      animation: humnGlow 2.4s ease-in-out infinite;
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      color: #ffffff !important;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .humn-temp-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    html.dark .humn-temp-btn {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1) !important;
+      color: #ffffff !important;
+      border-color: rgba(196, 181, 253, 0.45) !important;
+    }
     /* ===== Solid Dark Mode (Zero-Conflict Slate Palette) ===== */
     html.dark { color-scheme: dark; }
     html.dark body { background-color: #0b1120 !important; color: #f1f5f9 !important; }
@@ -167,14 +183,22 @@
 
   <!-- Minimal Light Header -->
   <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <a href="#home" id="brandHomeLink" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:bg-indigo-500 transition">Σ</div>
-        <div>
-          <h1 class="text-lg font-extrabold text-slate-900 leading-tight tracking-tight">MUST Engineering Hub</h1>
-          <p class="text-[11px] text-slate-500">Misr University for Science &amp; Technology • Interactive Study Platform</p>
-        </div>
-      </a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3.5 flex flex-wrap items-start justify-between gap-3">
+      <div class="flex flex-col items-start gap-2 min-w-0">
+        <a href="#home" id="brandHomeLink" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:bg-indigo-500 transition">Σ</div>
+          <div>
+            <h1 class="text-lg font-extrabold text-slate-900 leading-tight tracking-tight">MUST Engineering Hub</h1>
+            <p class="text-[11px] text-slate-500">Misr University for Science &amp; Technology • Interactive Study Platform</p>
+          </div>
+        </a>
+        <!-- Temporary HUMN 101 Glowing Button (auto-removed 24/12/2026 at 12:00 PM UTC+2) -->
+        <a id="humnTempBtn" href="qbs/humn101-psychology-qb.html" class="humn-temp-btn inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold border border-violet-300/60 no-underline">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+          <span>HUMN 101 • Psychology QB</span>
+          <span id="humnCountdown" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-black/25 text-white tracking-wider">[-- : -- : -- : --]</span>
+        </a>
+      </div>
       <div class="flex items-center gap-2 text-xs text-slate-600">
         <span class="px-2.5 py-1 rounded-full bg-slate-100 font-semibold">3 Subjects</span>
         <span class="px-2.5 py-1 rounded-full bg-slate-100 font-semibold">4 QBs</span>
@@ -660,6 +684,8 @@
 
     function applyView(subj, tab) {
       closeVideoModal();
+      const humnBtn = document.getElementById('humnTempBtn');
+      if (humnBtn) humnBtn.classList.toggle('hidden', subj !== 'home');
       if (subj === 'home' || !validViews.has(subj)) {
         homeView.classList.remove('hidden');
         views.forEach(v => v.classList.add('hidden'));
@@ -726,6 +752,32 @@
       }
     });
     syncThemeBtn();
+    // Temporary HUMN 101 Countdown & Auto-Removal (24 Dec 2026, 12:00 PM UTC+2)
+    (function() {
+      const EXPIRES_AT = new Date('2026-12-24T12:00:00+02:00').getTime();
+      const btn = document.getElementById('humnTempBtn');
+      const cd = document.getElementById('humnCountdown');
+      if (!btn || !cd) return;
+      let timer = null;
+      const pad = n => String(n).padStart(2, '0');
+      function updateHumnCountdown() {
+        const diffMs = EXPIRES_AT - Date.now();
+        if (diffMs <= 0) {
+          btn.remove();
+          if (timer) clearInterval(timer);
+          return;
+        }
+        const totalSec = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        cd.textContent = `[${pad(days)} : ${pad(hours)} : ${pad(mins)} : ${pad(secs)}]`;
+        cd.title = `${days}d ${hours}h ${mins}m ${secs}s remaining (expires 24/12/2026 at 12:00 PM)`;
+      }
+      updateHumnCountdown();
+      timer = setInterval(updateHumnCountdown, 1000);
+    })();
     loadWatched();
     const init = parseHash(location.hash);
     const initHash = init.subj === 'home' ? '#home' : (init.tab === 'qbs' ? `#${init.subj}/qbs` : `#${init.subj}`);
